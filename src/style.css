@@ -44,6 +44,22 @@ html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
   filter: none;
   opacity: 1;
 }
+.door-assembly-artwork {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  background: var(--slide-matte);
+  pointer-events: none;
+}
+.door-assembly-artwork:empty { display: none; }
+#viewport:has(> .door-assembly-artwork:not(:empty))::before { visibility: hidden; }
+.door-assembly-artwork > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 .ink-passage-artwork {
   display: none;
   position: absolute;
@@ -144,6 +160,7 @@ html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 }
 /* Move the screen-space artwork with the same camera as the canvas objects. */
 .previewing-page-exit #viewport::before,
+.previewing-page-exit .door-assembly-artwork,
 .previewing-page-exit .ink-passage-artwork,
 .previewing-page-exit .arrival-scene,
 .previewing-page-exit .classroom-stage {
@@ -156,6 +173,7 @@ html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 }
 .previewing-page-exit #viewport:has(:is(#before-lecture, #contemporary-heading).page-foreground)::before,
 .previewing-page-exit #viewport[data-regress-flashback]:not([data-ink-passage])::before,
+.previewing-page-exit .door-assembly-artwork,
 .previewing-page-exit .ink-passage-artwork,
 .previewing-page-exit #viewport:has(#unitrans-arrival.page-foreground) .arrival-scene {
   opacity: var(--page-opacity);
@@ -182,6 +200,7 @@ html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 }
 #viewport[data-establishing-shot]::after,
 #viewport[data-door-memory]::after,
+#viewport:has(> .door-assembly-artwork:not(:empty))::after,
 #viewport:has(:is(#unitrans-arrival, #before-lecture).page-foreground)::after { opacity: 0; }
 #viewport.dragging { cursor: grabbing; }
 #world { position: absolute; z-index: 1; left: 50%; top: 50%; width: 0; height: 0; transform-origin: 0 0; }

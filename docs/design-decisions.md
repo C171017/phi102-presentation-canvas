@@ -2887,3 +2887,11 @@ Use the eleven cues in the approved draft for No time to explain. Reveal a plank
 > also regerneate the audio where also make sure those little controls for the generation that so the generated clips would sound coherent in that scene.
 
 Keep the Japanese dub with the established voices. Use neighboring Japanese lines for delivery continuity and preserve the existing scene stability. Give the invocation a deliberate pace, Simone’s echo a lighter delivery, and Cole’s final line a quick two-part cadence.
+
+## 2026-11-28T21:48:46-08:00 · Smooth the door assembly frame transitions
+
+Decision recorded in Pacific time in the [Door World artwork chat](codex://threads/01a2251f-e7d8-7371-833e-c741445e533e).
+
+> There are little flashes between the scene, fix that. And also make sure the dialogue are spoken in the same speed as the other dialogue, because I remember maybe the other one was spoken as 1.3 times speed. If so, whatever that speed is, these dialogue lines should be spoken in that speed as well
+
+Hold each decoded image at full opacity while the next door frame fades in for 120 ms. With reduced motion, switch directly once the image is decoded. Keep the shared 1.3× playback rate and use the media clock for the English highlights.

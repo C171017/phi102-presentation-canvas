@@ -6,13 +6,14 @@ import { buildSync } from 'esbuild';
 
 const bundle = buildSync({
   stdin: {
-    contents: "export * from './classroom-cues'; export * from './live-protocol'; export { slides, legendById } from './slide-content'; export { doorAssemblyFrames } from './door-assembly';",
+    contents: "export * from './classroom-cues'; export * from './live-protocol'; export { slides, legendById } from './slide-content'; export { doorAssemblyFrames } from './door-assembly'; export { createDialogueFrame } from './dialogue-frame';",
     resolveDir: fileURLToPath(new URL('../src/', import.meta.url)),
   },
   bundle: true, write: false, format: 'esm',
 });
 const { authoredCues, buildClassroomScript, customCueNumber, inkPassageStarts, joinInkPassageEdits,
-  firstPresentationCue, establishingCueOffset, transcriptPreviewCue, customCueOffset, slides, legendById, doorAssemblyFrames } =
+  firstPresentationCue, establishingCueOffset, transcriptPreviewCue, customCueOffset, slides, legendById, doorAssemblyFrames,
+  createDialogueFrame } =
   await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
 
 const id = n => 'line-' + n.toString(16).padStart(12, '0') + '0'.repeat(20);
@@ -36,7 +37,7 @@ test('a voice cue can retry below 90%, plays silently after completion, and rese
     duration = 10;
     constructor() { super(); audio = this; }
     set src(_) { this.currentTime = 0; }
-    play() { playCount++; return Promise.resolve(); }
+    play() { assert.equal(this.playbackRate, 1.3); playCount++; return Promise.resolve(); }
     pause() {}
   }
   const text = 'Everything is made of belief. And belief is ink.';
@@ -67,6 +68,37 @@ test('a voice cue can retry below 90%, plays silently after completion, and rese
   assert.equal(play(), true);
   assert.equal(play('second'), true);
   voice.stop();
+});
+
+test('frame changes hold the current image and paint only the latest decoded image', async context => {
+  const images = new Map();
+  class Image {
+    set src(url) { this.url = url; images.set(url, this); }
+    getAttribute() { return this.url; }
+    hasAttribute() { return this.url !== undefined; }
+    decoded = new Promise(resolve => { this.ready = resolve; });
+    decode() { return this.decoded; }
+  }
+  const originalImage = globalThis.Image;
+  globalThis.Image = Image;
+  context.after(() => {
+    if (originalImage) globalThis.Image = originalImage;
+    else delete globalThis.Image;
+  });
+  const painted = [];
+  const artwork = createDialogueFrame((url, image) => painted.push([url, image]));
+  artwork.show('one');
+  images.get('one').ready();
+  await images.get('one').decoded;
+  artwork.preload('two', 'three');
+  artwork.show('two');
+  artwork.show('three');
+  images.get('two').ready();
+  await images.get('two').decoded;
+  assert.deepEqual(painted, [['one', images.get('one')]]);
+  images.get('three').ready();
+  await images.get('three').decoded;
+  assert.deepEqual(painted, [['one', images.get('one')], ['three', images.get('three')]]);
 });
 
 test('inserting a line keeps the original quiz and reveal cue numbers', () => {

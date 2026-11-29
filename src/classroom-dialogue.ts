@@ -254,7 +254,31 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
   document.addEventListener('keydown', enableWhypocalypseAudio, { capture: true });
   reduced.addEventListener('change', updateWhypocalypseLoop);
   passageArtwork.append(whypocalypseLoop, outgoingArtwork);
-  viewport.prepend(passageArtwork);
+  const doorArtwork = document.createElement('div');
+  doorArtwork.className = 'door-assembly-artwork';
+  doorArtwork.setAttribute('aria-hidden', 'true');
+  viewport.prepend(passageArtwork, doorArtwork);
+  const doorEnding = legendById.get('P2-7')?.background;
+  let doorFade: Animation | undefined;
+  function paintDoorArtwork(image?: HTMLImageElement) {
+    const previous = doorArtwork.lastElementChild;
+    if (previous === image) return;
+    doorFade?.cancel();
+    doorFade = undefined;
+    if (!image || !previous || reduced.matches) {
+      doorArtwork.replaceChildren(...(image ? [image] : []));
+      return;
+    }
+    // Keep the outgoing image opaque until the incoming, decoded image covers it.
+    doorArtwork.replaceChildren(previous, image);
+    const fade = image.animate({ opacity: [0, 1] }, { duration: 120, easing: 'ease-out' });
+    doorFade = fade;
+    fade.onfinish = () => {
+      if (doorFade !== fade) return;
+      previous.remove();
+      doorFade = undefined;
+    };
+  }
   const passageImages = new Map([...inkPassages].map(([id, passages]) =>
     [id, [legendById.get(id)?.background, ...passages.map(passage => inkPassageStarts.get(passage)?.background)]] as const));
   const train = legendById.get('P2-2a');
@@ -273,10 +297,15 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
       passageFade = outgoingArtwork.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: 'ease' });
     }
   }
-  const artwork = createDialogueFrame(url => {
+  const artwork = createDialogueFrame((url, image) => {
     viewport.style.setProperty('--regress-background', `url("${url}")`);
     const doorFrame = doorAssemblyFrames.indexOf(url);
-    if (doorFrame >= 0) artwork.preload(...doorAssemblyFrames.slice(Math.max(0, doorFrame - 2), doorFrame + 4));
+    paintDoorArtwork(doorFrame >= 0 || url === doorEnding ? image : undefined);
+    if (doorFrame >= 0) {
+      const nearby = doorAssemblyFrames.slice(Math.max(0, doorFrame - 2), doorFrame + 4);
+      if (doorEnding && doorFrame >= doorAssemblyFrames.length - 4) nearby.push(doorEnding);
+      artwork.preload(...nearby);
+    }
     const images = passageImages.get(script[active]?.scene);
     if (images) {
       showPassageArtwork(url);
@@ -284,8 +313,8 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
       if (nextImage) artwork.preload(nextImage);
     }
     const line = script[highlighted];
-    if (!line || line.silent || line.kind || line.scene === 'P1') return;
-    speakerOutline.show(url, line.speakerId ?? line.speaker, unlabeledYTurn(line));
+    if (!line || line.silent || line.kind || line.scene === 'P1') speakerOutline.clear();
+    else speakerOutline.show(url, line.speakerId ?? line.speaker, unlabeledYTurn(line));
   });
   function cueArtwork(index: number) {
     const { scene, background } = script[index];
@@ -318,15 +347,15 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
     return index === firstCue.get(scene) && scene !== 'P1' && scene !== whypocalypseScene && !artworkOnly(scene);
   }
   function highlight(index: number, transcriptIndex = index) {
+    const line = script[index];
     if (highlighted !== transcriptIndex) {
       if (highlighted >= 0) rows[highlighted].removeAttribute('aria-current');
       highlighted = transcriptIndex;
-      speakerOutline.clear();
+      if (line?.scene !== 'P2-6') speakerOutline.clear();
       const speaker = script[highlighted];
       characters.forEach(actor => actor.classList.toggle('is-speaking', !speaker?.silent && actor.dataset.speaker === speaker?.speaker));
       rows[highlighted]?.setAttribute('aria-current', 'true');
     }
-    const line = script[index];
     const legend = line && legendById.get(line.scene);
     if (line) notes.show(line.scene);
     if (legend) {
@@ -334,6 +363,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
       if (background) artwork.show(background);
       else {
         artwork.cancel();
+        paintDoorArtwork();
         viewport.style.removeProperty('--regress-background');
       }
     }
@@ -654,6 +684,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
     whypocalypseVisible = id === whypocalypseScene;
     const firstImage = whypocalypseVisible ? legendById.get(whypocalypseScene)?.background
       : id && passageImages.get(id)?.[0];
+    if (id !== 'P2-5' && id !== 'P2-6' && id !== 'P2-7') paintDoorArtwork();
     viewport.toggleAttribute('data-ink-passage', Boolean(firstImage));
     if (firstImage && script[active]?.scene !== id) showPassageArtwork(firstImage, false);
     updateWhypocalypseLoop();
@@ -664,7 +695,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
     const nextBackground = nextScene && legendById.get(nextScene)?.background;
     if (id === 'P2-1' || id === 'P2-2a') artwork.preload(...trainFrames);
     else if (nextBackground) artwork.preload(nextBackground);
-    else if (id !== 'P2-5' && id !== 'P2-6' &&
+    else if (id !== 'P2-5' && id !== 'P2-6' && id !== 'P2-7' &&
       ['P2-1', 'P2-2a', 'P2-5', 'P2-6'].includes(script[active]?.scene)) artwork.preload();
     introIndex = introScenes.findIndex(scene => scene === id);
     const index = script.findIndex(line => line.scene === id);

@@ -29,6 +29,18 @@ The original centered hinge and all six copies use the same brass cutout at a fi
 
 The built-in ImageGen tool produced the character and storm artwork, the contact poses, and the plank art. The assembly frames reuse those layers to keep the camera and hinge shapes consistent.
 
+### White continuity preview
+
+[Regenerated White still](P2-7-white-continuity.webp). Built-in ImageGen used [the final assembly frame](frames/16-storm-settles.webp) for the door and courtyard and the original White still for the flash.
+
+```text
+Use case: illustration-story. Generate ONE finished full-bleed, 16:9 landscape animation still for the original Door World scene. Image 1 is the authoritative preceding frame, “16 — Storm settles.” Image 2 is the White shot being regenerated, and is a reference for the story beat and the intensity of light only. Create the immediate cut from image 1. Push in on the completed door from the same side, retaining the slight three-quarter perspective with the plank lines rising toward the right. The door fills roughly two thirds of the frame. Frame far enough back to see the entire door face from lintel to waterline and the full line of hardware. No people, hands, phone, or crab in this insert shot.
+
+Trace the door design from image 1 closely. It is the SAME complete seven-plank door, made of SEVEN horizontal dark charcoal-black, matte dried-ink boards between matching weathered blue-black wooden uprights. The right jamb has SEVEN small, matching brass butt hinges in a single vertical row, one on the right edge of each board, with the same sturdy barrel pins and rectangular leaves as image 1. The seven small hinges and seven boards are essential to continuity. Show all seven, distinct and readable, none large, merged, or hidden by glare. Keep the established irregular board proportions: broad top plank, thinner board below it, other boards of varying widths. Preserve the distinctive coarse dark brush grain and fine broken amber rims from image 1. The left post and upper lintel match that same door, no knob or other fittings.
+
+At the start of the white flash, a narrow white-gold light leaks through the existing seam just below the broad top plank, strongest at the center and fading before the hinges. It is an exceptionally bright thin blade of light and a warm bloom directly behind the door, with a few fine edge glints and a clear gold reflection in the shallow floodwater, not a wide missing strip of wood. Keep the lower boards visibly dark and solid with restrained edge sheen, no glowing lightning or marble veins. Same flooded ruin and waterline, ivy-covered pale stone arcades across the background, warm sunset on the left against deep blue-gray storm remnants on the right, soft mist, hand-painted 2D feature animation textures, crisp cel-style edges matching image 1. Keep the storm subdued and the location recognizable. Draw only the cinematic artwork, no interface, lettering, signs, borders or watermarks.
+```
+
 ### Storm and bracing plate
 
 ```text
