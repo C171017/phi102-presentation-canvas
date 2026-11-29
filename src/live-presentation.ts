@@ -85,7 +85,7 @@ export function createPresentationClient(
   schools?: SchoolRoomDisplay,
   cues?: PresentationCues,
 ) {
-  const progress = viewport.querySelector<HTMLElement>('#slide-progress')!;
+  const progress = document.querySelector<HTMLElement>('#slide-progress')!;
   const followButton = document.createElement('button');
   followButton.type = 'button';
   followButton.className = 'live-follow-presenter';

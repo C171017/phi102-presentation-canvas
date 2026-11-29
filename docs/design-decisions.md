@@ -2733,3 +2733,45 @@ Decision recorded in Pacific time from the [character reveal chat](codex://threa
 > okay use this
 
 Use the approved sentence after the explanation of community norms. “The Gavel lets a claim serve as a local foundation when no one in the epistemic community entitled to object would challenge it.”
+
+## 2026-11-28T19:12:00-08:00 · Courtroom Impact pop-ups for Simone and The Gavel
+
+Decision recorded in Pacific time from the [pop-up design chat](codex://threads/01a22541-7750-7b92-9f87-c5e5debbaba2).
+
+> yeah let's use this one, apply these to the actual Simone and Gavel popups and show me how each looks in its scene
+
+Use the approved torn-paper manga pair for the two P1 reveals. Simone leans forward mid-shout, with her hooked ponytail and cropped green jacket. The gold Gavel strikes against a red “BAM!” panel. Each card appears individually over its existing dialogue cue.
+
+## 2026-11-28T19:14:43-0800 · Continue plaque and courtroom entrances
+
+Decision recorded in Pacific time from the [pop-up design chat](codex://threads/01a22541-7750-7b92-9f87-c5e5debbaba2).
+
+> fix this weired slection continue box thing also for th eapeparance of thse secitons they should have proper animation orl ike fade in or whatever but like coherent to the visual likethe expressive visual of those 2 cards
+
+Light the illustrated Continue plaque on focus. Simone lunges in along her pointing gesture. The Gavel drops, compresses at impact, and rebounds once. Reduced-motion playback opens directly on the finished card.
+
+## 2026-11-28T19:16:23-08:00 · Explain hinges and contextualism together on No time to explain
+
+Decision recorded in Pacific time from the canvas slide-copy chat.
+
+> the slides only focus on the paper part as if the sotry doesn't exist
+
+> edit this part so the left side slide uses this
+
+Use the approved “Hinges × Contextualism” copy in the P2-6 left panel. The color inquiry and language exam show how the speaker’s inquiry determines which assumptions can be treated as settled. Link to Greco’s discussion of the speaker’s inquiry and the original color example.
+
+## 2026-11-28T19:46:43-08:00 · Keep chapter and cue navigation in place
+
+Decision recorded in Pacific time from the [navigation chat](codex://threads/01a22568-5377-7e73-aa8e-6b449f2c5d31).
+
+> For the position of this like on chapter selection and the back and forth control, they should always remain there and consistent, like have the consistent location, even when the dialogue disappear. And also change the mechanism where even in the court game, Ace Attorney parody game, they should still be there
+
+Anchor the chapter rail and cue arrows to the presentation viewport using their classroom positions. The arrows step through artwork and cues, including The Trial and its reveal cards, and change slides when no cue sequence is active.
+
+## 2026-11-28T19:48:21-08:00 · Two appearances for Contextualism
+
+Decision recorded in Pacific time from the pop-up design chat.
+
+> use this one but generate a version where the upper chracter section turns to like a mr mysetiours and name change to ? This is for because like contextualism has been appeared twice, or like has two different first appearance. The first one is begin before lecture. So the mysterious one is for the before lecture or like the lecture, the first few slides where we haven't really introduced the contextualism character call as a character. So that part we use this like mysterious card. And for the non-mysterious version, it's going to be appear when like call is first introduced in the story.
+
+Use the silhouette and “?” after Professor Lin’s first definition of contextualism. Use the named portrait after Cole asks about the door at his first spoken story cue. Both cards use “13 + B = Contextualism” and the definition paraphrased from Greco, p. 425.

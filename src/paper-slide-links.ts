@@ -26,6 +26,7 @@ const hinges = cite('What inquiry takes for granted', 'what-inquiry-takes-for-gr
 const colour = cite('Wittgenstein’s colour example', 'wittgensteins-colour-example');
 const varyingHinges = cite('How hinges can vary', 'how-hinges-can-vary');
 const subjectsHinges = cite('The subject’s inquiry', 'the-subjects-inquiry');
+const speakersInquiry = cite('The speaker’s inquiry', 'the-speakers-inquiry');
 const flexibleKnowledge = cite('Flexible knowledge, flexible foundations', 'flexible-knowledge-flexible-foundations');
 const flexibleBelief = cite('Belief at the base', 'belief-at-the-base');
 const versions = cite('The four versions', 'the-four-versions');
@@ -122,8 +123,8 @@ export const slidePaperLinks: Record<string, SlidePaperLinks> = {
   'P2-4': { title: cite('What makes testing possible', 'what-makes-testing-possible') },
   'P2-5': { title: hingesArgument },
   'P2-6': {
-    title: varyingHinges,
-    inline: [beside('asking about a color', colour), beside('language exam', subjectsHinges)],
+    title: speakersInquiry,
+    inline: [beside('asking about a color', colour), beside('serves as a hinge', varyingHinges)],
   },
   'P2-7': {
     title: cite('Sensitive invariantism about foundations', 'hinge-sensitive-invariantism'),
@@ -148,7 +149,7 @@ export const slidePaperLinks: Record<string, SlidePaperLinks> = {
     inline: [beside('genuinely disagree', cite('The disagreement problem', 'the-disagreement-problem'))],
   },
   'pairing-hinges-simone': { title: subjectsHinges },
-  'pairing-hinges-cole': { title: cite('The speaker’s inquiry', 'the-speakers-inquiry') },
+  'pairing-hinges-cole': { title: speakersInquiry },
   'pairing-knowledge-simone': { title: flexibleKnowledge, inline: [beside('practical situation', practicalStakes)] },
   'pairing-knowledge-cole': { title: flexibleKnowledge, inline: [beside('speaker’s context', differentPropositions)] },
   'pairing-knowledge-rae': { title: disagreement, inline: [beside('knowledge supplies the foundations', flexibleKnowledge)] },

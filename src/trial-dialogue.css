@@ -170,8 +170,8 @@
   .trial-screen[data-ready] .trial-next { animation: trial-prompt 720ms steps(2, end) infinite alternate; }
   @keyframes trial-prompt { to { translate: .42cqw; } }
 }
-/* Reveal the role picker and slide rail at the edges during court. */
-#presentation-shell:has(.trial-screen:not([hidden])) :is(.dev-role-picker, #viewport:not(.public-preview) #slide-progress):not(:hover):not(:focus-within) { opacity: 0; }
+/* Reveal the role picker at the edge during court. */
+#presentation-shell:has(.trial-screen:not([hidden])) .dev-role-picker:not(:hover):not(:focus-within) { opacity: 0; }
 @media (max-aspect-ratio: 1/1) {
   .trial-screen { height: 100%; }
   .trial-panel {

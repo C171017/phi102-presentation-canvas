@@ -1,4 +1,12 @@
+#presentation-navigation {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+#presentation-shell:has(> .trial-entrance-fade) > #presentation-navigation { z-index: 31; }
 #slide-progress {
+  --section-stack-space: 340px;
   --section-width: 86px;
   --section-preview-height: clamp(22px, 4.4dvh, 32px);
   --current-slide-text: #ffcf79;
@@ -6,8 +14,8 @@
   --current-section-text: #824b09;
   --section-focus: #315953;
   position: absolute;
-  z-index: 6;
-  inset-block: 0 var(--slide-progress-bottom, 0px);
+  inset-block-start: 0;
+  inset-block-end: clamp(0px, calc(100% - var(--section-stack-space)), calc(var(--transcript-height) + var(--transcript-bottom)));
   left: 10px;
   width: var(--section-width);
   display: flex;
@@ -17,7 +25,8 @@
   pointer-events: none;
   font: 600 12px/1.25 system-ui, sans-serif;
 }
-#viewport:is([data-regress-flashback], [data-ink-passage], :has(:is(#unitrans-arrival, #before-lecture, #contemporary-heading).page-foreground)) #slide-progress {
+#presentation-shell:has(#viewport:is([data-regress-flashback], [data-ink-passage])) #slide-progress,
+#presentation-shell:has(:is(#unitrans-arrival, #before-lecture, #contemporary-heading).page-foreground) #slide-progress {
   --section-text: #fffaf0;
   --current-section-text: var(--current-slide-text);
   --section-shadow: 0 1px 2px #10191e, 0 0 5px #10191e, 0 0 8px #10191e;
@@ -126,8 +135,54 @@
 }
 #slide-progress button:focus-visible { outline: 2px solid var(--section-focus); outline-offset: -2px; }
 
+.legend-paging {
+  position: absolute;
+  inset-inline-end: calc(var(--dialogue-margin) + var(--frame-depth-right) + var(--cue-control-inset));
+  inset-block-end: calc(var(--transcript-bottom) + (var(--transcript-height) + var(--frame-depth-bottom) - 1px) / 2);
+  translate: 0 50%;
+  display: grid;
+  gap: 2px;
+  padding: 4px;
+  color: #fff3d9;
+  pointer-events: none;
+}
+.legend-paging button {
+  display: grid;
+  place-items: center;
+  inline-size: var(--cue-button-size);
+  block-size: var(--cue-button-size);
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+#presentation-shell:not(:has(.classroom-stage:not([hidden]) > .transcript-panel:not([hidden]))) .legend-paging button,
+#presentation-shell:has(#L3-continued.page-foreground):not(:has(.transcript-panel[data-inline-editing])) .legend-paging button {
+  background: rgb(16 25 30 / 76%);
+}
+.legend-paging button::before {
+  content: '';
+  box-sizing: content-box;
+  inline-size: 10px;
+  block-size: 10px;
+  border: solid currentColor;
+  border-width: 3px 3px 0 0;
+  rotate: -45deg;
+}
+.legend-paging button + button::before { rotate: 135deg; }
+#presentation-navigation .legend-paging button:is(:hover, :focus-visible) { background: #465654; }
+.legend-paging button:focus-visible { outline: 2px solid #fff1bd; outline-offset: -3px; }
+
 @media (max-height: 540px) {
-  #slide-progress { --section-preview-height: clamp(12px, 3.5dvh, 18px); gap: 6px; }
+  #slide-progress {
+    --section-stack-space: 190px;
+    --section-preview-height: clamp(12px, 3.5dvh, 18px);
+    gap: 6px;
+  }
   .slide-progress-heading {
     min-height: calc(var(--section-preview-height) + 24px);
     gap: 1px;

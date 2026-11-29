@@ -11,30 +11,29 @@ export interface StoryReveal {
   catchphrase?: string;
 }
 
-export function createStoryReveal(stage: HTMLElement) {
+export function createStoryReveal(stage: HTMLElement, navigation: HTMLElement) {
   const dialog = document.createElement('dialog');
   dialog.className = 'story-reveal';
   dialog.setAttribute('aria-labelledby', 'story-reveal-name story-reveal-role story-reveal-subtitle');
   dialog.setAttribute('aria-describedby', 'story-reveal-description story-reveal-catchphrase');
   dialog.innerHTML = `
-    <div class="story-reveal-art">
-      <figure class="story-reveal-portrait">
-        <img alt="" draggable="false">
-        <figcaption id="story-reveal-catchphrase" hidden><q></q></figcaption>
-      </figure>
-    </div>
-    <div class="story-reveal-copy">
-      <p id="story-reveal-role" hidden></p>
-      <h2 id="story-reveal-name"></h2>
-      <p id="story-reveal-subtitle"></p>
+    <div class="story-reveal-card">
+      <img class="story-reveal-art" alt="" draggable="false">
+      <div class="story-reveal-labels">
+        <p id="story-reveal-role" hidden></p>
+        <h2 id="story-reveal-name"></h2>
+        <p id="story-reveal-subtitle"></p>
+        <q id="story-reveal-catchphrase" hidden></q>
+      </div>
       <p id="story-reveal-description"></p>
-      <button type="button" autofocus>Continue <span aria-hidden="true">›</span></button>
+      <div class="story-reveal-footer">
+        <button type="button" aria-label="Continue" autofocus></button>
+      </div>
     </div>`;
   stage.append(dialog);
 
   const artwork = dialog.querySelector('img')!;
-  const catchphrase = dialog.querySelector('figcaption')!;
-  const quote = catchphrase.querySelector('q')!;
+  const catchphrase = dialog.querySelector<HTMLElement>('#story-reveal-catchphrase')!;
   const name = dialog.querySelector('#story-reveal-name')!;
   const role = dialog.querySelector<HTMLElement>('#story-reveal-role')!;
   const subtitle = dialog.querySelector('#story-reveal-subtitle')!;
@@ -45,19 +44,24 @@ export function createStoryReveal(stage: HTMLElement) {
 
   function hide() {
     resume = undefined;
-    if (dialog.open) dialog.close();
+    if (!dialog.open) return;
+    stage.before(navigation);
+    dialog.close();
   }
   function dismiss() {
     const next = resume;
     hide();
     next?.();
   }
-  dialog.addEventListener('click', dismiss);
+  dialog.addEventListener('click', event => {
+    if (!navigation.contains(event.target as Node)) dismiss();
+  });
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
     dismiss();
   });
   dialog.addEventListener('keydown', event => {
+    if (navigation.contains(event.target as Node)) return;
     event.stopPropagation();
     if (event.repeat && (event.key === 'Enter' || event.key === ' ')) event.preventDefault();
   });
@@ -66,6 +70,7 @@ export function createStoryReveal(stage: HTMLElement) {
   return {
     get open() { return dialog.open; },
     hide,
+    dismiss,
     preload(...sources: string[]) {
       for (const src of sources) {
         if (preloaded.has(src)) continue;
@@ -79,7 +84,7 @@ export function createStoryReveal(stage: HTMLElement) {
       dialog.dataset.reveal = reveal.id;
       dialog.classList.toggle('is-artifact', reveal.kind === 'artifact');
       artwork.src = reveal.artwork;
-      quote.textContent = reveal.catchphrase ?? '';
+      catchphrase.textContent = reveal.catchphrase ?? '';
       catchphrase.hidden = !reveal.catchphrase;
       name.textContent = reveal.name;
       role.textContent = reveal.role ?? '';
@@ -88,6 +93,8 @@ export function createStoryReveal(stage: HTMLElement) {
       description.textContent = reveal.description;
       resume = onDismiss;
       dialog.showModal();
+      // Keep the same navigation active inside the native modal.
+      dialog.append(navigation);
       seen.add(reveal.id);
       return true;
     },

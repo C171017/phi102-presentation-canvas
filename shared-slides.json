@@ -1,6 +1,6 @@
 {
-  "revision": 85,
-  "savedAt": "2026-11-28T07:03:22.740Z",
+  "revision": 86,
+  "savedAt": "2026-11-29T03:16:50.705Z",
   "summary": "Edited dialogue · 22. No time to explain",
   "document": {
     "layout": null,
@@ -145,6 +145,30 @@
       },
       "P2-4": {
         "sections": []
+      },
+      "P2-6": {
+        "sections": [
+          {
+            "kind": "header",
+            "title": "",
+            "source": "Greco · §§2.2, 3, pp. 428, 430"
+          },
+          {
+            "kind": "heading",
+            "text": "Hinges × Contextualism"
+          },
+          {
+            "kind": "text",
+            "text": "The speaker’s inquiry shapes which assumptions their words can present as already settled."
+          },
+          {
+            "kind": "bullets",
+            "items": [
+              "Asking about a color. When I ask what color you see, I take for granted that you understand English. Your answer is evidence about the color.",
+              "What changes. Your understanding of English serves as a hinge in the first conversation and becomes the claim we’re testing in the second."
+            ]
+          }
+        ]
       }
     },
     "dialogue": {

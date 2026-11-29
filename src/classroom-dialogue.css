@@ -1,9 +1,11 @@
 #presentation-shell {
   --transcript-height: min(52.8vh, max(239.25px, 33vh));
   --transcript-bottom: max(12px, 2vh, env(safe-area-inset-bottom));
-}
-#presentation-shell:has(> .classroom-stage:not([hidden]) > .transcript-panel:not([hidden])) {
-  --slide-progress-bottom: calc(var(--transcript-height) + var(--transcript-bottom));
+  --dialogue-margin: clamp(14px, 3vw, 54px);
+  --frame-depth-right: clamp(5px, .8vmin, 10px);
+  --frame-depth-bottom: clamp(8px, 1.25vmin, 16px);
+  --cue-button-size: 44px;
+  --cue-control-inset: clamp(8px, 1.2vw, 22px);
 }
 .classroom-stage {
   position: absolute;
@@ -12,9 +14,6 @@
   display: block;
   pointer-events: none;
   overflow: clip;
-  --dialogue-margin: clamp(14px, 3vw, 54px);
-  --cue-button-size: 44px;
-  --cue-control-inset: clamp(8px, 1.2vw, 22px);
 }
 .classroom-stage[hidden], .classroom-character { display: none; }
 .door-closing-music-toggle {
@@ -112,8 +111,6 @@
   bottom: var(--transcript-bottom);
   height: var(--transcript-height);
   color: #fff5df;
-  --frame-depth-right: clamp(5px, .8vmin, 10px);
-  --frame-depth-bottom: clamp(8px, 1.25vmin, 16px);
   --frame-corner: clamp(13px, 2.5vmin, 27px);
   --frame-outline: clamp(3px, .55vmin, 6px);
   --frame-rim: clamp(2px, .36vmin, 4px);
@@ -307,86 +304,19 @@
   }
   .transcript-reader { padding-inline: clamp(16px, 4vw, 26px); }
 }
-.legend-speaker, .legend-paging {
-  position: absolute;
-  color: #fff3d9;
-  font: 600 clamp(12px, 1.5vmin, 18px)/1.3 system-ui, sans-serif;
-}
-.legend-speaker {
-  padding: .3rem .65rem;
-  border-radius: 8px;
-  background: #152427ea;
-  left: calc(50% + .6rem);
-  bottom: calc(var(--transcript-height) + var(--transcript-bottom) + .4rem);
-}
-.legend-paging {
-  inset-inline-end: max(52px, calc(env(safe-area-inset-right) + 8px));
-  inset-block-start: max(54px, calc((100% - var(--transcript-height) - var(--transcript-bottom)) / 2));
-  translate: 0 -50%;
-  z-index: 1;
-  display: grid;
-  gap: 2px;
-  padding: 3px;
-  border: 1px solid transparent;
-  pointer-events: auto;
-}
-/* Anchor to the reader's grid cell so the arrows stay clear of stacked notes. */
-.transcript-panel > .legend-paging {
-  grid-area: -2 / -2 / -1 / -1;
-  inset-inline-end: var(--cue-control-inset);
-  inset-block: 0;
-  block-size: calc(var(--cue-button-size) * 2 + 10px);
-  max-block-size: calc(100% - 12px);
-  box-sizing: border-box;
-  margin-block: auto;
-  translate: none;
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-}
-.transcript-panel:has(> .legend-paging) > .transcript-reader {
+/* The persistent cue buttons share the transcript's right edge. */
+.transcript-panel > .transcript-reader {
   padding-inline-end: calc(var(--cue-control-inset) + var(--cue-button-size) + 18px);
 }
-.legend-paging button {
-  display: grid;
-  place-items: center;
-  inline-size: var(--cue-button-size);
-  block-size: var(--cue-button-size);
-  padding: 0;
-  border: 0;
-  border-radius: 5px;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  touch-action: manipulation;
+@container (max-width: 625px) {
+  .transcript-panel > .paper-mini-slide {
+    padding-inline-end: calc(var(--cue-control-inset) + var(--cue-button-size) + 18px);
+  }
 }
-.transcript-panel > .legend-paging button { block-size: 100%; }
-.legend-paging button::before {
-  content: '';
-  inline-size: 10px;
-  block-size: 10px;
-  border: solid currentColor;
-  border-width: 3px 3px 0 0;
-  rotate: -45deg;
-}
-.legend-paging button + button::before { rotate: 135deg; }
-.legend-paging button:hover, .legend-paging button:focus-visible { background: #465654; }
 
-/* The Whypocalypse title card shows its artwork and cue controls during playback. */
-#presentation-shell:has(#L3-continued.page-foreground):not(:has(.transcript-panel[data-inline-editing])) {
-  --slide-progress-bottom: 0px;
-}
-#presentation-shell:has(#L3-continued.page-foreground) .transcript-panel:not([hidden], [data-inline-editing]) {
-  display: contents;
-}
-#presentation-shell:has(#L3-continued.page-foreground) .transcript-panel:not([data-inline-editing])::before,
-#presentation-shell:has(#L3-continued.page-foreground) .transcript-panel:not([data-inline-editing])::after,
-#presentation-shell:has(#L3-continued.page-foreground) .transcript-panel:not([data-inline-editing]) > :not(.legend-paging) {
+/* The Whypocalypse title card shows its artwork during playback. */
+#presentation-shell:has(#L3-continued.page-foreground) .transcript-panel:not([data-inline-editing]) {
   display: none;
-}
-#presentation-shell:has(#L3-continued.page-foreground) .transcript-panel:not([data-inline-editing]) > .legend-paging {
-  inset-inline-end: max(52px, calc(env(safe-area-inset-right) + 8px));
-  inset-block: 50% auto;
-  margin-block: 0;
-  translate: 0 -50%;
 }
 
 #viewport:has(#contemporary-heading.page-foreground)::before { filter: none; }

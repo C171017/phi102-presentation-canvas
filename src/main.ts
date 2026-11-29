@@ -33,6 +33,7 @@ type View = { x: number; y: number; zoom: number };
 type Stop = View & { duration?: number };
 const viewport = document.querySelector<HTMLElement>('#viewport')!;
 const backdrop = document.querySelector<HTMLElement>('#presentation-shell')!;
+const navigation = document.querySelector<HTMLElement>('#presentation-navigation')!;
 const renderGrid = createCanvasGrid(backdrop);
 let canvasBounds = viewport.getBoundingClientRect();
 let canvasContent: ReturnType<typeof measureCanvasContent>;
@@ -87,7 +88,7 @@ const openingVideo = liveMode || localLivePreview || localOpening
   })
   : undefined;
 const sharedCopy = (key: string) => slideDocument()?.copy[key];
-const openingDialogue = createClassroomDialogue(backdrop, quizEnabled, openScene,
+const openingDialogue = createClassroomDialogue(backdrop, navigation, quizEnabled, openScene,
   !publicPreview && (localDev || hostedRoom) ? createLocalQuizVotes(role === 'audience', hostedRoom) : undefined,
   role === 'presenter', openingVideo?.play, sharedCopy, key => slideDocument()?.dialogue?.[key], () => slideDocument()?.dialogueStructure);
 let currentIndex = -1;
@@ -249,6 +250,9 @@ function step(direction: number) {
   stopIndex = Math.max(0, Math.min(stops.length - 1, stopIndex + direction));
   goTo(stops[stopIndex], stops[stopIndex].duration);
 }
+navigation.querySelector<HTMLButtonElement>('.legend-paging button:first-child')!.addEventListener('click', () => step(-1));
+navigation.querySelector<HTMLButtonElement>('.legend-paging button:last-child')!.addEventListener('click', () => step(1));
+
 function positionWorld() {
   world.style.transform = `scale(${view.zoom}) translate(${-view.x}px, ${-view.y}px)`;
 }
@@ -330,7 +334,7 @@ window.addEventListener('keydown', (event) => {
   if (openingVideo?.isOpen() || openingDialogue.inlineEditing) return;
   const element = event.target as HTMLElement;
   if (event.defaultPrevented || element.isContentEditable || element.closest('input, textarea, select, a') || event.metaKey || event.ctrlKey || event.altKey) return;
-  const navigationTarget = element.closest('#slide-progress button, .classroom-stage button, .before-lecture-scene');
+  const navigationTarget = element.closest('#presentation-navigation button, .classroom-stage button, .before-lecture-scene');
   if (element.closest('button') && (!navigationTarget || event.key === ' ' || event.key === 'Enter')) return;
   if (!event.isComposing && !event.shiftKey && openingDialogue.handleArrow(event.key, event.repeat)) {
     event.preventDefault();
@@ -346,8 +350,12 @@ window.addEventListener('keydown', (event) => {
       if (event.shiftKey) panBy(distance, 0);
       else step(1);
       break;
-    case 'ArrowUp': panBy(0, -distance); break;
-    case 'ArrowDown': panBy(0, distance); break;
+    case 'ArrowUp': case 'ArrowDown': {
+      const direction = event.key === 'ArrowUp' ? -1 : 1;
+      if (!event.shiftKey && element.closest('.legend-paging')) step(direction);
+      else panBy(0, direction * distance);
+      break;
+    }
     case ' ': case 'PageDown': step(event.shiftKey ? -1 : 1); break;
     case 'PageUp': step(-1); break;
     case '+': case '=':
@@ -454,7 +462,7 @@ viewport.addEventListener('pointerdown', (event) => {
   if (readOnly || openingDialogue.inlineEditing) return;
   if (pageExit.active()) { pageExit.reset(); render(); }
   const element = event.target as HTMLElement;
-  if (drag || event.button !== 0 || element.closest('#slide-progress, input, textarea, select, button, a, [contenteditable="true"]')) return;
+  if (drag || event.button !== 0 || element.closest('input, textarea, select, button, a, [contenteditable="true"]')) return;
   interruptCamera();
   const label = element.closest<HTMLElement>('.canvas-label');
   const additive = event.shiftKey || event.metaKey || event.ctrlKey;
@@ -575,7 +583,7 @@ if (previewControl) {
   previewControl.className = 'preview-presentation';
   previewControl.textContent = 'Presentation';
   previewControl.disabled = true;
-  viewport.querySelector('#slide-progress')!.before(previewControl);
+  viewport.append(previewControl);
   previewControl.addEventListener('click', () => {
     if (slideNavigation.isOnCanvas()) {
       slideNavigation.open(0);

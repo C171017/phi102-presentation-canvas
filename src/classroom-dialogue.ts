@@ -8,10 +8,12 @@ import { createDialogueFrame } from './dialogue-frame';
 import { createSpeakerOutline } from './speaker-outline';
 import { createOperationBecause } from './operation-because';
 import { createStoryReveal, type StoryReveal } from './story-reveal';
-import { gavelArtwork } from './gavel-scene';
+import coleCard from './assets/contextualism-reveals/cole-header.webp';
+import mysteryCard from './assets/contextualism-reveals/mystery-header.webp';
+import gavelCard from './assets/courtroom-reveals/gavel-header.webp';
 import { regressSceneDestination } from './regress-responses';
 import portrait from './assets/professor-lin-classroom.webp';
-import simonePortrait from './assets/full-body-cast/simone.webp';
+import simoneCard from './assets/courtroom-reveals/simone-header.webp';
 import type { createLocalQuizVotes, QuizChoice, QuizCounts } from './local-quiz-votes';
 import { openingQuizWindowMs, type OpeningQuizSnapshot } from './opening-quiz';
 import { legendById } from './slide-content';
@@ -28,7 +30,7 @@ const whypocalypseScene = 'L3-continued';
 const whypocalypseLoopUrl = '/generated/backgrounds/ink-ocean/L3-whypocalypse-loop-2k.mp4';
 const simoneReveal: StoryReveal = {
   id: 'simone',
-  artwork: simonePortrait,
+  artwork: simoneCard,
   name: 'Simone',
   role: 'The Subject',
   subtitle: 'Sensitive invariantism',
@@ -38,22 +40,41 @@ const simoneReveal: StoryReveal = {
 const gavelReveal: StoryReveal = {
   id: 'gavel',
   kind: 'artifact',
-  artwork: gavelArtwork,
+  artwork: gavelCard,
   name: 'The Gavel',
   subtitle: 'Justification as a social activity',
   description: 'An epistemic community’s norms help determine whose objections call for reasons. The Gavel lets a claim serve as a local foundation when no one in the epistemic community entitled to object would challenge it.',
 };
+const coleReveal: StoryReveal = {
+  id: 'cole',
+  artwork: coleCard,
+  name: 'Cole',
+  role: 'The Speaker',
+  subtitle: 'Contextualism',
+  description: 'The same sentence can express different propositions in different contexts.',
+  catchphrase: '13 + B = Contextualism',
+};
+const mysteryReveal: StoryReveal = {
+  ...coleReveal,
+  id: 'contextualism',
+  artwork: mysteryCard,
+  name: '?',
+};
 const trialCues = authoredCues('P1');
 const simoneDebut = trialCues.find(cue => cue.speaker === 'Simone' && !cue.kind);
 const gavelDebut = trialCues.find(cue => cue.kind === 'direction' && cue.text === 'The gallery roars with laughter.');
+const contextualismIntro = authoredCues(openingClassroomScene)[0];
+const coleDebut = authoredCues('P2-1').find(cue => cue.speaker === 'Cole' && !cue.kind);
 const revealsByCue = new Map<string, StoryReveal>();
 if (simoneDebut) revealsByCue.set(simoneDebut.key, simoneReveal);
 if (gavelDebut) revealsByCue.set(gavelDebut.key, gavelReveal);
+if (contextualismIntro) revealsByCue.set(contextualismIntro.key, mysteryReveal);
+if (coleDebut) revealsByCue.set(coleDebut.key, coleReveal);
 
 type DialogueStep = 'artwork' | 'preview' | 'line';
 type CueSelection = { local?: boolean; step?: DialogueStep; playVoice?: boolean };
 
-export function createClassroomDialogue(shell: HTMLElement, quizEnabled: boolean, openScene: (id: string) => void, tally?: ReturnType<typeof createLocalQuizVotes>, presenter = false, playOpening?: () => void, sharedCopy?: (key: string) => SlideCopy | undefined, sharedLine?: (key: string) => string | undefined, dialogueStructure?: () => Record<string, DialogueStructure> | undefined) {
+export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElement, quizEnabled: boolean, openScene: (id: string) => void, tally?: ReturnType<typeof createLocalQuizVotes>, presenter = false, playOpening?: () => void, sharedCopy?: (key: string) => SlideCopy | undefined, sharedLine?: (key: string) => string | undefined, dialogueStructure?: () => Record<string, DialogueStructure> | undefined) {
   const stage = document.createElement('div');
   stage.className = 'classroom-stage';
   stage.hidden = true;
@@ -146,32 +167,10 @@ export function createClassroomDialogue(shell: HTMLElement, quizEnabled: boolean
   const operation = createOperationBecause(stage, scene => {
     if (!editing) openScene(scene);
   });
-  const controls = document.createElement('nav');
-  controls.className = 'legend-paging';
-  controls.setAttribute('aria-label', 'Dialogue navigation');
-  for (const direction of [-1, 1]) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    const label = direction < 0 ? 'Previous cue' : 'Next cue';
-    button.setAttribute('aria-label', label);
-    button.title = label;
-    button.setAttribute('aria-keyshortcuts', direction < 0 ? 'ArrowUp' : 'ArrowDown');
-    button.addEventListener('click', () => move(direction));
-    controls.append(button);
-  }
-  stage.append(controls);
-  function showTranscript(visible: boolean) {
-    const parent = visible ? panel : stage;
-    const focused = document.activeElement;
-    panel.hidden = !visible;
-    if (controls.parentElement === parent) return;
-    parent.append(controls);
-    if (focused instanceof HTMLButtonElement && controls.contains(focused)) focused.focus({ preventScroll: true });
-  }
   const voice = createDialogueVoice();
   const showMusicScene = createDoorClosingMusic(stage);
   const trial = createTrialDialogue(stage, () => move(1));
-  const storyReveal = createStoryReveal(stage);
+  const storyReveal = createStoryReveal(stage, navigation);
   let onCueChange: (() => void) | undefined;
   shell.append(stage);
 
@@ -409,7 +408,7 @@ export function createClassroomDialogue(shell: HTMLElement, quizEnabled: boolean
     const establishing = step === 'artwork';
     viewport.toggleAttribute('data-establishing-shot', establishing);
     const inCourt = line.scene === 'P1';
-    showTranscript(!establishing && !inCourt);
+    panel.hidden = establishing || inCourt;
     if (!inCourt) trial.hide();
     if (establishing) {
       if (inCourt) trial.show();
@@ -500,7 +499,11 @@ export function createClassroomDialogue(shell: HTMLElement, quizEnabled: boolean
     select(index, { local: true });
   }
   function move(direction: number) {
-    if (editing || storyReveal.open) return;
+    if (editing) return;
+    if (storyReveal.open) {
+      if (direction > 0) { storyReveal.dismiss(); return; }
+      storyReveal.hide();
+    }
     if (direction > 0 && trial.reveal()) {
       trialRevealed = true;
       onCueChange?.();
@@ -563,8 +566,8 @@ export function createClassroomDialogue(shell: HTMLElement, quizEnabled: boolean
     const row = (event.target as HTMLElement).closest<HTMLDivElement>('.transcript-row');
     const index = row ? rows.indexOf(row) : -1;
     if (index < 0) return;
-    if (dialogueStep === 'preview') move(1);
-    else goToLine(index === active ? active + 1 : index);
+    if (dialogueStep === 'preview' || index === active) move(1);
+    else goToLine(index);
   });
   reader.addEventListener('keydown', event => {
     if (editing) return;
@@ -589,6 +592,8 @@ export function createClassroomDialogue(shell: HTMLElement, quizEnabled: boolean
   function showScene(id?: string) {
     if (script[active]?.scene !== id) voice.resetVisit();
     if (id === 'P1') storyReveal.preload(simoneReveal.artwork, gavelReveal.artwork);
+    if (id === openingClassroomScene) storyReveal.preload(mysteryReveal.artwork);
+    if (id === 'P2-arrival' || id === 'P2-1') storyReveal.preload(coleReveal.artwork);
     showMusicScene(id);
     whypocalypseVisible = id === whypocalypseScene;
     const firstImage = whypocalypseVisible ? legendById.get(whypocalypseScene)?.background
@@ -615,7 +620,7 @@ export function createClassroomDialogue(shell: HTMLElement, quizEnabled: boolean
       trial.hide();
       dialogueStep = 'line';
       viewport.removeAttribute('data-establishing-shot');
-      showTranscript(false);
+      panel.hidden = true;
       artwork.cancel();
       clearTimeout(scrollTimer);
       clearQuestion();

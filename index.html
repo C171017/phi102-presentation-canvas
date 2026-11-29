@@ -91,8 +91,14 @@
       <div class="arrival-scene" aria-hidden="true"></div>
       <button class="before-lecture-scene" type="button" aria-label="Begin the lecture"></button>
       <span id="label-instructions" hidden>Drag to move, or hold Shift and use arrow keys while focused. Drag the bottom-right handle to resize. Focus the handle and use arrow keys to resize with the keyboard.</span>
-      <nav id="slide-progress" aria-label="Presentation slides"></nav>
     </main>
+      <div id="presentation-navigation">
+        <nav id="slide-progress" aria-label="Presentation slides"></nav>
+        <nav class="legend-paging" aria-label="Presentation navigation">
+          <button type="button" aria-label="Previous cue" title="Previous cue" aria-keyshortcuts="ArrowUp"></button>
+          <button type="button" aria-label="Next cue" title="Next cue" aria-keyshortcuts="ArrowDown"></button>
+        </nav>
+      </div>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>

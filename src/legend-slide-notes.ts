@@ -187,11 +187,12 @@ export const openingNotes: Record<string, SlideNotes> = {
     source: 'Greco · §2.2, p. 428',
   },
   'P2-6': {
-    title: 'Why hinges can vary',
-    claim: 'Different inquiries can require different starting points.',
+    title: 'Hinges × Contextualism',
+    claim: 'The speaker’s inquiry shapes which assumptions their words can present as already settled.',
     points: [
-      'A listener might take a speaker’s command of English for granted when asking about a color.',
-      'In a language exam, that very ability is what the examiner wants to establish.',
+      'Asking about a color. When I ask what color you see, I take for granted that you understand English. Your answer is evidence about the color.',
+      'Testing someone’s English. In a language exam, I can ask the same question. Your answer now helps establish whether you understand English.',
+      'What changes. Your understanding of English serves as a hinge in the first conversation and becomes the claim we’re testing in the second.',
     ],
     source: 'Greco · §§2.2, 3, pp. 428, 430',
   },
