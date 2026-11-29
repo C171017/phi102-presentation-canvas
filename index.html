@@ -93,7 +93,12 @@
       <span id="label-instructions" hidden>Drag to move, or hold Shift and use arrow keys while focused. Drag the bottom-right handle to resize. Focus the handle and use arrow keys to resize with the keyboard.</span>
     </main>
       <div id="presentation-navigation">
-        <nav id="slide-progress" aria-label="Presentation slides"></nav>
+        <div class="presentation-rail">
+          <div class="presentation-rail-content">
+            <nav id="slide-progress" aria-label="Presentation slides"></nav>
+            <div class="story-collection" aria-label="Collected cards" role="group"></div>
+          </div>
+        </div>
         <nav class="legend-paging" aria-label="Presentation navigation">
           <button type="button" aria-label="Previous cue" title="Previous cue" aria-keyshortcuts="ArrowUp"></button>
           <button type="button" aria-label="Next cue" title="Next cue" aria-keyshortcuts="ArrowDown"></button>

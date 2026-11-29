@@ -1,6 +1,6 @@
 {
-  "revision": 86,
-  "savedAt": "2026-11-29T03:16:50.705Z",
+  "revision": 92,
+  "savedAt": "2026-11-29T05:29:21.137Z",
   "summary": "Edited dialogue · 22. No time to explain",
   "document": {
     "layout": null,
@@ -169,6 +169,9 @@
             ]
           }
         ]
+      },
+      "P2-7": {
+        "sections": []
       }
     },
     "dialogue": {
@@ -210,7 +213,12 @@
       "L7:0:1xawf6j": "Until someone found a way out.",
       "P2-2a:0:596tqo": "[Flash Back. Sunset. A sea wall. Cole is streaming, orange chat slips drifting around him.]",
       "P1:5:1judsgk": "The gallery roars with laughter.",
-      "P1:4:18duhxc": "That gavel, Your Honor, is one of the legendary artifacts."
+      "P1:4:18duhxc": "That gavel, Your Honor, is one of the legendary artifacts.",
+      "contemporary-heading:2:vpqrze": "Neither, Contemporary Contextualism It is.",
+      "contemporary-heading:3:1h2bqcq": "But back then, it had a different name.",
+      "P2-6:3:ssou9y": "O Hinges! Fixed Points Theoretical! Hold still for the duration of this question!",
+      "P2-6:14:19q0aiu": "we remember!",
+      "P2-6:16:1wor9dq": "Different speaker, different hinge!"
     },
     "dialogueStructure": {
       "L0": {
@@ -295,8 +303,14 @@
         "added": [],
         "removed": [
           "P2-7:5:1lme97y",
-          "P2-7:6:1eb5h0f"
-        ]
+          "P2-7:6:1eb5h0f",
+          "P2-7:0:h1togd",
+          "P2-7:1:ddbjwx",
+          "P2-7:2:1jfxuzv",
+          "P2-7:3:15wtr79",
+          "P2-7:4:3jy7e4"
+        ],
+        "order": []
       },
       "L3-continued": {
         "added": [],
@@ -365,31 +379,31 @@
         "removed": [
           "P2-6:24:1wewgjr",
           "P2-6:23:16crp9t",
-          "P2-6:22:1k2msm2"
+          "P2-6:22:1k2msm2",
+          "P2-6:7:we8ngd",
+          "P2-6:12:1k2msm2",
+          "P2-6:18:1k2msm2",
+          "P2-6:20:1k2msm2",
+          "P2-6:10:1k2msm2",
+          "P2-6:4:ovctdw",
+          "P2-6:13:13b6sy0",
+          "P2-6:15:1gdzhto",
+          "P2-6:17:y6g2gg",
+          "P2-6:19:1jji6sj",
+          "P2-6:21:13yut0q"
         ],
         "order": [
           "P2-6:0:z3ql0y",
           "P2-6:1:14b83u4",
           "P2-6:2:9roexy",
           "P2-6:3:ssou9y",
-          "P2-6:4:ovctdw",
           "P2-6:5:1qrzl6w",
           "P2-6:6:16gg74n",
-          "P2-6:7:we8ngd",
           "P2-6:8:14cmav8",
           "P2-6:9:1g49b4",
-          "P2-6:10:1k2msm2",
           "P2-6:11:1lcvsf7",
-          "P2-6:12:1k2msm2",
-          "P2-6:13:13b6sy0",
           "P2-6:14:19q0aiu",
-          "P2-6:15:1gdzhto",
-          "P2-6:16:1wor9dq",
-          "P2-6:17:y6g2gg",
-          "P2-6:18:1k2msm2",
-          "P2-6:19:1jji6sj",
-          "P2-6:20:1k2msm2",
-          "P2-6:21:13yut0q"
+          "P2-6:16:1wor9dq"
         ]
       }
     }

@@ -4,11 +4,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 export async function generateVoiceClips({
-  lines, voice, model, manifestPath, audioDirectory, describe, spokenWords,
+  lines, voice, model, manifestPath, audioDirectory, describe, spokenWords, preserveOtherClips = false,
 }) {
   const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {};
   function saveManifest() {
-    const current = Object.fromEntries([...lines.keys()].flatMap(id => manifest[id] ? [[id, manifest[id]]] : []));
+    const current = preserveOtherClips ? manifest : Object.fromEntries([...lines.keys()].flatMap(id => manifest[id] ? [[id, manifest[id]]] : []));
     const temporary = new URL(manifestPath.href + '.tmp');
     writeFileSync(temporary, JSON.stringify(current, null, 2) + '\n');
     renameSync(temporary, manifestPath);
@@ -47,12 +47,12 @@ export async function generateVoiceClips({
 
     async function generate([id, {
       text = id, input, file, voiceSettings, scene, voice: lineVoice = voice, model: lineModel = model, languageCode = 'en',
-      alignWords,
+      alignWords, context,
     }]) {
       const response = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${lineVoice}/with-timestamps?output_format=mp3_44100_128`, {
         method: 'POST',
         headers: { 'xi-api-key': key, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: input, model_id: lineModel, language_code: languageCode ?? undefined, voice_settings: voiceSettings }),
+        body: JSON.stringify({ text: input, model_id: lineModel, language_code: languageCode ?? undefined, voice_settings: voiceSettings, ...context }),
         signal: AbortSignal.timeout(90_000),
       });
       if (!response.ok) {
@@ -70,7 +70,7 @@ export async function generateVoiceClips({
       writeFileSync(new URL(file, audioDirectory), Buffer.from(result.audio_base64, 'base64'));
       return { id, clip: { file, words, ...(id !== text && { text }), ...(alignWords && { phrases: true }) } };
     }
-  } else if (Object.keys(manifest).length !== lines.size) saveManifest();
+  } else if (!preserveOtherClips && Object.keys(manifest).length !== lines.size) saveManifest();
 }
 
 function readKeychain() {

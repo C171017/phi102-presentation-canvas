@@ -1,5 +1,6 @@
 import type { StoryScene } from './story-text';
 import { trialArt } from './trial-art';
+import { doorAssemblyFrames } from './door-assembly';
 
 export const inkOceanStory = {
   "L0": {
@@ -412,8 +413,8 @@ export const inkOceanStory = {
     title: "The source",
     summary: "With nothing held fixed, every question feeds the flood.",
     illustration: {
-      src: "/generated/backgrounds/ink-ocean/P2-5-the-source.webp",
-      alt: "In a flooded ruin, an empty door frame with one brass hinge pours out a column of tiny black question marks while Simone stands in the ink water.",
+      src: doorAssemblyFrames[0],
+      alt: "Simone stands alone in a flooded ruin as a storm of question marks spills from an empty doorframe with one brass hinge.",
     },
     paragraphs: [
       "[A flooded ruin on the hilltop. Where a door should be: an empty frame with one brass hinge. Question marks seep out of it like fog across black ink water.]",
@@ -431,8 +432,8 @@ export const inkOceanStory = {
     title: "No time to explain",
     summary: "Each hinge spoken aloud becomes one plank of the door.",
     illustration: {
-      src: "/generated/backgrounds/ink-ocean/P2-6-no-time-to-explain.webp",
-      alt: "Simone and Cole push a half-built door of black ink planks shut against a flood of question marks as the brass hinge glows with engraved lines.",
+      src: doorAssemblyFrames[1],
+      alt: "Simone and Cole brace against the doorframe as the question storm blows into the courtyard and ink planks begin to form.",
     },
     paragraphs: [
       "[Splashing footsteps. Cole arrives, out of breath.]",

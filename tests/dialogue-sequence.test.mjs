@@ -6,13 +6,13 @@ import { buildSync } from 'esbuild';
 
 const bundle = buildSync({
   stdin: {
-    contents: "export * from './classroom-cues'; export * from './live-protocol'; export { slides } from './slide-content';",
+    contents: "export * from './classroom-cues'; export * from './live-protocol'; export { slides, legendById } from './slide-content'; export { doorAssemblyFrames } from './door-assembly';",
     resolveDir: fileURLToPath(new URL('../src/', import.meta.url)),
   },
   bundle: true, write: false, format: 'esm',
 });
 const { authoredCues, buildClassroomScript, customCueNumber, inkPassageStarts, joinInkPassageEdits,
-  firstPresentationCue, establishingCueOffset, transcriptPreviewCue, customCueOffset, slides } =
+  firstPresentationCue, establishingCueOffset, transcriptPreviewCue, customCueOffset, slides, legendById, doorAssemblyFrames } =
   await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
 
 const id = n => 'line-' + n.toString(16).padStart(12, '0') + '0'.repeat(20);
@@ -99,6 +99,21 @@ test('the sea train comes into focus on the three distinct chat replies', () => 
     'P2-2a-flashback-train.webp',
     'P2-2a-flashback-train.webp',
   ]);
+});
+
+test('the door assembles in order even when the closing dialogue is removed', () => {
+  const scene = 'P2-6';
+  const removed = authoredCues(scene).filter(cue => cue.number >= 22 && cue.number <= 24).map(cue => cue.key);
+  const sequence = buildClassroomScript({ [scene]: { added: [], removed } }).filter(cue => cue.scene === scene);
+  const changes = sequence.filter(cue => cue.background);
+  assert.deepEqual([
+    legendById.get('P2-5').background,
+    legendById.get(scene).background,
+    ...changes.map(cue => cue.background),
+  ], doorAssemblyFrames);
+  assert.equal(changes[0].text, '…Here!');
+  assert.equal(changes.find(cue => cue.background === doorAssemblyFrames[7]).text, 'Different door, different hinge!');
+  assert.ok(changes.slice(-5).every(cue => cue.silent));
 });
 
 test('newer insertions follow their anchor immediately and survive its removal', () => {

@@ -1,3 +1,5 @@
+import { doorAssemblyDirectory } from './door-assembly';
+
 type Bounds = readonly [left: number, top: number, width: number, height: number];
 
 // These bounds frame the speaker's head and upper body on a 400-wide reference grid.
@@ -41,8 +43,8 @@ const artworkSpeakers: Record<string, Record<string, Bounds>> = {
     Simone: [44, 38, 61, 94], Cole: [300, 32, 59, 103],
   },
   'P2-4-the-omen': { Simone: [287, 52, 79, 98] },
-  'P2-6-no-time-to-explain': {
-    Simone: [50, 24, 103, 121], Cole: [151, 28, 86, 90],
+  'door-assembly': {
+    Simone: [60, 30, 99, 112], Cole: [145, 25, 71, 79],
   },
 };
 
@@ -82,7 +84,8 @@ export function createSpeakerOutline() {
     element,
     clear,
     show(artwork: string, speaker: string, turn = 0) {
-      const name = artwork.split('/').pop()?.replace(/\.webp$/, '') ?? '';
+      const name = artwork.startsWith(doorAssemblyDirectory) ? 'door-assembly'
+        : artwork.split('/').pop()?.replace(/\.webp$/, '') ?? '';
       const speakers = artworkSpeakers[name];
       const bounds = speaker === 'Y' ? speakers?.[`Y${turn + 1}`] ?? speakers?.Y : speakers?.[speaker];
       if (!bounds) { clear(); return; }

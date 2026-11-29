@@ -2775,3 +2775,115 @@ Decision recorded in Pacific time from the pop-up design chat.
 > use this one but generate a version where the upper chracter section turns to like a mr mysetiours and name change to ? This is for because like contextualism has been appeared twice, or like has two different first appearance. The first one is begin before lecture. So the mysterious one is for the before lecture or like the lecture, the first few slides where we haven't really introduced the contextualism character call as a character. So that part we use this like mysterious card. And for the non-mysterious version, it's going to be appear when like call is first introduced in the story.
 
 Use the silhouette and “?” after Professor Lin’s first definition of contextualism. Use the named portrait after Cole asks about the door at his first spoken story cue. Both cards use “13 + B = Contextualism” and the definition paraphrased from Greco, p. 425.
+
+## 2026-11-28T19:52:20-08:00 · Collect and reopen story reveal cards
+
+Decision recorded in Pacific time in the [card collection chat](codex://threads/01a2256b-ed7c-7ae3-bb2b-b46d3f51fb35).
+
+> After you click continue, they're going to maybe contract or just transform into that little representation diagram or graph for a little icon, and they're going to flow or fly to the corresponding section where it's another section right below the chapter selection。And you first have like one section for a character and the other section for the legendary artifacts。And where if you click them, you can review on those cards。
+
+Continue shrinks a first-appearance card into a thumbnail and sends it to Characters or Legendary Artifacts below the chapter rail. Open a collected thumbnail to review the full card. The collection lasts for the loaded presentation. The mystery speaker's slot becomes Cole when his named card is collected. As an implementation choice, the Hinge uses the existing canvas prop and appears when advancing from The source, where the Hinge first appears on the door frame. Reduced motion adds the thumbnail immediately.
+
+## 2026-11-28T19:53:25-08:00 · Use artwork alone for the collected cards
+
+Decision recorded in Pacific time in the [card collection chat](codex://threads/01a2256b-ed7c-7ae3-bb2b-b46d3f51fb35).
+
+> we don't need these lables, and no box either
+
+> Once they fly to their position, there's just going to be like little thing, be there without any label and background. It's just those visual graph things themselves
+
+Show transparent character and prop artwork beneath the chapter rail. The character and artifact rows appear as their first cards are collected. Omit headings, captions, and containers with visible backgrounds. Give each icon an accessible name and keep the full card available on click.
+
+## 2026-11-28T19:54:37-08:00 · Show the story scenes in the Routes & Versions submenu
+
+Decision recorded in Pacific time from the canvas navigation request.
+
+> for thisfor the subpert for routes & vresions secitons only keep the ones that we actually have
+
+List The Trial and the Door World scenes through White in this submenu. The standalone reference slides remain available on the canvas and in the presentation sequence.
+
+## 2026-11-28T19:55:24-08:00 · Align collected icons and center the Close label
+
+Decision recorded in Pacific time in the [card collection chat](codex://threads/01a2256b-ed7c-7ae3-bb2b-b46d3f51fb35).
+
+> it should be like vertically alighed with the chatper selection seciton
+
+> also close should be horizotnally centere alinged
+
+Align each collected icon with the chapter buttons in a single vertical column. Center the Close label within each review card's illustrated plaque.
+
+## 2026-11-28T19:56:18-08:00 · Enlarge and space the collected icons
+
+Decision recorded in Pacific time in the [card collection chat](codex://threads/01a2256b-ed7c-7ae3-bb2b-b46d3f51fb35).
+
+> also make those little visual a bit larger and more space between each other and the character section should have like a reletively bigger gap for the division of characer section adn teh legendary artifacts sections
+
+Use up to 50 px for the artwork, 10 px between icons in a group, and 24 px between the characters and artifacts. Reduce these dimensions for shorter viewports. Keep the spacing as the visual division between the groups.
+
+## 2026-11-28T19:57:04-08:00 · Give each collected card a fixed landing position
+
+Decision recorded in Pacific time in the [card collection chat](codex://threads/01a2256b-ed7c-7ae3-bb2b-b46d3f51fb35).
+
+> and think of each of them shoudl have their predefiend position so they just go to theeir predefined positiosn not liek first come first palced
+
+Reserve the character positions for the mystery speaker or Cole first and Simone second. Reserve the artifact positions for the Gavel first and the Hinge second. Empty positions stay invisible. Unlocking a card fills its own position, and replacing the mystery silhouette with Cole keeps the same destination.
+
+## 2026-11-28T19:59:38-08:00 · Use the rotating-arrow Hinge reveal
+
+Decision recorded in Pacific time from the pop-up design chat.
+
+> let's use this one
+
+> **A local foundation for an inquiry. We take it for granted so we can reason from it.  use this**
+
+> and then apply it
+
+Use the selected indigo-and-gold card with the arrow circling the pivot for the Hinge’s existing reveal. The card shows the name and approved two-sentence definition. Use the same card when opening the collected Hinge.
+
+## 2026-11-28T20:04:49-08:00 · Define sensitive invariantism on Simone’s card
+
+Decision recorded in Pacific time from the pop-up design chat.
+
+> use one apply that one
+
+Use “Knows” means the same thing across conversations. Whether someone knows can depend on their own circumstances and what’s at stake for them.
+
+## 2026-11-28T20:26:15-08:00 · Build the Door World door one hinge and plank at a time
+
+Decision recorded in Pacific time from the Door World artwork chat.
+
+> this storm, the question storm should feel like coming out of the door
+
+> once you have a new hinge in a new context, you're gonna have one plank
+
+> all the hinges should look the same
+
+Keep the doorway and camera aligned from Simone’s discovery through the assembly. Start with a single centered brass hinge on the right upright. The storm blows through the opening into the courtyard. Cole joins Simone at the left jamb, and the first two planks form where their hands can press. Later hinges are equal-size copies of the first and appear before their matching planks. The [16-frame draft](../output/imagegen/door-hinge-assembly/README.md) leaves cue timing for a later pass.
+
+## 2026-11-28T20:33:46-08:00 · Play the 16 door frames with the existing dialogue
+
+Decision recorded in Pacific time from the Door World artwork chat.
+
+> Apply them and track it frame by frame to see if there is any obvious problem。And trying to sync them up with the dialogue。
+
+Show Simone’s discovery in The source and keep the Hinge reveal before Cole arrives. In No time to explain, the first plank appears on Simone’s “Here.” The next hinge arrivals use the words, memory, eyesight, and ground cues. The remaining five frames play as artwork after “The door is here!” so the lower hinges and the last two planks remain visible. White follows as an artwork-only beat when its transcript is empty.
+
+## 2026-11-28T21:21:03-08:00 · Keep the dialogue box visible while the door assembles
+
+Decision recorded in Pacific time in the [Door World artwork chat](codex://threads/01a2251f-e7d8-7371-833e-c741445e533e).
+
+> right now the dialgoue box flahses like somethimes it is there sometimes it isn't fix it
+
+Keep the dialogue box open after the opening shot of No time to explain. Silent hinge and plank cues change the artwork while holding the preceding transcript line, including “The door is here!” through the five closing frames. White still opens on its artwork.
+
+## 2026-11-28T21:29:21-08:00 · Use the shortened door chant
+
+Decision recorded in Pacific time in the [Door World artwork chat](codex://threads/01a2251f-e7d8-7371-833e-c741445e533e) with the approved lines in the [slide draft](https://chatgpt.com/space/page_9a6e6b0d25bc8191aaed689287fd90a2).
+
+> let us use this version update teh wesbite
+
+Use the eleven cues in the approved draft for No time to explain. Reveal a plank on each of Simone’s two chant echoes. Hold Cole’s “Different speaker, different hinge!” through the remaining assembly frames and cut to White.
+
+> also regerneate the audio where also make sure those little controls for the generation that so the generated clips would sound coherent in that scene.
+
+Keep the Japanese dub with the established voices. Use neighboring Japanese lines for delivery continuity and preserve the existing scene stability. Give the invocation a deliberate pace, Simone’s echo a lighter delivery, and Cole’s final line a quick two-part cadence.

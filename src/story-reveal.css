@@ -1,10 +1,16 @@
-.story-reveal {
+:is(.story-reveal, .story-reveal-flight) {
   --paper: url('./assets/courtroom-reveals/simone-paper.webp');
   --footer: url('./assets/courtroom-reveals/simone-footer.webp');
   --footer-aspect: 833 / 107;
   --copy-inset-left: 12%;
   --copy-inset-right: 19%;
   --plaque: polygon(33.5% 4%, 62.8% 4%, 59.4% 63%, 30.1% 63%);
+  --plaque-inner: polygon(34.3% 10%, 61.5% 10%, 58.6% 57%, 31.4% 57%);
+  --plaque-text-center: 46.45%;
+  --plaque-color: #124339;
+}
+
+.story-reveal {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -23,22 +29,39 @@
   place-items: center;
 }
 
-.story-reveal.is-artifact {
+:is(.story-reveal, .story-reveal-flight).is-artifact {
   --paper: url('./assets/courtroom-reveals/gavel-paper.webp');
   --footer: url('./assets/courtroom-reveals/gavel-footer.webp');
   --footer-aspect: 802 / 111;
   --copy-inset-left: 9%;
   --copy-inset-right: 8%;
   --plaque: polygon(34.6% 7%, 65.1% 7%, 61.6% 65%, 31.2% 65%);
+  --plaque-inner: polygon(35.5% 13%, 63.8% 13%, 60.7% 59%, 32.5% 59%);
+  --plaque-text-center: 48.125%;
+  --plaque-color: #6d291b;
 }
 
-.story-reveal:is([data-reveal='contextualism'], [data-reveal='cole']) {
+:is(.story-reveal, .story-reveal-flight):is([data-reveal='contextualism'], [data-reveal='cole']) {
   --paper: url('./assets/contextualism-reveals/cole-paper.webp');
   --footer: url('./assets/contextualism-reveals/cole-footer.webp');
   --footer-aspect: 1122 / 204;
   --copy-inset-left: 13%;
   --copy-inset-right: 13%;
   --plaque: polygon(31% 7%, 70% 7%, 65.5% 60%, 26.5% 60%);
+  --plaque-inner: polygon(32% 12%, 68.5% 12%, 64.5% 55%, 28% 55%);
+  --plaque-text-center: 48.25%;
+}
+
+:is(.story-reveal, .story-reveal-flight)[data-reveal='hinge'] {
+  --paper: url('./assets/hinge-reveal/paper.webp');
+  --footer: url('./assets/hinge-reveal/footer.webp');
+  --footer-aspect: 1122 / 202;
+  --copy-inset-left: 13%;
+  --copy-inset-right: 13%;
+  --plaque: polygon(31% 6%, 70% 6%, 65.5% 60%, 26.5% 60%);
+  --plaque-inner: polygon(32% 11%, 68.5% 11%, 64.5% 55%, 28% 55%);
+  --plaque-text-center: 48.25%;
+  --plaque-color: #124339;
 }
 
 .story-reveal::backdrop { background: rgb(8 15 25 / 57%); }
@@ -63,14 +86,17 @@
   clip-path: inset(50%);
 }
 
-#story-reveal-description {
+.story-reveal-copy { background: var(--paper) center / 100% 100% no-repeat; }
+
+.story-reveal-description {
   margin: 0;
   padding: .8cqi var(--copy-inset-right) 1cqi var(--copy-inset-left);
-  background: var(--paper) center / 100% 100% no-repeat;
   font: 500 clamp(16px, 3cqi, 21px)/1.22 Georgia, serif;
   text-align: center;
   text-wrap: pretty;
 }
+
+[data-reveal='hinge'] .story-reveal-description { padding-block: 2cqi; }
 
 .story-reveal-footer {
   position: relative;
@@ -91,12 +117,98 @@
   cursor: pointer;
 }
 
-.classroom-stage .story-reveal-footer button:focus-visible {
+#presentation-shell .story-reveal-footer button:focus-visible {
   outline: none;
   filter: brightness(1.22) saturate(1.12);
 }
 .story-reveal-footer button:hover { filter: brightness(1.16); }
 .story-reveal-footer button:active { filter: brightness(.87); }
+
+.story-reveal.is-review .story-reveal-footer button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--plaque-color);
+  clip-path: var(--plaque-inner);
+}
+.story-reveal.is-review .story-reveal-footer button::after {
+  content: 'Close';
+  position: absolute;
+  inset: 4% auto 37% var(--plaque-text-center);
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  color: #fff1cd;
+  font: italic 700 3.8cqi/1 Georgia, serif;
+}
+
+.story-collection {
+  position: absolute;
+  inset: calc(100% + clamp(7px, 2dvh, 14px)) 0 auto;
+  display: grid;
+  gap: clamp(10px, 3.2dvh, 24px);
+}
+.story-collection-slots {
+  display: grid;
+  justify-items: center;
+  gap: clamp(4px, 1.4dvh, 10px);
+  --story-token-size: clamp(26px, 8dvh, 50px);
+}
+.story-collection-slot {
+  display: grid;
+  place-items: center;
+  width: max(34px, var(--story-token-size));
+  min-height: var(--story-token-size);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.story-collection-slot[data-locked] { visibility: hidden; }
+.story-collection-slot:focus-visible { outline: 2px solid #ffe29b; outline-offset: -1px; }
+.story-collection-slot:is(:hover, :focus-visible) .story-collection-icon { scale: 1.07; }
+.story-collection-icon {
+  position: relative;
+  display: block;
+  width: var(--story-token-size);
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.story-collection-icon img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--token-zoom, 100%);
+  max-width: none;
+  transform: translate(var(--token-x, -50%), var(--token-y, -50%));
+  filter: drop-shadow(0 1px 1px #111719a8);
+  pointer-events: none;
+}
+.story-collection-icon:is([data-reveal='contextualism'], [data-reveal='cole'], [data-reveal='simone']) {
+  --token-zoom: 185%;
+  --token-x: -55%;
+  --token-y: 0%;
+  mask-image: linear-gradient(#000 85%, transparent);
+}
+.story-collection-icon:is([data-reveal='contextualism'], [data-reveal='cole'], [data-reveal='simone']) img {
+  top: 0;
+  filter: drop-shadow(0 0 .6px #e9cf9ca8) drop-shadow(0 1px 1px #111719a8);
+}
+.story-collection-icon[data-reveal='simone'] { --token-zoom: 115%; --token-x: -53%; }
+.story-collection-icon[data-reveal='contextualism'] img {
+  filter: brightness(0) drop-shadow(0 0 1px #deb168) drop-shadow(0 0 1px #deb168);
+}
+.story-reveal-flight {
+  position: fixed;
+  z-index: 32;
+  pointer-events: none;
+  color: #1d160f;
+}
+.story-reveal-flight > * {
+  position: absolute;
+  translate: -50% -50%;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .story-reveal[open]::backdrop { animation: courtroom-dim 220ms ease-out both; }
@@ -111,6 +223,7 @@
   .story-reveal[data-reveal='contextualism'][open] .story-reveal-card {
     animation: contextualism-teaser 340ms ease-out both;
   }
+  .story-reveal.is-review[open] .story-reveal-card { animation: contextualism-teaser 180ms ease-out both; }
   @keyframes courtroom-dim { from { opacity: 0; } to { opacity: 1; } }
   @keyframes simone-cut-in {
     0% { opacity: 0; transform: translate(-21%, 4%) rotate(-5deg) skewX(-6deg) scale(.94); }
@@ -146,6 +259,8 @@
     background: ButtonFace;
     color: ButtonText;
   }
-  .classroom-stage .story-reveal-footer button:focus-visible { outline: 2px solid Highlight; }
+  #presentation-shell .story-reveal-footer button:focus-visible { outline: 2px solid Highlight; }
   .story-reveal-footer button::after { content: 'Continue'; }
+  .story-reveal.is-review .story-reveal-footer button::before { display: none; }
+  .story-reveal.is-review .story-reveal-footer button::after { inset: 0; translate: none; color: ButtonText; }
 }

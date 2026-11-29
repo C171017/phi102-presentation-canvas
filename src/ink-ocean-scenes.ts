@@ -119,7 +119,7 @@ export const legendSlides = (Object.keys(inkOceanStory) as StorySceneId[])
 
 export function hasEstablishingShot(scene: InkOceanScene, index: number): boolean {
   if (index === 0) return Boolean(scene.background);
-  if (inkPassages.has(scene.id) || scene.id === 'P1' || scene.id === 'P2-1' || scene.id === 'P2-2a') return false; // Change artwork with the dialogue cue.
+  if (inkPassages.has(scene.id) || scene.id === 'P1' || scene.id === 'P2-1' || scene.id === 'P2-2a' || scene.id === 'P2-6') return false; // Change artwork with the dialogue cue.
   const background = scene.cues[index]?.background;
   return Boolean(background && background !== scene.cues[index - 1]?.background);
 }

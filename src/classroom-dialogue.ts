@@ -3,14 +3,20 @@ import { createPaperMiniSlide } from './paper-mini-slide';
 import { createTrialDialogue } from './trial-dialogue';
 import { createDialogueVoice } from './timed-dialogue';
 import { createDoorClosingMusic } from './door-closing-music';
+import { doorAssemblyFrames } from './door-assembly';
 import { isDoorWorldScene, isSimoneCue } from './simone-voice-lines';
 import { createDialogueFrame } from './dialogue-frame';
 import { createSpeakerOutline } from './speaker-outline';
 import { createOperationBecause } from './operation-because';
 import { createStoryReveal, type StoryReveal } from './story-reveal';
+import { hingeArtwork } from './hinge-door';
+import { gavelArtwork } from './gavel-scene';
+import coleIcon from './assets/full-body-cast/cole.webp';
+import simoneIcon from './assets/full-body-cast/simone.webp';
 import coleCard from './assets/contextualism-reveals/cole-header.webp';
 import mysteryCard from './assets/contextualism-reveals/mystery-header.webp';
 import gavelCard from './assets/courtroom-reveals/gavel-header.webp';
+import hingeCard from './assets/hinge-reveal/header.webp';
 import { regressSceneDestination } from './regress-responses';
 import portrait from './assets/professor-lin-classroom.webp';
 import simoneCard from './assets/courtroom-reveals/simone-header.webp';
@@ -30,24 +36,30 @@ const whypocalypseScene = 'L3-continued';
 const whypocalypseLoopUrl = '/generated/backgrounds/ink-ocean/L3-whypocalypse-loop-2k.mp4';
 const simoneReveal: StoryReveal = {
   id: 'simone',
+  collectionKey: 'simone',
   artwork: simoneCard,
+  iconArtwork: simoneIcon,
   name: 'Simone',
   role: 'The Subject',
   subtitle: 'Sensitive invariantism',
-  description: '“Foundationally justified” has a fixed meaning. What Simone is entitled to take for granted depends on her own circumstances.',
+  description: '“Knows” means the same thing across conversations. Whether someone knows can depend on their own circumstances and what’s at stake for them.',
   catchphrase: 'Of course I’m sensitive. Have you seen the stakes?',
 };
 const gavelReveal: StoryReveal = {
   id: 'gavel',
+  collectionKey: 'gavel',
   kind: 'artifact',
   artwork: gavelCard,
+  iconArtwork: gavelArtwork,
   name: 'The Gavel',
   subtitle: 'Justification as a social activity',
   description: 'An epistemic community’s norms help determine whose objections call for reasons. The Gavel lets a claim serve as a local foundation when no one in the epistemic community entitled to object would challenge it.',
 };
 const coleReveal: StoryReveal = {
   id: 'cole',
+  collectionKey: 'cole',
   artwork: coleCard,
+  iconArtwork: coleIcon,
   name: 'Cole',
   role: 'The Speaker',
   subtitle: 'Contextualism',
@@ -60,16 +72,27 @@ const mysteryReveal: StoryReveal = {
   artwork: mysteryCard,
   name: '?',
 };
+const hingeReveal: StoryReveal = {
+  id: 'hinge',
+  collectionKey: 'hinge',
+  kind: 'artifact',
+  artwork: hingeCard,
+  iconArtwork: hingeArtwork,
+  name: 'The Hinge',
+  description: 'A local foundation for an inquiry. We take it for granted so we can reason from it.',
+};
 const trialCues = authoredCues('P1');
 const simoneDebut = trialCues.find(cue => cue.speaker === 'Simone' && !cue.kind);
 const gavelDebut = trialCues.find(cue => cue.kind === 'direction' && cue.text === 'The gallery roars with laughter.');
 const contextualismIntro = authoredCues(openingClassroomScene)[0];
 const coleDebut = authoredCues('P2-1').find(cue => cue.speaker === 'Cole' && !cue.kind);
+const hingeDebut = authoredCues('P2-5')[0];
 const revealsByCue = new Map<string, StoryReveal>();
 if (simoneDebut) revealsByCue.set(simoneDebut.key, simoneReveal);
 if (gavelDebut) revealsByCue.set(gavelDebut.key, gavelReveal);
 if (contextualismIntro) revealsByCue.set(contextualismIntro.key, mysteryReveal);
 if (coleDebut) revealsByCue.set(coleDebut.key, coleReveal);
+if (hingeDebut) revealsByCue.set(hingeDebut.key, hingeReveal);
 
 type DialogueStep = 'artwork' | 'preview' | 'line';
 type CueSelection = { local?: boolean; step?: DialogueStep; playVoice?: boolean };
@@ -170,7 +193,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
   const voice = createDialogueVoice();
   const showMusicScene = createDoorClosingMusic(stage);
   const trial = createTrialDialogue(stage, () => move(1));
-  const storyReveal = createStoryReveal(stage, navigation);
+  const storyReveal = createStoryReveal(shell, navigation);
   let onCueChange: (() => void) | undefined;
   shell.append(stage);
 
@@ -252,6 +275,8 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
   }
   const artwork = createDialogueFrame(url => {
     viewport.style.setProperty('--regress-background', `url("${url}")`);
+    const doorFrame = doorAssemblyFrames.indexOf(url);
+    if (doorFrame >= 0) artwork.preload(...doorAssemblyFrames.slice(Math.max(0, doorFrame - 2), doorFrame + 4));
     const images = passageImages.get(script[active]?.scene);
     if (images) {
       showPassageArtwork(url);
@@ -262,6 +287,17 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
     if (!line || line.silent || line.kind || line.scene === 'P1') return;
     speakerOutline.show(url, line.speakerId ?? line.speaker, unlabeledYTurn(line));
   });
+  function cueArtwork(index: number) {
+    const { scene, background } = script[index];
+    if (scene === 'P2-6') {
+      // The assembled door holds until the next hinge or plank cue changes it.
+      const first = firstCue.get(scene)!;
+      for (let cue = index; cue >= first; cue--) {
+        if (script[cue].background) return script[cue].background;
+      }
+    }
+    return background ?? legendById.get(scene)?.background;
+  }
   function photoAt(index: number) {
     const line = script[index];
     const scene = line && legendById.get(line.scene);
@@ -272,30 +308,35 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
   function hasArtworkStep(index: number) {
     return Boolean(photoAt(index)) || index === firstCue.get(openingClassroomScene);
   }
+  function artworkOnly(scene: string) {
+    if (legendById.get(scene)?.imageOnly) return true;
+    const first = firstCue.get(scene);
+    return scene === 'P2-7' && first !== undefined && first === lastCue.get(scene) && script[first].silent === true;
+  }
   function opensTranscript(index: number) {
     const { scene } = script[index];
-    return index === firstCue.get(scene) && scene !== 'P1' && scene !== whypocalypseScene &&
-      !legendById.get(scene)?.imageOnly;
+    return index === firstCue.get(scene) && scene !== 'P1' && scene !== whypocalypseScene && !artworkOnly(scene);
   }
-  function highlight(index: number) {
-    if (highlighted === index) return;
-    if (highlighted >= 0) rows[highlighted].removeAttribute('aria-current');
-    highlighted = index;
-    speakerOutline.clear();
+  function highlight(index: number, transcriptIndex = index) {
+    if (highlighted !== transcriptIndex) {
+      if (highlighted >= 0) rows[highlighted].removeAttribute('aria-current');
+      highlighted = transcriptIndex;
+      speakerOutline.clear();
+      const speaker = script[highlighted];
+      characters.forEach(actor => actor.classList.toggle('is-speaking', !speaker?.silent && actor.dataset.speaker === speaker?.speaker));
+      rows[highlighted]?.setAttribute('aria-current', 'true');
+    }
     const line = script[index];
-    characters.forEach(actor => actor.classList.toggle('is-speaking', !line?.silent && actor.dataset.speaker === line?.speaker));
     const legend = line && legendById.get(line.scene);
     if (line) notes.show(line.scene);
     if (legend) {
-      const background = line.background ?? legend.background;
+      const background = cueArtwork(index);
       if (background) artwork.show(background);
       else {
         artwork.cancel();
         viewport.style.removeProperty('--regress-background');
       }
     }
-
-    rows[index]?.setAttribute('aria-current', 'true');
   }
   function centeredLine() {
     const nearest = rows.reduce((best, row, index) =>
@@ -397,7 +438,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
     return reveal ? storyReveal.show(reveal, onDismiss) : false;
   }
   function select(index: number, { local = false, step = 'line', playVoice = true }: CueSelection = {}) {
-    storyReveal.hide();
+    if (storyReveal.premiere) storyReveal.hide();
     voice.stop();
     clearQuestion();
     const line = script[index];
@@ -424,7 +465,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
     if (step === 'preview') {
       highlight(-1);
       notes.show(line.scene);
-      const background = line.background ?? legendById.get(line.scene)?.background;
+      const background = cueArtwork(index);
       if (background) artwork.show(background);
       announcement.textContent = 'Dialogue open. Advance to start the first line.';
       const firstVisible = rows.findIndex(row => !row.hidden);
@@ -432,7 +473,14 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
       if (local) onCueChange?.();
       return;
     }
-    highlight(index);
+    let transcriptIndex = index;
+    if (line.scene === 'P2-6' && line.silent) {
+      // Artwork-only cues advance the assembly without interrupting the transcript.
+      const first = firstCue.get(line.scene)!;
+      while (transcriptIndex >= first && script[transcriptIndex].silent) transcriptIndex--;
+      if (transcriptIndex < first) transcriptIndex = -1;
+    }
+    highlight(index, transcriptIndex);
     playSelectedCue(index, playVoice);
     if (index === lastCue.get(line.scene)) operation.markViewed(line.scene);
     if (index === questionIndex && (quizEnabled || presenter)) {
@@ -454,7 +502,9 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
     if (local) onCueChange?.();
     // Entering or leaving the quiz can change which transcript rows are visible.
     // Snap to its new geometry before processing any further scroll gestures.
-    if (!inCourt && !rows[index].hidden) reader.scrollTo({ top: center(index), behavior: 'instant' });
+    if (!inCourt && rows[transcriptIndex] && !rows[transcriptIndex].hidden) {
+      reader.scrollTo({ top: center(transcriptIndex), behavior: 'instant' });
+    }
   }
   function skipSilentText(index: number, direction: number) {
     while (script[index]?.silent && (script[index].phase === 'reveal' || (script[index].phase === 'result' && !tally))) index += direction;
@@ -500,6 +550,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
   }
   function move(direction: number) {
     if (editing) return;
+    if (storyReveal.reviewing) { storyReveal.hide(); return; }
     if (storyReveal.open) {
       if (direction > 0) { storyReveal.dismiss(); return; }
       storyReveal.hide();
@@ -510,7 +561,10 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
       return;
     }
     if (dialogueStep === 'artwork') {
-      if (direction > 0 && legendById.get(script[active].scene)?.imageOnly) goToLine(active + 1, true);
+      if (direction > 0 && artworkOnly(script[active].scene)) {
+        if (showCueReveal(active, () => goToLine(active + 1, true))) onCueChange?.();
+        else goToLine(active + 1, true);
+      }
       else if (direction > 0) select(active, { local: true, step: opensTranscript(active) ? 'preview' : 'line' });
       else goToLine(active - 1, true);
       return;
@@ -547,7 +601,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
     return true;
   }
   function stepDialogue(direction: number) {
-    if (stage.hidden) return false;
+    if (stage.hidden && !storyReveal.reviewing) return false;
     move(direction);
     return true;
   }
@@ -590,10 +644,12 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
   }).observe(reader);
 
   function showScene(id?: string) {
+    if (id === 'P2-6' && script[active]?.scene === 'P2-5' && storyReveal.remotePremiere) storyReveal.dismiss();
     if (script[active]?.scene !== id) voice.resetVisit();
-    if (id === 'P1') storyReveal.preload(simoneReveal.artwork, gavelReveal.artwork);
-    if (id === openingClassroomScene) storyReveal.preload(mysteryReveal.artwork);
-    if (id === 'P2-arrival' || id === 'P2-1') storyReveal.preload(coleReveal.artwork);
+    if (id === 'P1') storyReveal.preload(simoneReveal, gavelReveal);
+    if (id === openingClassroomScene) storyReveal.preload(mysteryReveal);
+    if (id === 'P2-arrival' || id === 'P2-1') storyReveal.preload(coleReveal);
+    if (id === 'P2-4' || id === 'P2-5') storyReveal.preload(hingeReveal);
     showMusicScene(id);
     whypocalypseVisible = id === whypocalypseScene;
     const firstImage = whypocalypseVisible ? legendById.get(whypocalypseScene)?.background
@@ -608,14 +664,15 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
     const nextBackground = nextScene && legendById.get(nextScene)?.background;
     if (id === 'P2-1' || id === 'P2-2a') artwork.preload(...trainFrames);
     else if (nextBackground) artwork.preload(nextBackground);
-    else if (script[active]?.scene === 'P2-1' || script[active]?.scene === 'P2-2a') artwork.preload();
+    else if (id !== 'P2-5' && id !== 'P2-6' &&
+      ['P2-1', 'P2-2a', 'P2-5', 'P2-6'].includes(script[active]?.scene)) artwork.preload();
     introIndex = introScenes.findIndex(scene => scene === id);
     const index = script.findIndex(line => line.scene === id);
     stage.hidden = index < 0 && introIndex < 0;
     const nextLine = id === 'P1' && script[pendingTrialLine]?.scene === id ? pendingTrialLine : index;
     pendingTrialLine = -1;
     if (index < 0) {
-      storyReveal.hide();
+      if (storyReveal.premiere) storyReveal.hide();
       voice.stop();
       trial.hide();
       dialogueStep = 'line';
@@ -736,7 +793,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
       if (active < 0) return 0;
       if (dialogueStep === 'preview') return transcriptPreviewCue;
       const current = script[active];
-      if (storyReveal.open) return storyRevealCueOffset + current.number;
+      if (storyReveal.premiere) return storyRevealCueOffset + current.number;
       const establishing = dialogueStep === 'artwork';
       if (!current.original) return current.number * 2 + Number(establishing);
       const offset = establishing ? establishingCueOffset : trialRevealed ? revealedTrialCueOffset : 0;
@@ -755,7 +812,9 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
         const index = script.findIndex(line => line.scene === scene && line.number === cue - storyRevealCueOffset &&
           line.original && revealsByCue.has(line.key));
         if (index < 0) return;
-        if (index !== active || dialogueStep !== 'line') select(index);
+        if (storyReveal.remotePremiere && index > active) storyReveal.dismiss();
+        const step = legendById.get(scene)?.imageOnly ? 'artwork' : 'line';
+        if (index !== active || dialogueStep !== step) select(index, { step });
         if (scene === 'P1') {
           trial.reveal();
           trialRevealed = true;
@@ -769,6 +828,10 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
       let index = script.findIndex(line => line.scene === scene && line.number === number && line.original !== custom);
       if (!custom && number === 0 && (photoStep || index < 0)) index = first;
       if (index < 0) return;
+      if (storyReveal.remotePremiere) {
+        if (index > active) storyReveal.dismiss();
+        else storyReveal.hide();
+      }
       if (revealed) {
         if (index !== active || dialogueStep === 'artwork') select(index);
         trial.reveal();
@@ -777,7 +840,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
       }
       const step = photoStep ? 'artwork' : 'line';
       if (index === active && step === dialogueStep && !trialRevealed) return;
-      if (photoStep ? hasArtworkStep(index) : !legendById.get(scene)?.imageOnly) select(index, { step });
+      if (photoStep ? hasArtworkStep(index) : !artworkOnly(scene)) select(index, { step });
     },
   };
 }

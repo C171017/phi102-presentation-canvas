@@ -30,13 +30,18 @@ const dialogue = [
     ['Fixed Points Theoretical!', '理論の不動点よ！'],
     ['You who have held still for generations, that we might doubt all else!',
       '私たちがほかのすべてを疑えるよう、幾世代にもわたり揺るがずにいたものよ！']],
+  [0.99, 0.31, ['O Hinges!', 'おお、ちょうつがいよ！'],
+    ['Fixed Points Theoretical!', '理論の不動点よ！'],
+    ['Hold still for the duration of this question!', 'この問いが終わるまで、じっとしていてくれ！']],
   [1.06, 0.32, ['Simone!', 'シモーヌ！']],
   [1.04, 0.28, ['…Here!', '……ここよ！']],
   [1.06, 0.29, ['To ask,', '問うには、'], ['our words must mean!', '言葉に意味がなきゃならない！']],
   [1.04, 0.23, ['Our words must mean!', '言葉に意味がなきゃならない！']],
   [1.02, 0.3, ['What we remember, we remember!', '覚えていることは、覚えている！']],
+  [1.04, 0.23, ['we remember!', '覚えている！']],
   [0.98, 0.24, ['To see it shut,', '閉まるところを見るには、'], ['my eyes must—', 'この目が——']],
   [1.1, 0.32, ['Different door, different hinge!', '扉が違えば、ちょうつがいも違う！']],
+  [1.08, 0.32, ['Different speaker,', '話す人が違えば、'], ['different hinge!', 'ちょうつがいも違う！']],
   [1.08, 0.32, ['—WORK!', 'ちゃんと見えなきゃ！']],
   [1.08, 0.31, ['The ground holds!', '足場はもつ！']],
   [1.03, 0.29, ['The door is here!', '扉はここにある！']],
@@ -53,15 +58,25 @@ const translatedLines = new Map(dialogue.map(([speed, style, ...phrases]) => [
   phrases.map(([english]) => english).join(' '), { speed, style, phrases },
 ]));
 
+const continuity = new Map([
+  ['O Hinges! Fixed Points Theoretical! Hold still for the duration of this question!', {
+    previous_text: '説明してる暇はない。一緒にやるんだ。', next_text: 'シモーヌ！',
+  }],
+  ['we remember!', { previous_text: '覚えていることは、覚えている！', next_text: '話す人が違えば、ちょうつがいも違う！' }],
+  ['Different speaker, different hinge!', { previous_text: '覚えている！' }],
+]);
+
 export function doorWorldPerformance(cue, text, spokenWords) {
   const line = translatedLines.get(text);
   if (!line) throw new Error(`Door World dialogue needs a Japanese translation: ${text}`);
+  const context = continuity.get(text);
   return {
     input: line.phrases.map(([, japanese]) => japanese).join(' '),
     voiceSettings: { similarity_boost: 0.8, stability: stabilityByScene[cue.scene] ?? 0.4, speed: line.speed, style: line.style },
     alignWords: alignment => translatedWordTimes(line.phrases, alignment, spokenWords),
-    // Timing changes need their own manifest entry even if the spoken text is identical.
-    timingKey: line.phrases.map(([english]) => english).join('\0'),
+    context,
+    // Timing and neighboring dialogue both affect the generated clip.
+    timingKey: [...line.phrases.map(([english]) => english), ...(context ? [JSON.stringify(context)] : [])].join('\0'),
   };
 }
 

@@ -1,4 +1,4 @@
-import { slides } from './slide-content';
+import { legendById, slides } from './slide-content';
 import { slideProgressIcon } from './slide-progress-icons';
 import unitransPreview from './assets/section-previews/unitrans.webp';
 import lawOfInkPreview from './assets/section-previews/law-of-ink.webp';
@@ -16,6 +16,7 @@ const sectionStarts = [
 const hoverCloseDelayMs = 1000;
 
 export function createSlideProgress(rail: HTMLElement, open: (index: number) => void) {
+  const railBounds = rail.closest('.presentation-rail')!;
   const sections = sectionStarts.map(([, title, preview], index) => {
     const group = document.createElement('div');
     group.className = 'slide-progress-section';
@@ -56,7 +57,7 @@ export function createSlideProgress(rail: HTMLElement, open: (index: number) => 
 
   function fitFlyout() {
     if (!expanded) return;
-    const available = rail.getBoundingClientRect();
+    const available = railBounds.getBoundingClientRect();
     const heading = expanded.heading.getBoundingClientRect();
     const center = heading.top + heading.height / 2;
     const halfHeight = Math.min(center - available.top, available.bottom - center) - 8;
@@ -64,6 +65,7 @@ export function createSlideProgress(rail: HTMLElement, open: (index: number) => 
   }
 
   const resizeObserver = new ResizeObserver(fitFlyout);
+  resizeObserver.observe(railBounds);
   resizeObserver.observe(rail);
 
   function expand(next?: ProgressSection) {
@@ -80,7 +82,7 @@ export function createSlideProgress(rail: HTMLElement, open: (index: number) => 
       next.heading.setAttribute('aria-expanded', 'true');
       next.flyout.hidden = false;
       fitFlyout();
-      const current = next.list.querySelector<HTMLElement>('[aria-current]');
+      const current = next.list.querySelector<HTMLElement>('[aria-current]:not([hidden])');
       if (current) next.list.scrollTop = current.offsetTop - (next.list.clientHeight - current.offsetHeight) / 2;
       else next.list.scrollTop = 0;
     }
@@ -88,17 +90,20 @@ export function createSlideProgress(rail: HTMLElement, open: (index: number) => 
 
   let sectionIndex = 0;
   const buttons = slides.map(({ title, members }, index) => {
-    if (members[0] === sectionStarts[sectionIndex + 1]?.[0]) sectionIndex++;
+    const slideId = members[0];
+    if (slideId === sectionStarts[sectionIndex + 1]?.[0]) sectionIndex++;
     const section = sections[sectionIndex];
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'slide-progress-page';
-    button.dataset.slide = members[0];
+    button.dataset.slide = slideId;
+    // Keep every button indexed for the paper pane and live presenter state.
+    button.hidden = sectionStarts[sectionIndex][0] === 'P1' && !legendById.has(slideId);
     button.setAttribute('aria-label', `Slide ${index + 1} of ${slides.length}: ${title}`);
     const label = document.createElement('span');
     label.className = 'slide-progress-label';
     label.textContent = title;
-    button.append(slideProgressIcon(members[0]), label);
+    button.append(slideProgressIcon(slideId), label);
     button.addEventListener('click', () => open(index));
     section.list.append(button);
     return { button, section };

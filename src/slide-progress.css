@@ -5,22 +5,26 @@
   pointer-events: none;
 }
 #presentation-shell:has(> .trial-entrance-fade) > #presentation-navigation { z-index: 31; }
-#slide-progress {
+.presentation-rail {
   --section-stack-space: 340px;
   --section-width: 86px;
-  --section-preview-height: clamp(22px, 4.4dvh, 32px);
-  --current-slide-text: #ffcf79;
-  --section-text: #213538;
-  --current-section-text: #824b09;
-  --section-focus: #315953;
   position: absolute;
   inset-block-start: 0;
   inset-block-end: clamp(0px, calc(100% - var(--section-stack-space)), calc(var(--transcript-height) + var(--transcript-bottom)));
   left: 10px;
   width: var(--section-width);
+  display: grid;
+  align-content: center;
+}
+.presentation-rail-content { position: relative; }
+#slide-progress {
+  --section-preview-height: clamp(22px, 4.4dvh, 32px);
+  --current-slide-text: #ffcf79;
+  --section-text: #213538;
+  --current-section-text: #824b09;
+  --section-focus: #315953;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   gap: clamp(9px, 1.8dvh, 14px);
   pointer-events: none;
   font: 600 12px/1.25 system-ui, sans-serif;
@@ -117,6 +121,7 @@
   text-shadow: var(--section-shadow, none);
   overflow-wrap: anywhere;
 }
+.slide-progress-page[hidden] { display: none; }
 .slide-progress-icon {
   width: 16px;
   height: 16px;
@@ -178,8 +183,8 @@
 .legend-paging button:focus-visible { outline: 2px solid #fff1bd; outline-offset: -3px; }
 
 @media (max-height: 540px) {
+  .presentation-rail { --section-stack-space: 190px; }
   #slide-progress {
-    --section-stack-space: 190px;
     --section-preview-height: clamp(12px, 3.5dvh, 18px);
     gap: 6px;
   }

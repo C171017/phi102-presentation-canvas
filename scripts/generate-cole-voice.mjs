@@ -11,6 +11,7 @@ const model = 'eleven_multilingual_v2';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const manifestPath = new URL('../src/cole-voice-clips.json', import.meta.url);
 const audioDirectory = new URL('../public/voices/cole/', import.meta.url);
+const sceneFilter = process.argv.find(arg => arg.startsWith('--scene='))?.slice('--scene='.length);
 
 const { outputFiles } = buildSync({
   absWorkingDir: root, bundle: true, write: false, format: 'esm',
@@ -30,17 +31,18 @@ const { document: saved } = JSON.parse(readFileSync(new URL('../shared-slides.js
 const lines = new Map();
 const shared = [];
 for (const cue of buildClassroomScript(saved.dialogueStructure)) {
+  if (sceneFilter && cue.scene !== sceneFilter) continue;
   if (cue.kind || cue.silent || !isDoorWorldScene(cue.scene) || !['Cole', 'Both'].includes(cue.speaker)) continue;
   const text = spokenText(saved.dialogue?.[cue.key] ?? cue.text);
   if (!text) continue;
-  const { input, voiceSettings, timingKey, alignWords } = doorWorldPerformance(cue, text, spokenWords);
+  const { input, voiceSettings, timingKey, alignWords, context } = doorWorldPerformance(cue, text, spokenWords);
   const file = audioName(voice, model, input, timingKey, JSON.stringify(voiceSettings));
-  lines.set(cue.key, { text, input, file, voiceSettings, alignWords, scene: cue.scene, languageCode: null });
+  lines.set(cue.key, { text, input, file, voiceSettings, alignWords, context, scene: cue.scene, languageCode: null });
   if (cue.speaker === 'Both') shared.push(cue.key);
 }
 
 await generateVoiceClips({
-  lines, voice, model, manifestPath, audioDirectory, spokenWords,
+  lines, voice, model, manifestPath, audioDirectory, spokenWords, preserveOtherClips: Boolean(sceneFilter),
   describe: `${lines.size} Cole clips in Door World`,
 });
 

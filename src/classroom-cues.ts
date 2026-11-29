@@ -1,5 +1,6 @@
 import { legendSlides } from './slide-content';
 import { inkPassages, type InkOceanCue } from './ink-ocean-scenes';
+import { doorAssemblyCueFrames, doorAssemblyFrames } from './door-assembly';
 import type { DialogueStructure } from './shared-slide-data';
 
 const classroomScript: (InkOceanCue & { scene: string; phase?: 'question' | 'result' | 'reveal' })[] = [
@@ -42,9 +43,20 @@ type ClassroomCue = typeof classroomScript[number] & { key: string; number: numb
 const authoredByScene = new Map<string, ClassroomCue[]>();
 for (const [index, cue] of classroomScript.entries()) {
   const scene = authoredByScene.get(cue.scene) ?? [];
-  scene.push({ ...cue, key: classroomCueKeys[index], number: scene.length, sourceNumber: scene.length, original: true });
+  const key = classroomCueKeys[index];
+  const background = doorAssemblyCueFrames.get(key) ?? cue.background;
+  scene.push({ ...cue, background, key, number: scene.length, sourceNumber: scene.length, original: true });
   authoredByScene.set(cue.scene, scene);
 }
+const doorClosingCues = authoredByScene.get('P2-6')!;
+const doorClaim = doorClosingCues.findIndex(cue => cue.key === 'P2-6:21:13yut0q');
+if (doorClaim >= 0) {
+  // Let "The door is here!" finish before advancing to the lower hinge.
+  doorClosingCues.splice(doorClaim + 1, 0, { scene: 'P2-6', key: 'P2-6:lower-hinge', speaker: '', text: '',
+    background: doorAssemblyFrames[11], number: 899, sourceNumber: doorClaim + 1, original: true, silent: true });
+}
+doorClosingCues.push({ scene: 'P2-6', key: 'P2-6:storm-settles', speaker: '', text: '',
+  background: doorAssemblyFrames[15], number: 900, sourceNumber: doorClosingCues.length, original: true, silent: true });
 const trialCues = authoredByScene.get('P1');
 const callToOrder = trialCues?.find(cue => cue.trialCallToOrder);
 if (trialCues && callToOrder) {
