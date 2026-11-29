@@ -26,6 +26,7 @@ type Pairing = {
   paperAnchor: string;
   pages: string;
   words: number;
+  slideOnly?: true;
 };
 
 // Approximate words in the relevant body passages. Split §2.3's shared
@@ -38,7 +39,7 @@ export const versionPairings: readonly Pairing[] = [
     summary: 'On Annis’s view, a person’s community helps determine which beliefs they may take for granted. Could a whole community be mistaken in accepting astrology without question?' },
   { id: 'pairing-social-cole', route: social, character: 'cole', words: 736, pages: '430–431', paperAnchor: 'ctx-heading',
     summary: 'A speaker’s community can affect what they mean by calling a belief foundational. If two speakers each report their own commitments, can they genuinely disagree?' },
-  { id: 'pairing-hinges-simone', route: hinges, character: 'simone', words: 93, pages: '430', paperAnchor: 'hinges-si-heading',
+  { id: 'pairing-hinges-simone', route: hinges, character: 'simone', words: 93, pages: '430', paperAnchor: 'hinges-si-heading', slideOnly: true,
     summary: 'Which beliefs a person may take for granted depends on their inquiry. A speaker’s grasp of English can be assumed in a color inquiry and tested in a language exam.' },
   { id: 'pairing-hinges-cole', route: hinges, character: 'cole', words: 191, pages: '430', paperAnchor: 'hinges-ctx-heading',
     summary: 'On the contextualist hinge view, the speaker’s inquiry helps determine what they mean when they call a belief foundationally justified.' },
@@ -53,6 +54,8 @@ export const versionPairings: readonly Pairing[] = [
   { id: 'pairing-belief', route: belief, alternative: 'Sensitivism about belief', words: 237, pages: '429', paperAnchor: 'paper-belief-at-the-base',
     summary: 'Harman treats every belief as foundational. On Clarke’s account, what a person believes can vary with their task or situation, so the foundations can vary too.' },
 ];
+
+export const mapPairings = versionPairings.filter(pairing => !pairing.slideOnly);
 
 export function pairingView(pairing: Pairing) {
   return pairing.character ? cast[pairing.character].view : pairing.alternative!;

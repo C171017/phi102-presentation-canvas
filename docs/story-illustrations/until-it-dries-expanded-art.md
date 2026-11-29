@@ -2,6 +2,8 @@
 
 Built-in ImageGen produced each of the 28 frames. The [story outline](../story-v4-until-it-dries.md) supplies the plot. Bridge, ledger and Inkwell shots use other frames of the sequence as visual references. The [first illustrated edition](until-it-dries-first-reader.md) remains available in the archive.
 
+For future renders, use [Cole’s current canvas figure](../../src/assets/full-body-cast/cole.webp) wherever an earlier prompt calls for KIT. Cole’s large black-and-cream over-ear headphones rest at his neck. His ears are bare and there is no hanging wire.
+
 ## Act 1 · The Thaw
 
 ### 1. This bridge holds

@@ -2,6 +2,8 @@
 
 These illustrations accompany [story draft 4](../story-v4-until-it-dries.md) in the canvas Story reader. Each frame was generated with built-in ImageGen from the listed prompt and the existing character model sheets.
 
+For future renders, use [Cole’s current canvas figure](../../src/assets/full-body-cast/cole.webp) wherever an earlier prompt calls for KIT. Cole’s large black-and-cream over-ear headphones rest at his neck. His ears are bare and there is no hanging wire.
+
 ## The Thaw
 
 [Illustration](../../src/assets/story/until-it-dries/01-the-thaw.webp)

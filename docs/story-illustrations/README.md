@@ -6,6 +6,8 @@ See the [current seven-frame storyboard](current/README.md) for the sequence dra
 
 Keyframes generated with built-in ImageGen using the approved Version C character designs. [Read the current story](../story-and-characters.md).
 
+The prompts below record earlier renders. For new images of Cole, use the [current canvas figure](../../src/assets/full-body-cast/cole.webp) and its large black-and-cream over-ear headphones at the base of his neck. His ears are bare and there is no hanging wire.
+
 Frame 6 shows the current signed-invitation reveal. The earlier shell-switch and doorway frames are kept below for reference. The current ending uses [Evan’s approved A1 fountain-pen design](../character-references/evan-a1-courteous-scribe.png).
 
 ## Giedt Hall 1007 scene reference

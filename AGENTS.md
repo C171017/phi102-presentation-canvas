@@ -59,6 +59,6 @@ These instructions apply only to this directory and its descendants.
 ## Story characters in generated images, video and dialogue
 
 - Before writing any image, video or dialogue prompt that shows Simone, Cole, Rae, Echo or Evan, read `docs/character-bible.md`. It is canonical for personality, expression, posture, motion and dialogue tone. Use its prompt blocks and the row for the current beat in its acting map.
-- Attach the Version C model sheets for identity only (face, hair, costume, colour, props). Do not use the off-tone panels listed in the bible's reference-image rules: Simone's glare and chin-on-hand slump, and Rae's scowling bottom-row faces.
+- Choose the current identity references listed in the character bible. For Cole, use the current canvas sprite with large black-and-cream over-ear headphones around his neck. His KIT sheet is historical and shows superseded audio gear. For the other characters, use the applicable Version C sheets for identity only and skip the off-tone panels listed in the bible.
 - Rae's brows stay level and her mouth stays a straight line. Simone is calm and open, never sulky. Cole reads as friendly, never sly. Echo is half-lidded with one claw state. Check every result against the bible's review checklist before showing it.
 - Use `docs/story-and-characters.md` as the baseline story and apply later confirmed changes from the decision log. The versioned story drafts also contain proposals under review.

@@ -32,15 +32,15 @@ const artworkSpeakers: Record<string, Record<string, Bounds>> = {
   'L6-moderates-city-on-jelly': { Y: [26, 69, 31, 37] },
   'L7-stranger-covered-artifacts': { Stranger: [17, 3, 223, 136] },
   'P2-1-cole-asks': { Cole: [172, 3, 163, 151] },
-  'P2-2a-flashback-plaster': { Simone: [120, 31, 73, 98] },
+  'P2-2a-flashback-plaster': { Simone: [120, 31, 73, 98], Cole: [190, 29, 84, 104] },
   'P2-2a-flashback-streaming': { Cole: [192, 29, 73, 103] },
-  'P2-2b-flashback-old-door': { Cole: [59, 37, 39, 100] },
-  'P2-2c-flashback-through-the-door': { Cole: [3, 4, 97, 113] },
+  'P2-2a-flashback-train': {
+    Simone: [141, 36, 55, 87], Cole: [194, 34, 61, 91],
+  },
   'P2-3-he-walks-away': {
     Simone: [44, 38, 61, 94], Cole: [300, 32, 59, 103],
   },
   'P2-4-the-omen': { Simone: [287, 52, 79, 98] },
-  'P2-5-the-source': { Simone: [75, 32, 68, 104] },
   'P2-6-no-time-to-explain': {
     Simone: [50, 24, 103, 121], Cole: [151, 28, 86, 90],
   },
@@ -49,6 +49,7 @@ const artworkSpeakers: Record<string, Record<string, Bounds>> = {
 const artworkHeights: Record<string, number> = {
   'P2-2a-flashback-plaster': 400 * 922 / 1706,
   'P2-2a-flashback-streaming': 400 * 922 / 1705,
+  'P2-2a-flashback-train': 400 * 922 / 1706,
 };
 
 const svgNS = 'http://www.w3.org/2000/svg';
@@ -85,7 +86,8 @@ export function createSpeakerOutline() {
       const speakers = artworkSpeakers[name];
       const bounds = speaker === 'Y' ? speakers?.[`Y${turn + 1}`] ?? speakers?.Y : speakers?.[speaker];
       if (!bounds) { clear(); return; }
-      element.setAttribute('viewBox', `0 0 400 ${artworkHeights[name] ?? 225}`);
+      const height = artworkHeights[name] ?? 225;
+      element.setAttribute('viewBox', `0 0 400 ${height}`);
       const d = cornerPath(bounds);
       for (const path of paths) path.setAttribute('d', d);
       element.setAttribute('data-speaker', speaker);

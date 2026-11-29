@@ -7,7 +7,6 @@ import { firstPresentationCue, isCue, isSlide, slideCount, type RoomSnapshot } f
 import { storyTextStorage } from './scripts/story-text-storage';
 import { localQuizVotes } from './scripts/local-quiz-votes';
 import { localSharedSlides } from './scripts/local-shared-slides';
-import { localPaperExplainer } from './scripts/local-paper-explainer';
 import { countSchools, isSchoolVote, type SchoolVote } from './src/school-vote';
 import { storyTextEndpoint } from './src/story-text';
 import openingMedia from './src/opening-media.json';
@@ -223,7 +222,6 @@ export default defineConfig(({ command }) => ({
     localPresentation(),
     localQuizVotes(),
     localSharedSlides(isLoopback),
-    localPaperExplainer(isLoopback),
     storyTextStorage(fileURLToPath(new URL('./story-text.json', import.meta.url))),
   ],
   server: {

@@ -90,10 +90,10 @@
   padding: 2px 5px 2px 2px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: #718b85 transparent;
+  scrollbar-width: none;
   touch-action: pan-y;
 }
+.slide-progress-children::-webkit-scrollbar { display: none; }
 .slide-progress-page {
   display: grid;
   grid-template-columns: 16px minmax(0, 1fr);

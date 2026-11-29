@@ -2,6 +2,8 @@
 
 Seven frames illustrated in story order with built-in ImageGen using the [Version C model sheets](../../character-references/version-c/Version%20C%20-%20Character%20Model%20Sheets.pdf) and [Evan’s approved fountain-pen design](../../character-references/evan-a1-courteous-scribe.png). [Read the story](../../story-and-characters.md).
 
+The prompts below record those earlier renders. For any new artwork, [Cole’s current design](../../../src/assets/full-body-cast/cole.webp) uses large black-and-cream over-ear headphones around his neck, bare ears, and no hanging wire.
+
 ## 1. Simone and Echo
 
 ![At 6:41, Simone checks the time and gets ready to leave with Echo and Evan’s invitation.](01-simone-and-echo.png)

@@ -139,6 +139,18 @@ test('removing wording from an artwork transition keeps its background', () => {
   assert.equal(updated.background, transition.background);
 });
 
+test('saved row order keeps the road meeting’s voice keys and leaves deleted narration out', () => {
+  const scene = 'P2-1';
+  const [arrival, approach, question, reaction] = authoredCues(scene);
+  assert.equal(question.speaker, 'Cole');
+  assert.equal(reaction.kind, 'direction');
+  const changes = buildClassroomScript({ [scene]: {
+    added: [], removed: [arrival.key, approach.key], order: [reaction.key, question.key],
+  } }).filter(cue => cue.scene === scene);
+  assert.deepEqual(changes, [reaction, question]);
+  assert.equal(question.key, 'P2-1:2:ioxkjx');
+});
+
 test('moving the quiz preserves its wire cue and leaves the original wording in place', () => {
   const [first, question, result, bridge, reveal] = authoredCues(scene);
   const cues = classroom({ added: [], removed: [], quizAfter: bridge.key });

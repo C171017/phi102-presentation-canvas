@@ -7,7 +7,8 @@ const bundle = buildSync({
   entryPoints: [fileURLToPath(new URL('../src/shared-slide-changes.ts', import.meta.url))],
   bundle: true, write: false, format: 'esm',
 });
-const { mergeSlideEdits } = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
+const { applySharedSlideChange, mergeSlideEdits } =
+  await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
 const empty = { layout: null, copy: {} };
 
 test('a release publishes new Git edits and retains existing hosted content', () => {
@@ -32,4 +33,20 @@ test('independent insertions in the same dialogue survive publication', () => {
   assert.deepEqual(mergeSlideEdits(live, empty, next).dialogueStructure.L4, {
     added: [hosted, local], removed: ['old'], quizAfter: undefined,
   });
+});
+
+test('order-only edits validate stable cue keys and survive publication', () => {
+  const scene = 'P2-1';
+  const question = 'P2-1:2:ioxkjx';
+  const reaction = 'P2-1:3:1ervd9r';
+  const order = [reaction, question];
+  const edit = { type: 'dialogue', scene, lines: {} };
+  const { document } = applySharedSlideChange({ ...edit, order }, empty);
+  assert.deepEqual(document.dialogueStructure[scene].order, order);
+  assert.ok(applySharedSlideChange({ ...edit, order: [question, question] }, empty).error);
+  assert.ok(applySharedSlideChange({ ...edit, order: [question, 'unknown'] }, empty).error);
+  const hosted = { ...empty, dialogue: { [question]: 'Hosted edit' } };
+  const published = mergeSlideEdits(hosted, empty, document);
+  assert.deepEqual(published.dialogue, hosted.dialogue);
+  assert.deepEqual(published.dialogueStructure[scene].order, order);
 });

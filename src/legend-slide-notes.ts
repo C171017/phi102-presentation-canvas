@@ -159,24 +159,6 @@ export const openingNotes: Record<string, SlideNotes> = {
     ],
     source: 'Greco · §3, pp. 429–431',
   },
-  'P2-2b': {
-    title: 'Taking a proposition for granted',
-    claim: 'A hinge can guide an inquiry even when nobody states it.',
-    points: [
-      'I can look up a date without first checking whether I remember how to read a calendar.',
-      'My ability to read it is one of the things I take for granted in using it as evidence.',
-    ],
-    source: 'Greco · §2.2, p. 428',
-  },
-  'P2-2c': {
-    title: 'Perception as evidence',
-    claim: 'What we can learn from an experience depends on the question we ask.',
-    points: [
-      'To identify a color by sight, I ordinarily take the viewing conditions for granted.',
-      'If I ask whether the lighting distorts the color, those conditions become part of what I need to check.',
-    ],
-    source: 'Greco · §2.2, p. 428',
-  },
   'P2-3': {
     title: 'Memory as a hinge',
     claim: 'The same memory can serve as evidence or become the object of inquiry.',

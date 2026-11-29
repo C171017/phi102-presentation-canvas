@@ -9,7 +9,13 @@ export function createDoorClosingMusic(stage: HTMLElement) {
   music.loop = false;
   music.hidden = true;
   music.volume = 0;
-  stage.append(music);
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'door-closing-music-toggle';
+  toggle.textContent = '♪';
+  toggle.hidden = true;
+  stage.append(music, toggle);
 
   let inRange = false;
   let armed = false;
@@ -17,6 +23,19 @@ export function createDoorClosingMusic(stage: HTMLElement) {
   let starting = false;
   let frame = 0;
   let fadeDeadline = 0;
+
+  function isPlaying() {
+    return !music.paused && !music.ended;
+  }
+
+  function updateToggle() {
+    const playing = isPlaying();
+    const label = playing ? 'Pause background music' : 'Play background music';
+    toggle.hidden = !inRange || music.ended;
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
+    toggle.classList.toggle('is-playing', playing);
+  }
 
   function clearFade() {
     cancelAnimationFrame(frame);
@@ -43,33 +62,56 @@ export function createDoorClosingMusic(stage: HTMLElement) {
   }
 
   function start() {
-    if (!armed || played || starting || document.hidden) return;
+    if (!inRange || starting || music.ended) return;
     starting = true;
-    void music.play().then(() => {
+    const playback = music.play();
+    updateToggle();
+    void playback.then(() => {
       starting = false;
       played = true;
-      if (inRange) fadeTo(musicVolume, fadeInMs);
-      else music.pause();
+      if (!inRange) music.pause();
+      else if (isPlaying()) fadeTo(musicVolume, fadeInMs);
     }, () => {
       starting = false;
+      updateToggle();
     });
   }
 
+  function tryAutoplay(event?: Event) {
+    if (event?.target === toggle || !armed || played || document.hidden) return;
+    start();
+  }
+
+  toggle.addEventListener('click', () => {
+    if (isPlaying()) {
+      played = true;
+      clearFade();
+      music.pause();
+      updateToggle();
+    } else start();
+  });
+  music.addEventListener('pause', updateToggle);
+  music.addEventListener('ended', () => {
+    clearFade();
+    updateToggle();
+  });
+  updateToggle();
+
   // A viewer following remotely may need a gesture before the browser permits audio.
-  document.addEventListener('click', start);
-  document.addEventListener('keydown', start);
-  document.addEventListener('visibilitychange', start);
-  music.addEventListener('ended', clearFade);
+  document.addEventListener('click', tryAutoplay);
+  document.addEventListener('keydown', tryAutoplay);
+  document.addEventListener('visibilitychange', tryAutoplay);
 
   return function showScene(scene?: string) {
     const wasInRange = inRange;
     inRange = scene === 'P2-6' || scene === 'P2-7';
+    updateToggle();
     if (scene === 'P2-6') armed = true;
-    if (inRange) start();
+    if (inRange) tryAutoplay();
     else if (wasInRange) {
       armed = false;
       if (starting) music.pause();
-      else if (!music.paused && !music.ended) fadeTo(0, fadeOutMs, () => music.pause());
+      else if (isPlaying()) fadeTo(0, fadeOutMs, () => music.pause());
     }
   };
 }

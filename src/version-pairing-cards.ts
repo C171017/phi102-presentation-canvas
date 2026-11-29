@@ -49,6 +49,7 @@ export function initializeVersionPairings(world: HTMLElement) {
     const card = document.createElement('article');
     card.id = pairing.id;
     card.className = 'canvas-label canvas-media pairing-card';
+    card.toggleAttribute('data-slide-only', Boolean(pairing.slideOnly));
     card.dataset.label = `${pairing.route} × ${pairingView(pairing)}`;
     card.style.left = `${left + slotWidth / 2}px`;
     card.style.top = '-3060px';

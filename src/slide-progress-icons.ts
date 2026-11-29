@@ -54,8 +54,6 @@ const slideIcons: Record<string, keyof typeof paths> = {
   'P2-arrival': 'road',
   'P2-1': 'door',
   'P2-2a': 'sunset',
-  'P2-2b': 'door',
-  'P2-2c': 'openDoor',
   'P2-3': 'footsteps',
   'P2-4': 'storm',
   'P2-5': 'hinge',

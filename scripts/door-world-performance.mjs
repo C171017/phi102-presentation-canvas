@@ -1,5 +1,5 @@
 const stabilityByScene = {
-  'P2-1': 0.43, 'P2-2a': 0.34, 'P2-2b': 0.46, 'P2-2c': 0.43,
+  'P2-1': 0.43, 'P2-2a': 0.34, 'P2-2c': 0.43,
   'P2-3': 0.43, 'P2-4': 0.37, 'P2-5': 0.33, 'P2-6': 0.33, 'P2-7': 0.4,
 };
 
@@ -12,9 +12,6 @@ const dialogue = [
     ["You didn't check whether I was messing with you.", '俺がからかってるかどうか、確かめなかっただろ。']],
   [0.98, 0.21, ['Were you?', 'からかってたの？']],
   [0.92, 0.18, ['Never.', 'まさか。']],
-  [0.94, 0.14, ['Doubt anything you like.', '何だって疑っていい。'],
-    ['But when I call your name, you answer.', 'でも、俺が名前を呼べば、君は答える。'],
-    ['Start there.', 'そこから始めよう。']],
   [0.93, 0.16, ["Don't look too long.", 'あんまり長く見つめるなよ。'],
     ['The prettiest worlds are the hardest to leave.', 'きれいな世界ほど、離れがたいから。']],
   [0.91, 0.11, ['…Never mind.', '……なんでもない。']],

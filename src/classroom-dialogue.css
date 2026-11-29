@@ -17,6 +17,39 @@
   --cue-control-inset: clamp(8px, 1.2vw, 22px);
 }
 .classroom-stage[hidden], .classroom-character { display: none; }
+.door-closing-music-toggle {
+  position: absolute;
+  inset-block-start: max(12px, env(safe-area-inset-top));
+  inset-inline-end: max(clamp(26px, 3vw, 54px), env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #fff5df;
+  font: 28px/1 Georgia, serif;
+  text-shadow: 0 1px 2px #10191e, 0 0 5px #10191e;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.door-closing-music-toggle:is(:hover, .is-playing) { color: #ffcf79; }
+.door-closing-music-toggle:not(.is-playing)::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 19px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  box-shadow: 0 1px 2px #10191e;
+  transform: translate(-50%, -50%) rotate(45deg);
+  pointer-events: none;
+}
+.door-closing-music-toggle:focus-visible { outline: 2px solid #ffcf79; outline-offset: -4px; }
+@media (max-width: 640px) {
+  #presentation-shell:has(.dev-role-picker) .door-closing-music-toggle { inset-block-start: 44px; }
+}
 #presentation-shell:has(#contemporary-heading.page-foreground) .classroom-character { display: block; }
 .classroom-character {
   position: absolute;

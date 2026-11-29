@@ -98,10 +98,12 @@ export function joinInkPassageEdits(structures?: Record<string, DialogueStructur
     if (!previous) continue;
     delete joined[id];
     const current = joined[scene];
+    const order = current?.order ?? previous.order;
     joined[scene] = {
       added: [...(current?.added ?? []), ...previous.added.map(cue =>
         cue.after === null ? { ...cue, after: `${id}:start` } : cue)],
       removed: [...new Set([...(current?.removed ?? []), ...previous.removed])],
+      ...(order ? { order } : {}),
     };
   }
   return joined;
@@ -120,7 +122,7 @@ export function buildClassroomScript(structure?: Record<string, DialogueStructur
       siblings.push(cue);
       after.set(cue.after, siblings);
     }
-    const result: ClassroomCue[] = [];
+    let result: ClassroomCue[] = [];
     function appendAdded(anchor: string | null, from: ClassroomCue) {
       const children = after.get(anchor);
       if (!children) return;
@@ -144,6 +146,17 @@ export function buildClassroomScript(structure?: Record<string, DialogueStructur
     }
     // Keep the opening illustration available even when its dialogue is removed.
     if (inkPassages.has(scene) && result[0]?.background) result.unshift({ ...base[0], silent: true });
+    if (edits.order?.length) {
+      const visible = new Map(result.filter(cue => !cue.silent).map(cue => [cue.key, cue]));
+      const ordered = edits.order.flatMap(key => {
+        const cue = visible.get(key);
+        return cue ? [cue] : [];
+      });
+      const orderedKeys = new Set(ordered.map(cue => cue.key));
+      // Keep silent events and rows omitted from a saved order in their existing slots.
+      let next = 0;
+      result = result.map(cue => !cue.silent && orderedKeys.has(cue.key) ? ordered[next++] : cue);
+    }
     if (scene === openingClassroomScene && edits.quizAfter !== undefined) placeQuiz(result, edits.quizAfter);
     return result.length ? result : [{ ...base[0], silent: true }];
   });

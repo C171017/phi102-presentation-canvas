@@ -66,9 +66,9 @@ html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
   background-color: var(--slide-matte);
 }
 #viewport[data-door-memory]:not([data-ink-passage])::before {
-  /* The texture fits the 1672 × 941 artwork, including in letterboxed views. */
+  --door-memory-aspect: calc(1706 / 922);
   background-image: url('./assets/door-flashback-texture.webp'), var(--regress-background, none);
-  background-size: min(100vw, calc(100vh * 1672 / 941)) min(100vh, calc(100vw * 941 / 1672)), contain;
+  background-size: min(100vw, calc(100vh * var(--door-memory-aspect))) min(100vh, calc(100vw / var(--door-memory-aspect))), contain;
   filter: grayscale(1);
 }
 #viewport:has(#before-lecture.page-foreground)::before { filter: none; }
@@ -137,27 +137,6 @@ html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
   opacity: 0;
   pointer-events: none;
 }
-.door-world-transition {
-  position: absolute;
-  inset: 0;
-  z-index: 30;
-  overflow: hidden;
-  pointer-events: none;
-  background-color: var(--slide-matte);
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
-  image-rendering: pixelated;
-}
-.door-world-transition > video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  image-rendering: auto;
-  opacity: 0;
-}
-.door-world-transition[data-playing] > video { opacity: 1; }
 /* Keep other canvas objects measurable while the classroom scene is focused. */
 #viewport:has(#contemporary-heading.page-foreground) #world > :not(.page-foreground) {
   visibility: hidden;

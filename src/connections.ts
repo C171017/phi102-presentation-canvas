@@ -1,5 +1,5 @@
 import './connections.css';
-import { cast, pairingRouteAnchors, versionPairings } from './version-pairings';
+import { cast, mapPairings, pairingRouteAnchors } from './version-pairings';
 
 type Pair = [source: string, target: string, style?: 'straight'];
 const aimLinks: Record<string, Pair[]> = {
@@ -134,7 +134,7 @@ export function createConnections(world: HTMLElement) {
     for (const pair of pairs) add(aims, `link-${family}`, pair);
   }
   for (const pair of regressLinks) add(regress, pair[1].replace('regress-', 'route-'), pair);
-  for (const { id, route, character } of versionPairings) {
+  for (const { id, route, character } of mapPairings) {
     add(aims, 'link-motivations', [pairingRouteAnchors[route], id, 'straight']);
     if (character) add(aims, 'link-versions', [id, `cast-${character}`, 'straight'], cast[character].color);
   }

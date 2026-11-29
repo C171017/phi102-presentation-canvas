@@ -378,30 +378,6 @@ export const inkOceanStory = {
       "[On the third reply, Cole taps the Gavel. Hard cut to the train over the sea. The wheels and the water come in at once.]",
     ],
   },
-  "P2-2b": {
-    title: "Flashback · The old door",
-    summary: "Doubt can start only from something that stays put.",
-    illustration: {
-      src: "/generated/backgrounds/ink-ocean/P2-2b-flashback-old-door.webp",
-      alt: "Simone and Cole stand before an old door that stands alone in overgrown ruins.",
-    },
-    paragraphs: [
-      "[An old door in the ruins. The two of them stand before it.]",
-      "Cole: Doubt anything you like. But when I call your name, you answer. Start there.",
-    ],
-  },
-  "P2-2c": {
-    title: "Flashback · Through the door",
-    summary: "Through the door, Simone sees a world she would want to stay in.",
-    illustration: {
-      src: "/generated/backgrounds/ink-ocean/P2-2c-flashback-through-the-door.webp",
-      alt: "Through the open door, a white chapel by the sea with drifting petals and a figure at the end of the aisle.",
-    },
-    paragraphs: [
-      "[Through the open door: a white chapel by the sea. Petals. Someone at the end of the aisle. Simone can't look away.]",
-      "Cole: [Gently pulling her back.] Don't look too long. The prettiest worlds are the hardest to leave.",
-    ],
-  },
   "P2-3": {
     title: "He walks away",
     summary: "Simone knows him and cannot say how.",

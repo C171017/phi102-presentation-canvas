@@ -14,7 +14,8 @@ function dialogueStructure(scene: string, input: Record<string, unknown>, struct
   for (const cue of added) known.add(cue.key);
   const { added: inserts = [], removed: deletes = [] } = input;
   if (!Array.isArray(inserts) || !Array.isArray(deletes) || deletes.length > known.size ||
-      (inserts.length > 0 && added.length + inserts.length > maxAddedCues) || ((inserts.length || deletes.length) && !editableCueSequence(scene))) return null;
+      (inserts.length > 0 && added.length + inserts.length > maxAddedCues) ||
+      ((inserts.length || deletes.length || input.order !== undefined) && !editableCueSequence(scene))) return null;
   for (const item of inserts as Partial<AddedDialogueLine>[]) {
     if (!item || typeof item.key !== 'string' || !customCueKeyPattern.test(item.key) || known.has(item.key) || otherKeys.has(item.key) ||
         wire.has(customCueNumber(item.key)) || !isDialogueText(item.text) ||
@@ -27,11 +28,17 @@ function dialogueStructure(scene: string, input: Record<string, unknown>, struct
     if (typeof key !== 'string' || !known.has(key)) return null;
     removed.add(key);
   }
+  const requestedOrder = input.order;
+  if (requestedOrder !== undefined && (!Array.isArray(requestedOrder) || requestedOrder.length > known.size ||
+      new Set(requestedOrder).size !== requestedOrder.length ||
+      requestedOrder.some(key => typeof key !== 'string' || !known.has(key) || removed.has(key)))) return null;
+  const order = Array.isArray(requestedOrder) ? requestedOrder : previous?.order;
   const quiz = input.quizAfter;
   if (quiz !== undefined && (scene !== openingClassroomScene ||
       (quiz !== null && (typeof quiz !== 'string' || !known.has(quiz) || removed.has(quiz))))) return null;
   const quizAfter = quiz !== undefined ? quiz : previous?.quizAfter;
-  return { known, removed, added, quizAfter, changed: Boolean(inserts.length || deletes.length || quiz !== undefined) };
+  return { known, removed, added, quizAfter, order,
+    changed: Boolean(inserts.length || deletes.length || quiz !== undefined || requestedOrder !== undefined) };
 }
 
 function proposedDialogue(body: Record<string, unknown>, previous: SharedSlides) {
@@ -52,8 +59,10 @@ function proposedDialogue(body: Record<string, unknown>, previous: SharedSlides)
   }
   if (changes.length) document = { ...document, dialogue: { ...document.dialogue, ...Object.fromEntries(changes) } };
   if (structure.changed) {
-    const { added, removed, quizAfter } = structure;
-    document = { ...document, dialogueStructure: { ...structures, [scene]: { added, removed: [...removed], quizAfter } } };
+    const { added, removed, quizAfter, order } = structure;
+    document = { ...document, dialogueStructure: {
+      ...structures, [scene]: { added, removed: [...removed], quizAfter, ...(order ? { order } : {}) },
+    } };
   }
   return document;
 }
@@ -114,6 +123,8 @@ export function mergeSlideEdits(base: SharedSlides, previous: SharedSlides, next
     const addedByKey = merge(additions(current), additions(before), additions(after))!;
     const removed = Object.keys(merge(removals(current), removals(before), removals(after))!);
     const quizAfter = before?.quizAfter === after?.quizAfter ? current?.quizAfter : after?.quizAfter;
+    const order = equal(before?.order, after?.order) ? current?.order
+      : after?.order ?? (equal(current?.order, before?.order) ? undefined : current?.order);
     // A live line may still be anchored to an insertion removed by a Git revert.
     const previousLines = additions(current);
     const retainedAnchors = new Set<string>();
@@ -125,8 +136,8 @@ export function mergeSlideEdits(base: SharedSlides, previous: SharedSlides, next
       }
     }
     const added = Object.values({ ...Object.fromEntries([...retainedAnchors].map(key => [key, previousLines[key]])), ...addedByKey });
-    if (!added.length && !removed.length && quizAfter === undefined) return undefined;
-    return { added, removed: [...new Set([...removed, ...retainedAnchors])], quizAfter };
+    if (!added.length && !removed.length && quizAfter === undefined && !order) return undefined;
+    return { added, removed: [...new Set([...removed, ...retainedAnchors])], quizAfter, ...(order ? { order } : {}) };
   }
   const copy = merge(base.copy, previous.copy, next.copy)!;
   const dialogue = merge(base.dialogue, previous.dialogue, next.dialogue);

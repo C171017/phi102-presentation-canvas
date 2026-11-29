@@ -10,6 +10,8 @@
 
 A love story is hidden inside. Cole has been awake for a very long time and knows Simone. She never remembers him. He knows every dream is fake and keeps quiet, because his life with her is in there.
 
+**Story rule.** Whenever a philosophical move changes the dream, the change lands in Simone’s world. She is the subject who has to live with it, even when Cole speaks and his audience helps decide what can be taken for granted. The [train flashback draft](train-flashback-draft.md) applies this rule to Cole’s stream and the Gavel.
+
 The legend is a mock-epic anime, the courtroom is a courtroom-battle game, and the door is a parody of *Suzume*. The stakes are whether anyone can stand on an ocean.
 
 ## Why this setting
@@ -28,18 +30,18 @@ In Greco's paper (§4.2), Peter tells Justine when the party starts. In the adap
 
 | Character | Role (Unit 5 vocabulary) | Version | Colour (existing palette) | Signature prop |
 | --- | --- | --- | --- | --- |
-| **Simone** | Subject: the person whose belief is in question | Sensitive invariantism | Green `#457c71` | A red "YOU ARE HERE" map-pin badge, and Echo's carrier on her shoulder |
-| **Cole** | Speaker: says what he'll stand behind | Contextualism | Rust `#a25b45` | Phone on a ring light, with an earbud wire |
+| **Simone** | Subject: the person whose belief is in question | Sensitive invariantism | Green `#457c71` | Echo's carrier on her shoulder |
+| **Cole** | Speaker: says what he'll stand behind | Contextualism | Rust `#a25b45` | Ring-light phone and large black-and-cream over-ear headphones around his neck |
 | **Echo** | Simone's pet. Not a person or a role: he only reacts | — | Violet `#89688e` + coral | One oversized coral claw |
 
 ### Canonical character references
 
-Use the current references below for the opening, story scenes, and canvas illustrations. All three use their Version C model sheets, including Echo's restored shell design. The rightmost figure labeled C on each original casting board is the approved design. The model sheets extend it to additional angles and acting poses. For a single-character shot, use the closest pose or expression as the image reference. For animation continuity, carry the same prop placement and costume details through the shot. The full-body cast art in `src/assets/full-body-cast/` shows the current faces and costumes on the canvas.
+Use the current references below for the opening, story scenes, and canvas illustrations. Simone and Echo use their Version C model sheets, including Echo's restored shell design. Cole uses the current canvas figure and the [character bible’s headphone rules](character-bible.md#cole--the-speaker-contextualism). For animation continuity, carry the same prop placement and costume details through the shot.
 
 | Character | Model sheet | Original design |
 | --- | --- | --- |
 | Simone | [Views and acting poses](character-references/version-c/justine-model-sheet.png) | [Casting board, option C](character-references/version-c/justine-casting-board.png) |
-| Cole | [Views and acting poses](character-references/version-c/kit-model-sheet.png) | [Casting board, option C](character-references/version-c/kit-casting-board.png) |
+| Cole | [Current figure with neck headphones](../src/assets/full-body-cast/cole.webp) | [Historical casting board](character-references/version-c/kit-casting-board.png) |
 | Echo | [Version C shell and claw poses](character-references/version-c/gus-model-sheet.png) | [Casting board, option C](character-references/version-c/gus-casting-board.png) |
 
 ### Simone — the subject
@@ -47,14 +49,14 @@ Use the current references below for the opening, story scenes, and canvas illus
 - **Personality:** calm and open, warm underneath, deadpan when a room laughs at her. She has main-character energy: everything is about her situation. She says "This world is fake" to a full courtroom and then goes about proving it.
 - **Arc:** in P1 she can only win through everyone else's silence. In P2 she learns what she has to hold still before she can ask anything. In P3 she finds that two people can both speak truly and still be fighting. In Part 3 she stands on what she can know from where she is, and has to decide for everyone else.
 - **What she shows philosophically:** Sensitive invariantism says what "foundationally justified" *means* stays fixed. Whether *her* belief qualifies depends on her own situation: whether anyone in her community objects (P1), and what her inquiry needs her to hold fixed (P2).
-- **Visual cues:** black loop ponytail, teal-green cropped jacket, the map-pin badge, and a vented pet carrier on her shoulder. No watch and no letter. Ink that dries for her is teal.
+- **Visual cues:** black loop ponytail, plain teal-green cropped jacket over a tucked-in cream collared shirt, wide charcoal trousers, and a vented pet carrier on her shoulder. Keep Simone’s jacket free of pins, badges, emblems, and paint marks. No watch and no letter. Ink that dries for her is teal.
 
 ### Cole — the speaker
 
 - **Personality:** talkative, sassy and friendly. He never stops performing, and in the flashback he's streaming to a drifting chat. He has been awake for a very long time, and he loves Simone. In every dream she meets him as a stranger.
 - **What Cole shows philosophically:** Contextualism says the speaker fixes the claim. Cole delivers Greco's ordinary-talk evidence ("What makes you think that?" "Oh, come *on*") and the commitment view: calling something a foundation states what he's committed to building on. With Simone he plays out the hunger case ("I love you" / "I don't love you," both true) and the disagreement problem ("solid ground" / "built on nothing," both true, and still a fight). In Part 3 he plays Peter to Simone's Justine: what he told her fixes what she should believe, until his honesty comes into doubt.
 - **His secret:** he knows every dream is fake and walks back in by choice. He never lied to her. "Never. I just never said." The demon exposes it in R6 and Cole explains himself in R11.
-- **Visual cues:** rust jacket, phone on a ring light, earbud wire. At the wedding he wears a suit and carries no phone. Ink that dries for him is rust.
+- **Visual cues:** rust jacket, ring-light phone and large black-and-cream over-ear headphones at his neck. At the wedding he wears a suit and carries no phone. Ink that dries for him is rust.
 
 ### Echo — the one who only reacts
 

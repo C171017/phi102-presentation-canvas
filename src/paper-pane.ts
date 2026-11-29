@@ -1,7 +1,6 @@
 import { slides } from './slide-content';
 import { attachCollapsiblePaneResizer } from './collapsible-pane-resizer';
-import { createPaperSelection, type PaperMarks } from './paper-selection';
-import { createPaperExplainer } from './paper-explainer';
+import type { createPaperHighlights } from './dev-paper-highlights';
 import { createPaperNotes, type PaperAnchor } from './paper-notes';
 import { createPaperGlossary } from './paper-glossary';
 import type { CitationIndex, SegmentIndex } from './paper-focus';
@@ -50,7 +49,7 @@ type PaperPaneOptions = {
   initiallyOpen: boolean;
   rolePicker?: HTMLElement;
   lastReadingPage?: string;
-  marks?: PaperMarks;
+  createHighlights?: typeof createPaperHighlights;
 };
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
@@ -102,7 +101,7 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, className?: stri
   return node;
 }
 
-export function createPaperPane(shell: HTMLElement, { initiallyOpen, rolePicker, lastReadingPage, marks }: PaperPaneOptions) {
+export function createPaperPane(shell: HTMLElement, { initiallyOpen, rolePicker, lastReadingPage, createHighlights }: PaperPaneOptions) {
   const prefs = loadPrefs(initiallyOpen);
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let current = -1;
@@ -155,8 +154,7 @@ export function createPaperPane(shell: HTMLElement, { initiallyOpen, rolePicker,
   passageCue.append(passageArrow);
   pane.append(resizer, collapse, outline, scroll, scrollIndicator, passageCue);
   shell.append(pane);
-  const explainer = createPaperExplainer(pane, scroll, () => highlights.clear());
-  const highlights = createPaperSelection(pane, scroll, explainer.offer, explainer.dismissOffer, marks);
+  const highlights = createHighlights?.(pane, scroll);
   const notes = createPaperNotes(pane, scroll, shell);
   const glossary = createPaperGlossary(pane, scroll);
 
@@ -219,8 +217,7 @@ export function createPaperPane(shell: HTMLElement, { initiallyOpen, rolePicker,
       referenceVisit = undefined;
       notes.clearFocus();
       glossary.close();
-      explainer.close();
-      highlights.setActive(false);
+      highlights?.setActive(false);
       glossary.setEnabled(true);
       collapsedAnchor = readingAnchor();
     }
@@ -261,8 +258,7 @@ export function createPaperPane(shell: HTMLElement, { initiallyOpen, rolePicker,
   function jumpTo(anchor: Anchor, behavior: ScrollBehavior = reducedMotion.matches ? 'auto' : 'smooth') {
     notes.clearFocus();
     glossary.close();
-    explainer.dismissOffer();
-    highlights.clear();
+    highlights?.cancelDrag();
     for (let page = anchor.page - 1; page <= anchor.page + 1; page++) if (images[page]) images[page].loading = 'eager';
     scroll.scrollTo({
       top: Math.max(0, offsetOf(anchor) - scroll.clientHeight * READING_LINE),
@@ -336,7 +332,7 @@ export function createPaperPane(shell: HTMLElement, { initiallyOpen, rolePicker,
     const sectionLinks = buildSectionLinks(PAPER_SECTION_LINKS, loaded.anchors);
     outline.replaceChildren(sectionLinks);
     outline.hidden = !sectionLinks.childElementCount;
-    void highlights.load(`${ASSETS}words.json`, images, visiblePages.map(page => page.file));
+    void highlights?.load(images, visiblePages.map(page => page.file));
     void glossary.load(`${ASSETS}glossary.json`, visiblePages.map(({ file }, index) => ({ file, sheet: sheets[index] })));
     notes.build(loaded.anchors, sheets, segments);
     // A slide without its own anchor continues from the previous slide's passage.
@@ -383,7 +379,7 @@ export function createPaperPane(shell: HTMLElement, { initiallyOpen, rolePicker,
       buildPages(loaded, segments);
     } catch (error) {
       loadedPages = undefined;
-      if (marks) showFailure(error instanceof Error ? error.message : String(error));
+      if (highlights) showFailure(error instanceof Error ? error.message : String(error));
       else {
         console.warn('Could not load the original paper.', error);
         scroll.replaceChildren(element('p', 'paper-message', 'The paper could not be loaded. Close and reopen it to retry.'));
@@ -417,7 +413,7 @@ export function createPaperPane(shell: HTMLElement, { initiallyOpen, rolePicker,
     const first = runs[0];
     if (!first) return;
 
-    if (highlights.active) {
+    if (highlights?.active) {
       highlights.setActive(false);
       glossary.setEnabled(true);
     }
@@ -512,7 +508,7 @@ export function createPaperPane(shell: HTMLElement, { initiallyOpen, rolePicker,
     if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.altKey || event.shiftKey) return;
     if (event.target instanceof HTMLElement && (event.target.isContentEditable || event.target.closest('input, textarea, select'))) return;
     const key = event.key.toLowerCase();
-    if (event.metaKey && key === 'b' && marks && highlights.ready) {
+    if (event.metaKey && key === 'b' && highlights?.ready) {
       event.preventDefault();
       if (event.repeat || isResizing()) return;
       if (!prefs.open) {
@@ -525,7 +521,7 @@ export function createPaperPane(shell: HTMLElement, { initiallyOpen, rolePicker,
       if (highlights.active) scroll.focus({ preventScroll: true });
       return;
     }
-    if (event.metaKey && key === 'z' && highlights.active) {
+    if (event.metaKey && key === 'z' && highlights?.active) {
       event.preventDefault();
       if (!event.repeat) highlights.undo();
       return;
@@ -550,6 +546,6 @@ export function createPaperPane(shell: HTMLElement, { initiallyOpen, rolePicker,
 
   renderOpenState();
   update(slideFromProgressBar());
-  if (prefs.open || marks) void requestPages();
+  if (prefs.open || highlights) void requestPages();
   return { update, openReference };
 }

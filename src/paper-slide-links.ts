@@ -44,7 +44,6 @@ const undoubted = cite('Must be undoubted', 'must-be-undoubted');
 const definition = cite('Flexible foundationalism', 'flexible-foundationalism');
 const context = cite('Contextualism about knowledge', 'contextualism-about-knowledge');
 const colourMemory = cite('Taking memory for granted', 'taking-memory-for-granted');
-const inquiry = cite('Assumptions that make inquiry possible', 'assumptions-that-make-inquiry-possible');
 const hingesArgument = cite('The argument from inquiry', 'the-argument-from-inquiry');
 const stoppingPoint = cite('What makes a stopping point legitimate?', 'what-makes-a-stopping-point-legitimate');
 const moderateDefinition = cite('Moderate foundationalism', 'moderate-foundationalism');
@@ -119,8 +118,6 @@ export const slidePaperLinks: Record<string, SlidePaperLinks> = {
       beside('accept astrology without objection', cite('The astrology objection', 'the-astrology-objection')),
     ],
   },
-  'P2-2b': { title: inquiry },
-  'P2-2c': { title: colour, inline: [beside('lighting distorts the color', varyingHinges)] },
   'P2-3': { title: colourMemory, inline: [beside('doubt my recollection', varyingHinges)] },
   'P2-4': { title: cite('What makes testing possible', 'what-makes-testing-possible') },
   'P2-5': { title: hingesArgument },

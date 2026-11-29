@@ -42,11 +42,13 @@ export function editInlineDialogue(target: InlineDialogueTarget, selection: Even
   const inserted = new Map<string, AddedDialogueLine>();
   const removed = new Set<string>();
   const wrappers = new Map<string, { wrapper: HTMLElement; line: EditableLine; buttons: HTMLButtonElement[] }>();
+  const originalRows = Array.from(target.sequence?.children ?? []);
   const first = document.createElement('button');
   const firstSlot = document.createElement('div');
   const quizMarker = document.createElement('button');
   let quizAfter = target.quiz?.after;
   let pending = false;
+  let reordered = false;
 
   function visibleLines() {
     return Array.from(target.sequence?.children ?? []).flatMap(node => {
@@ -71,10 +73,30 @@ export function editInlineDialogue(target: InlineDialogueTarget, selection: Even
   }
 
   function updateLineControls() {
-    for (const { buttons } of wrappers.values()) {
-      buttons.forEach(button => { button.disabled = pending; });
+    const visible = visibleLines();
+    for (const [index, { buttons }] of visible.entries()) {
+      const [up, down, add, remove] = buttons;
+      up.disabled = pending || index === 0;
+      down.disabled = pending || index === visible.length - 1;
+      add.disabled = remove.disabled = pending;
     }
     first.disabled = quizMarker.disabled = pending;
+  }
+
+  function moveLine(line: EditableLine, direction: -1 | 1) {
+    const visible = visibleLines();
+    const index = visible.findIndex(entry => entry.line.key === line.key);
+    const entry = visible[index];
+    const neighbor = visible[index + direction];
+    if (pending || !entry || !neighbor) return;
+    if (direction < 0) neighbor.wrapper.before(entry.wrapper);
+    else neighbor.wrapper.after(entry.wrapper);
+    reordered = true;
+    placeQuizMarker();
+    updateLineControls();
+    groupDialogueLabels(visibleLines().map(({ line }) => line.row ?? line.element));
+    const nextButton = entry.buttons[direction < 0 ? 0 : 1];
+    (nextButton.disabled ? line.element : nextButton).focus();
   }
 
   function insertLine(anchor: EditableLine | null) {
@@ -134,7 +156,13 @@ export function editInlineDialogue(target: InlineDialogueTarget, selection: Even
     wrapper.dataset.dialogueKey = line.key;
     const controls = document.createElement('div');
     controls.className = 'inline-line-controls';
-    const buttons = [editButton('Add line after', () => insertLine(line)), editButton('Remove line', () => removeLine(line))];
+    const up = editButton('↑', () => moveLine(line, -1));
+    const down = editButton('↓', () => moveLine(line, 1));
+    up.title = 'Move line up';
+    down.title = 'Move line down';
+    up.setAttribute('aria-label', up.title);
+    down.setAttribute('aria-label', down.title);
+    const buttons = [up, down, editButton('Add line after', () => insertLine(line)), editButton('Remove line', () => removeLine(line))];
     controls.append(...buttons);
     const row = line.row ?? line.element;
     row.before(wrapper);
@@ -243,9 +271,12 @@ export function editInlineDialogue(target: InlineDialogueTarget, selection: Even
         copy = { key: panel.key, copy: next };
       }
     }
-    const movedQuiz = quizAfter !== target.quiz?.after ? quizAfter : undefined;
-    return copy || Object.keys(lines).length || added.length || removed.size || movedQuiz !== undefined
-      ? { type: 'dialogue', scene: target.scene, copy, lines, added, removed: [...removed], quizAfter: movedQuiz } : null;
+    const rowOrder = visibleLines().map(({ line }) => line.key);
+    const order = added.length || removed.size ||
+      (reordered && rowOrder.some((key, index) => key !== target.lines[index]?.key)) ? rowOrder : undefined;
+    const movedQuiz = order || quizAfter !== target.quiz?.after ? quizAfter : undefined;
+    return copy || Object.keys(lines).length || order || movedQuiz !== undefined
+      ? { type: 'dialogue', scene: target.scene, copy, lines, added, removed: [...removed], quizAfter: movedQuiz, order } : null;
   }
 
   return {
@@ -267,6 +298,7 @@ export function editInlineDialogue(target: InlineDialogueTarget, selection: Even
         if (inserted.has(line.key)) wrapper.remove();
         else wrapper.replaceWith(line.row ?? line.element);
       }
+      if (reordered) target.sequence?.append(...originalRows);
       target.stop();
     },
   };

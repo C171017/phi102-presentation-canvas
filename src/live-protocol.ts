@@ -10,6 +10,8 @@ export const establishingCueOffset = 1000;
 export const revealedTrialCueOffset = 2000;
 // A single shared cue for the silent transcript before the first line.
 export const transcriptPreviewCue = 3000;
+// A reveal is a separate step after an authored dialogue line.
+export const storyRevealCueOffset = 4000;
 export const presenterKeyPattern = /^[0-9a-f]{64}$/;
 export const slideCount = slides.length;
 export const isSlide = (value: unknown): value is number =>

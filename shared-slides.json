@@ -1,7 +1,7 @@
 {
-  "revision": 75,
-  "savedAt": "2026-11-27T03:46:17.218Z",
-  "summary": "Edited dialogue · 15. The Trial",
+  "revision": 85,
+  "savedAt": "2026-11-28T07:03:22.740Z",
+  "summary": "Edited dialogue · 22. No time to explain",
   "document": {
     "layout": null,
     "copy": {
@@ -111,6 +111,40 @@
             ]
           }
         ]
+      },
+      "P2-1": {
+        "sections": []
+      },
+      "P2-2a": {
+        "sections": [
+          {
+            "kind": "header",
+            "title": "",
+            "source": "Greco · §3, pp. 429–431"
+          },
+          {
+            "kind": "heading",
+            "text": "Justification as a social activity × Contextualism"
+          },
+          {
+            "kind": "text",
+            "text": "A whole epistemic community can be wrong about what needs no further reasons."
+          },
+          {
+            "kind": "bullets",
+            "items": [
+              "Sensitive invariantism. On Annis’s social account, the believer’s community helps determine which beliefs need no further reasons.",
+              "A community could accept astrology without objection and still be wrong to treat it as a foundation.",
+              "Contextualism. The speaker’s epistemic community helps determine which claim the speaker expresses. A speaker can ask for reasons the believer’s community would never demand."
+            ]
+          }
+        ]
+      },
+      "P2-3": {
+        "sections": []
+      },
+      "P2-4": {
+        "sections": []
       }
     },
     "dialogue": {
@@ -266,7 +300,72 @@
           "P2-4:0:15n7n23",
           "P2-4:1:gunp72",
           "P2-4:3:1kdf5tg",
-          "P2-4:4:qmp109"
+          "P2-4:4:qmp109",
+          "P2-4:2:i3p8vu"
+        ],
+        "order": []
+      },
+      "P2-2a": {
+        "added": [],
+        "removed": [
+          "P2-2a:0:596tqo",
+          "P2-2a:1:kzaxsb",
+          "P2-2a:2:1jkqhz8",
+          "P2-2a:3:1iesvpf",
+          "P2-2a:4:1uamk47",
+          "P2-2a:5:19gshxk",
+          "P2-2a:5:1rwoc88"
+        ],
+        "order": [
+          "P2-2a:0:ah0glq",
+          "P2-2a:2:prujzr",
+          "P2-2a:3:vtdhwj",
+          "P2-2a:4:vtdhwj",
+          "P2-2a:5:vtdhwj"
+        ]
+      },
+      "P2-3": {
+        "added": [],
+        "removed": [
+          "P2-3:0:gf9jdj",
+          "P2-3:2:14ezqw2",
+          "P2-3:1:2ghr9i",
+          "P2-3:4:1vreotu"
+        ],
+        "order": [
+          "P2-3:3:3053t0"
+        ]
+      },
+      "P2-6": {
+        "added": [],
+        "removed": [
+          "P2-6:24:1wewgjr",
+          "P2-6:23:16crp9t",
+          "P2-6:22:1k2msm2"
+        ],
+        "order": [
+          "P2-6:0:z3ql0y",
+          "P2-6:1:14b83u4",
+          "P2-6:2:9roexy",
+          "P2-6:3:ssou9y",
+          "P2-6:4:ovctdw",
+          "P2-6:5:1qrzl6w",
+          "P2-6:6:16gg74n",
+          "P2-6:7:we8ngd",
+          "P2-6:8:14cmav8",
+          "P2-6:9:1g49b4",
+          "P2-6:10:1k2msm2",
+          "P2-6:11:1lcvsf7",
+          "P2-6:12:1k2msm2",
+          "P2-6:13:13b6sy0",
+          "P2-6:14:19q0aiu",
+          "P2-6:15:1gdzhto",
+          "P2-6:16:1wor9dq",
+          "P2-6:17:y6g2gg",
+          "P2-6:18:1k2msm2",
+          "P2-6:19:1jji6sj",
+          "P2-6:20:1k2msm2",
+          "P2-6:21:13yut0q"
         ]
       }
     }

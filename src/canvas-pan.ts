@@ -8,7 +8,7 @@ export function measureCanvasContent(world: HTMLElement, zoom: number): CanvasCo
   const origin = world.getBoundingClientRect();
   const items: CanvasItemBounds[] = [];
   let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
-  world.querySelectorAll('.canvas-label:not(#unitrans-arrival, #before-lecture)').forEach(item => {
+  world.querySelectorAll('.canvas-label:not(#unitrans-arrival, #before-lecture, [data-slide-only])').forEach(item => {
     const rect = item.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const bounds = {

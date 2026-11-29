@@ -7,14 +7,17 @@ import { isDoorWorldScene, isSimoneCue } from './simone-voice-lines';
 import { createDialogueFrame } from './dialogue-frame';
 import { createSpeakerOutline } from './speaker-outline';
 import { createOperationBecause } from './operation-because';
+import { createStoryReveal, type StoryReveal } from './story-reveal';
+import { gavelArtwork } from './gavel-scene';
 import { regressSceneDestination } from './regress-responses';
 import portrait from './assets/professor-lin-classroom.webp';
+import simonePortrait from './assets/full-body-cast/simone.webp';
 import type { createLocalQuizVotes, QuizChoice, QuizCounts } from './local-quiz-votes';
 import { openingQuizWindowMs, type OpeningQuizSnapshot } from './opening-quiz';
 import { legendById } from './slide-content';
 import { authoredCues, buildClassroomScript, customCueOffset, editableCueSequence, inkPassageStarts, openingClassroomScene, unlabeledYTurn } from './classroom-cues';
 import { hasEstablishingShot, inkPassages, type InkOceanCue } from './ink-ocean-scenes';
-import { establishingCueOffset, revealedTrialCueOffset, transcriptPreviewCue } from './live-protocol';
+import { establishingCueOffset, revealedTrialCueOffset, storyRevealCueOffset, transcriptPreviewCue } from './live-protocol';
 import type { DialogueStructure, SlideCopy } from './shared-slide-data';
 import type { InlineDialogueTarget } from './inline-dialogue';
 import './classroom-dialogue.css';
@@ -23,6 +26,29 @@ const introScenes = ['unitrans-arrival', 'before-lecture'];
 const answerWindowMs = openingQuizWindowMs;
 const whypocalypseScene = 'L3-continued';
 const whypocalypseLoopUrl = '/generated/backgrounds/ink-ocean/L3-whypocalypse-loop-2k.mp4';
+const simoneReveal: StoryReveal = {
+  id: 'simone',
+  artwork: simonePortrait,
+  name: 'Simone',
+  role: 'The Subject',
+  subtitle: 'Sensitive invariantism',
+  description: '“Foundationally justified” has a fixed meaning. What Simone is entitled to take for granted depends on her own circumstances.',
+  catchphrase: 'Of course I’m sensitive. Have you seen the stakes?',
+};
+const gavelReveal: StoryReveal = {
+  id: 'gavel',
+  kind: 'artifact',
+  artwork: gavelArtwork,
+  name: 'The Gavel',
+  subtitle: 'Justification as a social activity',
+  description: 'An epistemic community’s norms help determine whose objections call for reasons. The Gavel lets a claim serve as a local foundation when no one in the epistemic community entitled to object would challenge it.',
+};
+const trialCues = authoredCues('P1');
+const simoneDebut = trialCues.find(cue => cue.speaker === 'Simone' && !cue.kind);
+const gavelDebut = trialCues.find(cue => cue.kind === 'direction' && cue.text === 'The gallery roars with laughter.');
+const revealsByCue = new Map<string, StoryReveal>();
+if (simoneDebut) revealsByCue.set(simoneDebut.key, simoneReveal);
+if (gavelDebut) revealsByCue.set(gavelDebut.key, gavelReveal);
 
 type DialogueStep = 'artwork' | 'preview' | 'line';
 type CueSelection = { local?: boolean; step?: DialogueStep; playVoice?: boolean };
@@ -145,6 +171,7 @@ export function createClassroomDialogue(shell: HTMLElement, quizEnabled: boolean
   const voice = createDialogueVoice();
   const showMusicScene = createDoorClosingMusic(stage);
   const trial = createTrialDialogue(stage, () => move(1));
+  const storyReveal = createStoryReveal(stage);
   let onCueChange: (() => void) | undefined;
   shell.append(stage);
 
@@ -240,9 +267,7 @@ export function createClassroomDialogue(shell: HTMLElement, quizEnabled: boolean
     const line = script[index];
     const scene = line && legendById.get(line.scene);
     if (!scene) return;
-    if (index === firstCue.get(scene.id)) {
-      return hasEstablishingShot(scene, 0) ? line.background ?? scene.background : undefined;
-    }
+    if (index === firstCue.get(scene.id)) return scene.background;
     if (line.original && line.number > 0 && hasEstablishingShot(scene, line.number)) return line.background ?? scene.background;
   }
   function hasArtworkStep(index: number) {
@@ -352,7 +377,28 @@ export function createClassroomDialogue(shell: HTMLElement, quizEnabled: boolean
   function quizResultsIndex() {
     return resultIndex > questionIndex ? resultIndex : questionIndex + 1;
   }
+  function playSelectedCue(index: number, playVoice: boolean) {
+    const line = script[index];
+    if (line.scene === 'P1') {
+      trial.show(line, sharedLine?.(line.key));
+      if (trialRevealed) trial.reveal();
+    } else if (playVoice && !editing && !line.silent) {
+      const target = rows[index].querySelector<HTMLElement>('.dialogue-words')!;
+      if (isSimoneCue(line)) {
+        if (isDoorWorldScene(line.scene)) voice.playDoorSimone(target, lineText(index), line.key, line.speaker === 'Both');
+        else voice.play(target, lineText(index), line.key);
+      } else if (line.speaker === 'Cole' && isDoorWorldScene(line.scene)) {
+        voice.playDoorCole(target, lineText(index), line.key);
+      } else voice.playSowatt(target, lineText(index), line.key);
+    }
+    announcement.textContent = line.silent ? '' : (appearance(line)?.name ?? line.speaker) + '. ' + lineText(index);
+  }
+  function showCueReveal(index: number, onDismiss?: () => void) {
+    const reveal = revealsByCue.get(script[index]?.key);
+    return reveal ? storyReveal.show(reveal, onDismiss) : false;
+  }
   function select(index: number, { local = false, step = 'line', playVoice = true }: CueSelection = {}) {
+    storyReveal.hide();
     voice.stop();
     clearQuestion();
     const line = script[index];
@@ -364,9 +410,9 @@ export function createClassroomDialogue(shell: HTMLElement, quizEnabled: boolean
     viewport.toggleAttribute('data-establishing-shot', establishing);
     const inCourt = line.scene === 'P1';
     showTranscript(!establishing && !inCourt);
-    if (inCourt) trial.show(establishing ? undefined : line, sharedLine?.(line.key));
-    else trial.hide();
+    if (!inCourt) trial.hide();
     if (establishing) {
+      if (inCourt) trial.show();
       highlight(-1);
       const legend = legendById.get(line.scene);
       announcement.textContent = 'Full-color scene: ' + (legend?.title ?? 'Contemporary Contextualism');
@@ -388,17 +434,8 @@ export function createClassroomDialogue(shell: HTMLElement, quizEnabled: boolean
       return;
     }
     highlight(index);
-    if (playVoice && !inCourt && !editing && !line.silent) {
-      const target = rows[index].querySelector<HTMLElement>('.dialogue-words')!;
-      if (isSimoneCue(line)) {
-        if (isDoorWorldScene(line.scene)) voice.playDoorSimone(target, lineText(index), line.key, line.speaker === 'Both');
-        else voice.play(target, lineText(index), line.key);
-      } else if (line.speaker === 'Cole' && isDoorWorldScene(line.scene)) {
-        voice.playDoorCole(target, lineText(index), line.key);
-      } else voice.playSowatt(target, lineText(index), line.key);
-    }
+    playSelectedCue(index, playVoice);
     if (index === lastCue.get(line.scene)) operation.markViewed(line.scene);
-    announcement.textContent = line.silent ? '' : (appearance(line)?.name ?? line.speaker) + '. ' + lineText(index);
     if (index === questionIndex && (quizEnabled || presenter)) {
       choices.hidden = false;
       const remaining = roomQuiz?.closesAt ? Math.max(0, roomQuiz.closesAt - Date.now()) : answerWindowMs;
@@ -463,7 +500,7 @@ export function createClassroomDialogue(shell: HTMLElement, quizEnabled: boolean
     select(index, { local: true });
   }
   function move(direction: number) {
-    if (editing || viewport.hasAttribute('data-door-transition')) return;
+    if (editing || storyReveal.open) return;
     if (direction > 0 && trial.reveal()) {
       trialRevealed = true;
       onCueChange?.();
@@ -479,6 +516,10 @@ export function createClassroomDialogue(shell: HTMLElement, quizEnabled: boolean
       if (direction > 0) select(active, { local: true });
       else if (hasArtworkStep(active)) select(active, { local: true, step: 'artwork' });
       else goToLine(active - 1, true);
+      return;
+    }
+    if (direction > 0 && showCueReveal(active, () => goToLine(active + 1))) {
+      onCueChange?.();
       return;
     }
     if (introIndex < 0) { goToLine(active + direction); return; }
@@ -534,7 +575,7 @@ export function createClassroomDialogue(shell: HTMLElement, quizEnabled: boolean
   });
   reader.addEventListener('scroll', () => {
     clearTimeout(scrollTimer);
-    if (editing || stage.hidden || panel.hidden || dialogueStep === 'preview' || active < 0 || script[active].silent) return;
+    if (editing || storyReveal.open || stage.hidden || panel.hidden || dialogueStep === 'preview' || active < 0 || script[active].silent) return;
     scrollTimer = window.setTimeout(() => {
       if (editing || stage.hidden || panel.hidden || dialogueStep === 'preview' || active < 0 || script[active].silent) return;
       const nearest = centeredLine();
@@ -547,6 +588,7 @@ export function createClassroomDialogue(shell: HTMLElement, quizEnabled: boolean
 
   function showScene(id?: string) {
     if (script[active]?.scene !== id) voice.resetVisit();
+    if (id === 'P1') storyReveal.preload(simoneReveal.artwork, gavelReveal.artwork);
     showMusicScene(id);
     whypocalypseVisible = id === whypocalypseScene;
     const firstImage = whypocalypseVisible ? legendById.get(whypocalypseScene)?.background
@@ -568,6 +610,7 @@ export function createClassroomDialogue(shell: HTMLElement, quizEnabled: boolean
     const nextLine = id === 'P1' && script[pendingTrialLine]?.scene === id ? pendingTrialLine : index;
     pendingTrialLine = -1;
     if (index < 0) {
+      storyReveal.hide();
       voice.stop();
       trial.hide();
       dialogueStep = 'line';
@@ -621,11 +664,13 @@ export function createClassroomDialogue(shell: HTMLElement, quizEnabled: boolean
         words.textContent = next;
       }
     });
-    if (force && script[active]?.scene === 'P1' && dialogueStep !== 'artwork') trial.updateText(script[active], sharedLine?.(script[active].key));
+    if (force && script[active]?.scene === 'P1' && dialogueStep !== 'artwork' && !storyReveal.open) {
+      trial.updateText(script[active], sharedLine?.(script[active].key));
+    }
   }
 
   function inlineTarget(): InlineDialogueTarget | undefined {
-    if (stage.hidden || dialogueStep === 'artwork' || active < 0) return;
+    if (stage.hidden || storyReveal.open || dialogueStep === 'artwork' || active < 0) return;
     const scene = script[active].scene;
     const court = scene === 'P1';
     const root = court ? trial.inlineRoot : panel;
@@ -686,6 +731,7 @@ export function createClassroomDialogue(shell: HTMLElement, quizEnabled: boolean
       if (active < 0) return 0;
       if (dialogueStep === 'preview') return transcriptPreviewCue;
       const current = script[active];
+      if (storyReveal.open) return storyRevealCueOffset + current.number;
       const establishing = dialogueStep === 'artwork';
       if (!current.original) return current.number * 2 + Number(establishing);
       const offset = establishing ? establishingCueOffset : trialRevealed ? revealedTrialCueOffset : 0;
@@ -700,6 +746,18 @@ export function createClassroomDialogue(shell: HTMLElement, quizEnabled: boolean
         return;
       }
       const custom = cue >= customCueOffset * 2;
+      if (!custom && cue >= storyRevealCueOffset) {
+        const index = script.findIndex(line => line.scene === scene && line.number === cue - storyRevealCueOffset &&
+          line.original && revealsByCue.has(line.key));
+        if (index < 0) return;
+        if (index !== active || dialogueStep !== 'line') select(index);
+        if (scene === 'P1') {
+          trial.reveal();
+          trialRevealed = true;
+        }
+        showCueReveal(index);
+        return;
+      }
       const revealed = !custom && scene === 'P1' && cue >= revealedTrialCueOffset;
       const photoStep = custom ? cue % 2 === 1 : !revealed && cue >= establishingCueOffset;
       const number = custom ? Math.floor(cue / 2) : cue - (revealed ? revealedTrialCueOffset : photoStep ? establishingCueOffset : 0);

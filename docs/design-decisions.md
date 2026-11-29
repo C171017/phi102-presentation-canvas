@@ -2259,6 +2259,146 @@ Recorded in Pacific time in the [presentation canvas chat](codex://threads/01a21
 
 Use a temporary word-level selection on the paper and a circular question mark at its end. Stream a plain-English explanation beside the reader, anchored to the selected words and printed pages. Send the full chapter as a stable prefix and use GPT‑6.2 Sol in Fast mode.
 
+## 2026-11-26T21:20:01-08:00 · Separate paper selection from section clicks
+
+Recorded in Pacific time in the [paper explainer side chat](codex://threads/01a21b71-0343-7412-b337-869cd0f964bb).
+
+> By the way, in order for this to work, highlight does not count as a click. Because right now if you highlight, it will activate the section highlight thing. Highlight does not count as a click. Only if you just only click count as a click for one section.
+
+Dragging over the paper selects words and offers an explanation. A plain click activates the section’s focus view.
+
+## 2026-11-26T21:22:49-08:00 · Hide the Simone hinge card on the map
+
+Recorded in Pacific time in the [presentation canvas chat](codex://threads/01a219bd-3c2f-7d13-a3f9-9ffd51e8d8bf). Howie supplied a screenshot of the hinge next to Simone.
+
+> remove this from the canvas/map
+
+Remove the Hinges × Sensitive invariantism card and its arrows from the map overviews. Keep the individual slide accessible through presentation navigation.
+
+## 2026-11-26T21:25:05-08:00 · Snap paper highlights to whole words
+
+Recorded in Pacific time in the [paper explainer side chat](codex://threads/01a21b71-0343-7412-b337-869cd0f964bb).
+
+> Still, still, still, still. Sometimes it slips out of no reason. So I wanted to troubleshoot and fix that too. And also, the selection is a little bit problematic, where they should base on the worst level. They are either selecting one word as a whole or don't select that word at all. So, go one after another, just like where you have Um, the word as the individual component for the selection highlight.
+
+Align the word boxes with the rendered PDF, draw each selected word in full, and retain the completed selection when a later drag is canceled.
+
+
+## 2026-11-26T21:27:17-08:00 · Hide the slide menu scrollbar
+
+Recorded in Pacific time. Howie pointed to the scrollbar beside the slide titles in Routes & Versions.
+
+> remove teh scroll bar indcaiiton for this
+
+Hide the visible scrollbar on the section menus. Long lists still scroll.
+
+
+## 2026-11-26T21:31:15-08:00 · Restore the wide coastal road shot and reverse the close-ups
+
+Recorded in Pacific time. Howie compared the arrival, the wide meeting, and the two close-ups.
+
+> if it ineede disappaered, bring that back just tha pic
+
+> also and the pic's order for these 2 should be reversed
+
+> also teh dialgoue should belon to this pic then
+
+Show the original wide meeting shot after Simone’s silent arrival, with no dialogue box. Follow with Simone’s reaction close-up, then Cole’s close-up as he asks about the door. Keep the original text and voice attached to each close-up.
+
+
+## 2026-11-26T21:34:29-08:00 · Put Cole’s question first and restore dialogue reordering
+
+Recorded in Pacific time. Howie pointed to Cole’s question and Simone’s reaction in the dialogue editor.
+
+> the order of these 2 should swapped wehre dialogu first on top, also bring back the order adjuesment edit contorl
+
+Put Cole’s question above Simone’s reaction, with the matching close-up on each cue. Keep the wide road meeting as a silent frame. Add up and down controls beside editable dialogue rows and save their order with the slide.
+
+## 2026-11-27T11:12:03-08:00 · Remove the paper’s highlight explainer
+
+Recorded in Pacific time in the [paper explainer removal chat](codex://threads/01a21e6b-477f-7af3-af78-2750df12c27d).
+
+> remove the highlight explainer thing, it doesn work well , and since it will be removed on Things have to be Taking, like, be taken care of properly where anything you have to remove, remove them so you free up space, and there's no unnecessary code or computation, and no unnecessary backend link or whatever to slow down the loading time or whatever, because that entire thing is not needed anymore. So we need a relevant optimization for that.
+
+Remove the question-mark panel, temporary selection in the public reader, and the explanation service. The local Editor keeps its saved manual highlights and loads their word coordinates from an editor-only asset. The paper’s section notes, glossary, and exact citations remain available.
+
+## 2026-11-27T11:45:00-08:00 · Use the train illustration in the first Door World flashback
+
+Recorded in Pacific time from the screenshot selection in the [train tribute chat](codex://threads/01a21e87-8996-7b42-981a-f931fc64496f).
+
+> find this image and use this image to repalce this flahsback image one
+
+Use the [selected train frame](../public/generated/backgrounds/ink-ocean/P2-2a-flashback-train.webp) as the first flashback’s illustration. Fit the grayscale tape overlay and the speaker outlines to the frame’s native proportions.
+
+## 2026-11-27T11:45:15-08:00 · Use the stairway illustration in the second Door World flashback
+
+Recorded in Pacific time from the screenshot selection in the [stairway tribute chat](codex://threads/01a21e77-c201-7222-bb36-0071876ca7e4).
+
+> use this image replcea the second flashback with this one
+
+Use the [selected stairway frame](../public/generated/backgrounds/ink-ocean/P2-2b-flashback-stairway.webp) as the second flashback’s illustration. Fit the grayscale tape overlay and Cole’s speaker outline to the frame’s native proportions.
+
+
+## 2026-11-27T11:48:33-08:00 · Remove the third Door World flashback from the website
+
+Recorded in Pacific time in the [slide removal chat](codex://threads/01a21e8c-1e01-73b0-ade9-f00af22016fc). The screenshot showed “Perception as evidence” with the open-door illustration.
+
+> remove this part from teh website
+
+Remove “Flashback · Through the door” (P2-2c) from the website’s presentation sequence and Story view. “He walks away” follows the second flashback.
+
+## 2026-11-27T11:48:43-08:00 · Clear the first Door World flashback dialogue
+
+Recorded in Pacific time in the [train and stairway artwork chat](codex://threads/01a21e77-c201-7222-bb36-0071876ca7e4).
+
+> remove the diaglue we ahve here and let's rework ont eh diagloue
+
+Clear all six old sea wall cues from the local train flashback, including its stage direction. Keep the train image as a silent shot while developing the new exchange.
+
+## 2026-11-27T11:49:24-08:00 · Remove Cole’s wired earbuds from the train flashback
+
+Recorded in Pacific time in the [train tribute chat](codex://threads/01a21e87-8996-7b42-981a-f931fc64496f).
+
+> wati acutally we need to change this where cole already had headphone on thenexk so need for that in ear headphone, remove that then update the website with the refined image
+
+Remove the in-ear hardware and both wires from the [train frame](../public/generated/backgrounds/ink-ocean/P2-2a-flashback-train.webp). Keep Cole’s black-and-cream headphones around his neck.
+
+## 2026-11-27T12:01:33-08:00 · Repair the phone grip and Echo’s basket poses
+
+Recorded in Pacific time from the screenshots in the [artwork chat](codex://threads/01a21e87-8996-7b42-981a-f931fc64496f).
+
+> here also this image is a bit broken for the hand part, fix this
+
+> fix both for thi simage and then replace the image with the fixed one
+
+> also fix this part for this image too
+
+In the [wide coastal-road shot](../public/generated/backgrounds/ink-ocean/P2-1-road-meeting.webp), Cole’s fingers curl around the phone rig’s handle. Redraw Echo’s lower body and legs behind the basket mesh in the wide shot and the [arrival close-up](../public/generated/backgrounds/ink-ocean/P2-arrival-coastal-road.webp).
+
+## 2026-11-27T12:05:16-08:00 · Refine the phone grip and basket floor after review
+
+Recorded in Pacific time from the screenshot check in the [artwork chat](codex://threads/01a21e87-8996-7b42-981a-f931fc64496f).
+
+> yosu usre double check
+
+Refine Cole’s wrist and fingers around the phone grip. Extend the visible basket floor under Echo’s feet in the [wide coastal-road shot](../public/generated/backgrounds/ink-ocean/P2-1-road-meeting.webp).
+
+## 2026-11-27T12:17:58-08:00 · Keep dream changes in Simone’s world
+
+Recorded in Pacific time in the [train flashback chat](codex://threads/01a21e77-c201-7222-bb36-0071876ca7e4).
+
+> Whenever you change something, what it changes is always Simon's world.
+
+Apply this rule throughout the story. Simone experiences the effect even when Cole speaks and his chat helps him settle what to take for granted. The [train flashback draft](train-flashback-draft.md) develops the two taps of the Gavel and the name question on the stairs.
+
+## 2026-11-27T16:30:33-08:00 · Remove the Your Name stairway tribute
+
+Recorded in Pacific time in the [fake-world artwork chat](codex://threads/01a21ec9-af7f-7651-a5f2-863e00bcff8f). The screenshot showed the stairway artwork with “Taking a proposition for granted.”
+
+> remove this part entirely (remove this your name tribute part
+
+Remove the stairway flashback (P2-2b) from the presentation sequence and Story view. “He walks away” follows the train flashback.
+
 ## 2026-11-27T16:34:38-08:00 · Reveal the sea train after three replies
 
 Recorded in Pacific time in the [train flashback chat](codex://threads/01a21e77-c201-7222-bb36-0071876ca7e4).
@@ -2273,6 +2413,14 @@ Recorded in Pacific time in the [train flashback chat](codex://threads/01a21e77-
 
 Open the first flashback on the [selected plaster figures](../public/generated/backgrounds/ink-ocean/P2-2a-flashback-plaster.webp). Present the three replies individually. The bracketed Gavel direction cuts to the existing [sea-train image](../public/generated/backgrounds/ink-ocean/P2-2a-flashback-train.webp).
 
+## 2026-11-27T16:35:35-08:00 · Show He walks away and The omen without dialogue boxes
+
+Recorded in Pacific time from the two screenshots in the [artwork chat](codex://threads/01a21e87-8996-7b42-981a-f931fc64496f).
+
+> remove the dialouge boxes for these 2 parts
+
+Show He walks away and The omen as one artwork-only beat each in the canvas. Keep the original scene text in the Story reader.
+
 ## 2026-11-27T16:39:07-08:00 · Show when Cole starts streaming
 
 Recorded in Pacific time in the [fake-world artwork chat](codex://threads/01a21ec9-af7f-7651-a5f2-863e00bcff8f).
@@ -2280,6 +2428,16 @@ Recorded in Pacific time in the [fake-world artwork chat](codex://threads/01a21e
 > add like a descption here in between like Cole starts streaming
 
 Insert “[Cole starts streaming.]” between Simone’s first line and Cole’s address to chat in the train flashback.
+
+## 2026-11-27T16:50:21-08:00 · Explain social contextualism beside the train flashback
+
+Recorded in Pacific time in the [artwork chat](codex://threads/01a21e87-8996-7b42-981a-f931fc64496f).
+
+> Justification as a social activity X Contextualism
+
+> this should not related to the story, but just use the original concept from the paper
+
+Use Greco’s astrology objection and the contrast between the believer’s and speaker’s epistemic communities in the fixed left panel. Link to Greco §3, pp. 429–431.
 
 ## 2026-11-27T16:52:06-08:00 · Reveal the sea train over three chat replies
 
@@ -2290,3 +2448,288 @@ Recorded in Pacific time in the [train flashback chat](codex://threads/01a21e77-
 > if you reach the first degree, then the background is going to start to change a little bit. Or not a little bit, but proportionally divided kind of change where for the first degree, we change maybe, let's say, one-third of it. And then the next degree change another one-third of it
 
 Keep the selected plaster image for Simone's opening line. Switch to the plaster streaming pose on the stage direction and hold that pose through Cole's address to chat. The first and second replies reveal roughly one third and two thirds of the sea train from right to left. The third reply and the Gavel direction share the completed sea-train artwork. Preserve the approved dialogue and the grayscale flashback treatment.
+
+## 2026-11-27T22:59:26-08:00 · Hide the dialogue box in The source
+
+Recorded in Pacific time in the [local canvas chat](codex://threads/01a21e77-c201-7222-bb36-0071876ca7e4).
+
+> remove the diagloug box for this section
+
+Hide the dialogue box during The source (P2-5). Keep the scene's artwork, voice cues, and navigation available.
+
+## 2026-11-27T23:03:54-08:00 · Make The source a silent artwork beat
+
+Recorded in Pacific time in the [local canvas chat](codex://threads/01a21e77-c201-7222-bb36-0071876ca7e4).
+
+> it still reads those lines, where it should not read those lines since the dialogue box is gones
+
+> also the focus box obviously , since she is not talking in this scne anymore
+
+Present The source (P2-5) as a single artwork beat. Advance directly to No time to explain. Keep the written scene in Story view and remove its five voice clips from the presentation assets.
+
+## 2026-11-27T23:06:36-08:00 · Keep Simone’s Door World outfit consistent
+
+Recorded in Pacific time in the [wardrobe correction chat](codex://threads/01a220f5-82d3-7df2-aa62-88c39b9f0af4).
+
+> One is fix the clothing consistency for the first reference picture I've sent you. And the other one is remove all the red paint from the clothes. And the other parts of the image should remain intact.
+
+Simone’s Door World outfit uses a plain cropped teal-green jacket with a flat collar and rolled cuffs, a cream collared shirt tucked into high-waisted charcoal trousers, and the brown carrier strap. The red map-pin badge is retired from her design. Ignore it if it appears in an older reference or prompt.
+
+In [No time to explain](../public/generated/backgrounds/ink-ocean/P2-6-no-time-to-explain.webp), match the jacket and shirt to [The source](../public/generated/backgrounds/ink-ocean/P2-5-the-source.webp). Use built-in ImageGen to refine only the collar, back of the jacket, and shirt at the waist while matching the wet cel shading. For the eight stills with red marks, use the existing garment folds, shading and rim light to fill the marks with plain teal fabric. Mask each edit back into its original frame.
+
+## 2026-11-28T18:28:29-08:00 · Add a play and pause control for the door-closing music
+
+Recorded in Pacific time from the canvas music-control request.
+
+> add a little like music note with out background (transparent backtroudn ) where you can plause and play the background music
+
+Place a small transparent music note in the upper-right corner on “No time to explain” and “White.” The button pauses or resumes the track and disappears when the track ends or the presentation leaves those pages.
+
+## 2026-11-28T18:32:27-08:00 · Repair Cole’s headphones and Echo in He walks away
+
+Recorded in Pacific time from the [artwork repair chat](codex://threads/01a22523-ee6a-7a23-8629-7112691fe7ea). Howie’s screenshots identify the “He walks away” frame and both details.
+
+> fix this iamge for the headphone part also echo's part
+
+In [He walks away](../public/generated/backgrounds/ink-ocean/P2-3-he-walks-away.webp), give Cole the black-and-cream over-ear headphones from the train frame, with a headband that visibly wraps his neck. Fix Echo’s lower body, jointed legs, and wire basket floor to match the adjacent road scene. Use built-in ImageGen on two tight crops and blend the repairs into the original frame.
+
+<details>
+<summary>ImageGen prompts</summary>
+
+**Cole**
+
+Precisely retouch image 1, the square section of our existing coastal 2D animation still. Output that exact square crop with unchanged camera, pixel registration, face, expression, right-facing profile, backpack, rust jacket, seams, harbor, sea and finish. Edit only the very small headphone device and an immediately adjacent part of the collar at center. The existing silver disc at the collar point reads like a loose metal button. Replace it with Cole's wearable over-ear headphones resting naturally around the BASE of his neck, matching the hardware shown in image 2 (approved hardware reference only). Use a matte black outer cup disk surrounded by a warm ivory rim and a real black cushioned cup, with a small dark yoke that visibly connects to a thin warm-ivory padded headband curving back along the base of his neck, tucked naturally against the high rust collar; from this rear side angle the far cup is mostly occluded by his neck and collar, with just a narrow dark edge if physically visible. The whole design stays small and lies against his collar, clear enough to recognize at wide-shot scale. No wires or earbuds. Image 3 is Cole's older model sheet for identity only, disregard its audio hardware and pose. Keep the friendly small smile and every major line of image 1. Preserve image 1's same dimensions, crop, background and exact registration. Clean 2D cel-painted contours with matching sunlit edge and subtle reflected blue. Return the same crop with just this original prop repaired.
+
+**Echo**
+
+Precisely retouch image 1, the square section of our existing coastal 2D animation still. Output that same exact square crop and registration, with unchanged handlebars, rider's hands, red bicycle, wheel, sea, guardrail and light. Edit only the hermit crab's malformed lower body inside the wire basket and the inside floor that was wrongly painted as a red mass. Image 2 is the adjoining scene whose corrected small walking legs and visible wire floor are your continuity reference. Image 3 gives the crab design only. Preserve the exact position and size of the single hermit crab, his tall faceted violet shell with lavender bands and triangular dark opening, his two half-lidded ivory stalk eyes and flat unbothered expression, and one oversized coral claw resting tucked at his front right with a clear pincer shape. Under the coral upper body, paint a compact tapered underside and several slim jointed coral walking legs with pointed tips planted on the flat wire floor, similar to image 2. Leave open spaces of blue between the legs and clean visible wire floor under and around the feet. Completely remove the amorphous red blob at the base, extra claw-like shapes and fused broad stumps. Keep all front steel mesh wires straight, continuous and clearly passing in front of the crab. Match the target image's very same basket rim, wire spacing, placement, perspective, scale, palette and soft cel paint. Local repair only. Do not move, reframe, enlarge or redraw the rest of the picture. Return only the repaired square crop of image 1.
+
+</details>
+
+## 2026-11-28T18:34:07-08:00 · Remove the Gavel from The source artwork
+
+Decision recorded in Pacific time from the [artwork repair chat](codex://threads/01a22523-ee6a-7a23-8629-7112691fe7ea).
+
+> also remove gavel in this scne
+
+In [The source](../public/generated/backgrounds/ink-ocean/P2-5-the-source.webp), show Simone with her hand relaxed at her side. Use built-in ImageGen to remove the Gavel from the hand and restore the small areas of the carrier and trousers behind it. This decision applies to the installed still.
+
+<details>
+<summary>ImageGen prompt</summary>
+
+Precise object removal from image 1, an exactly square crop of our finished hand-painted 2D animation frame. Fully erase the judge's gavel she is holding, including the small end of the walnut handle overlapping the side of the tan carrier, the rest of the brown handle, the entire gold/brass head, and the gavel's cast shadow on the charcoal trousers. Draw the one now-empty foreground hand naturally relaxed at the very same wrist, at her side, fingers loosely curved downward. Retain the exact existing forearm silhouette down to the wrist, pose, lighting, and warm skin tones. Reconstruct only the now-exposed tan carrier side wall and brown-grey trouser fabric behind the removed gavel, following their original seams, color, soft cel shadows and fabric folds; the back hand at right is intact. Image 2 is Simone's older model-sheet top row, for carrier and costume identity only; copy no letter or other prop from it. Keep the original framing, color and position of every existing edge outside the gavel and hand area, including the five carrier vents, sleeve, cuffs, waist, and studio-rendered environment. Return the exact square crop of image 1 with only this removal and the natural empty foreground hand. No replacement item.
+
+</details>
+
+## 2026-11-28T18:35:55-08:00 · Repair Simone’s bicycle grip in Arrival on the coastal road
+
+Decision recorded in Pacific time from the [artwork repair chat](codex://threads/01a22523-ee6a-7a23-8629-7112691fe7ea).
+
+> also fix hand for this image
+
+In [Arrival on the coastal road](../public/generated/backgrounds/ink-ocean/P2-arrival-coastal-road.webp), give Simone’s farther hand a natural hold on the black rubber grip. Use built-in ImageGen on a close crop and blend the hand and its contact with the grip into the original still.
+
+<details>
+<summary>ImageGen prompt</summary>
+
+Precise local anatomy correction in image 1, the square detail crop of an existing original coastal 2D animation frame. The only edit is to Simone's FAR hand in the center-right, at the end of the forearm descending diagonally from the upper-left. It is already on the black rubber handle immediately left of the shiny curved chrome handlebar. Redraw that hand in the very same position and size as a natural, relaxed bicycle grip. Use a believable wrist-to-palm taper, a gently curved knuckle contour, four slim fingers that bend as a unit around the far side of the cylindrical rubber, and one anatomically placed opposing thumb partly visible on the near side of the black rubber. Use the correct occlusion: the grip hides parts of the curled digits. Show a clean, compact silhouette with just a few subtle finger separations where visible. Remove the fused row of rounded fingertips hanging beneath the bar and the stray finger-like protrusions above the chrome bend. Have only skin, black rubber, and chrome with clean distinct edges, and a narrow band of black rubber still visible alongside the chrome. Match the existing forearm and the exact skin tone, warm rim light, soft dark outlines and 2D anime cel shading of the foreground hand. Image 2 is the older Simone model sheet for identity only. Lock the square crop framing and pixel registration. Keep the left foreground hand, bell, brake lever, chrome curve, cable run, railing and sea exactly in their present locations and shapes. No new glove, nails, rings, wristwear, levers, or buttons. Return only the repaired square crop of image 1.
+
+</details>
+
+## 2026-11-28T18:36:14-0800 · Open the Door World frame and update Cole’s headphones
+
+Decision recorded in Pacific time in the [artwork revision chat](codex://threads/01a22525-40c8-76b0-a1a8-02b56de5f39c).
+
+> where the door part should look consistent as the one  this image as the one I have attached.  In for this picture, also temporarily remove any horizontal bar that is acting as door, remove all of them. We're going to decide those things later on. Maybe they should be added little by little.
+
+> That should be the latest version. We're You can try to figure out if there's any problem or reason that keeps occurring, and if so, trying to fix that so this don't happen in the future.
+
+In [No time to explain](../public/generated/backgrounds/ink-ocean/P2-6-no-time-to-explain.webp), match the profile and carrier strap to Simone in [The source](../public/generated/backgrounds/ink-ocean/P2-5-the-source.webp). Keep the two frame uprights, top lintel and right-side hinge. Remove the wood behind the hands, the block next to Echo, and every slat across the opening. Question marks and mist pass through the open doorway. The timing of any later plank additions is still open.
+
+Cole wears one pair of large black-and-cream over-ear headphones around his neck. The current figure shows the correct hardware. Use it in new image and video prompts, including the Door World generator’s Version C reference mode. The old KIT sheet and the former earbud instruction in the character bible matched an earlier design. The coastal profile repair gives the angle reference for how the headband wraps around his neck.
+
+<details>
+<summary>Built-in ImageGen prompts</summary>
+
+**Doorway, Simone’s face and strap**
+
+```text
+Use case: precise-object-edit. Edit image 1, the original 16:9 painterly cel-animation presentation still. Image 2 is the exact continuity reference for the empty doorway, the storm behind it, and Simone's side profile and carrier strap. Images 3–5 are identity-only model sheets for Simone, Cole and Echo, respectively. For Simone use the upper row for identity and carrier, and bottom-middle for head shape. Ignore the bottom-left and bottom-right expressions and disregard all model-sheet poses and lettering. Work from image 1's camera, composition, color, and lighting.
+
+1. Fix Simone's face in the left foreground. Closely match her recognizable side profile in image 2, with a natural nose, clean relaxed closed lips without a smirk, a slightly softened chin and jaw, an anatomically placed ear, an even brow and one clear, attentive almond-shaped eye with a catchlight. She is calm, observant, quietly determined, looking at the threshold and exerting controlled effort. Keep her head angle, scale, high black looped ponytail and bangs. Keep the plain cropped teal-green jacket, cream flat collar, rolled cuffs and charcoal trousers.
+2. Repair the brown leather carrier strap over Simone's visible shoulder. It is a single continuous narrow loop with a near run that lies on the teal jacket and fastens to the near anchor on the tan vented carrier, and a darker far run that reappears where visible and fastens to the far anchor, as in images 2 and 3. Both ends must be visibly supported and attached to the carrier, with natural gravity and occlusion. Correct the shape and remove the awkward short disconnected leather tab sticking up behind the carrier. Keep the carrier in its original place at her hip.
+3. Make the doorway completely empty and consistent with the simple one from image 2. Delete every horizontal slat or bar that crosses the opening, including any near the top or water, as well as the broad dark wooden surface behind the characters' hands, the dark wood slab behind Cole, and the small rectangular block by Echo's claw. Completely open and readable clear-through aperture. The only surviving structure is the minimal rectangular perimeter with two NARROW charcoal-black matte dried-ink uprights and its one thin structural top lintel, as in image 2, and the original single brass hinge on the right upright. Do not thicken the left upright into a broad panel, and give these three perimeter pieces the restrained finish of image 2, without emphasized wood grain. The top lintel is the upper boundary of the frame, and there are zero crossbars or panels at any height below it. Leave open air in the specific area behind Simone's palm. The two raised hands are held at an empty threshold, with water, air and wisps of the question-mark current visible around them, and do not touch a door surface. Echo raises his one coral claw over bare rippling water with no solid object beneath or behind the claw. Fill the opening and areas freed by the solid shapes with this courtyard's misty deep-space receding arches, reflected water, darkening sky, and naturally swirling fine black question marks as in image 2. Architecture in the distance may remain visible through the frame. No object in the opening, no wood in the indicated hand and crab areas, no barrier, glass, opaque portal, or bottom sill.
+Preserve the other details of image 1 as closely as possible: both body positions and gestures, their original sizes, Cole mid-chant with closed eyes, red jacket, earbud, phone and lit ring, Echo half-lidded with striped violet shell, water splashes, golden backlight, flooded ivy-covered arcades, storm-wall atmosphere, and existing painterly/cel texture. Output one 16:9 image full bleed with no borders, crop changes, interface, labels, or text except the question-mark glyphs of the storm.
+```
+
+**Final headphone repair**
+
+```text
+Use case: precise-object-edit. Image 1 is the 16:9 target still. Images 2 and 3 are the current headphones references, the canonical Cole design and a side view. Edit only the ears, neck, and immediately adjacent collar and chest of Cole, the man in the rust-red jacket with black spiky hair near the center. Remove the white in-ear earbud from his visible ear and erase its entire thin white wire from his ear all the way down to his chest. Give him one pair of large black-and-warm-ivory over-ear headphones resting at the BASE of his neck. Match reference 2 and 3: a broad padded ivory headband curving around his neck, yokes visibly connecting it to large round matte-black cushioned cups with warm-ivory outer rings resting at his collarbones. The near cup should be clearly visible under his bare ear from this angle. No earbuds, cables, or headphones covering his ears. Keep his closed eyes, mouth open mid-chant, high collar, extended hand, ring-light phone, and all outlines outside that small edit. Preserve the exact positions, aspect ratio, camera, and finish of image 1, including Simone’s refined face and continuous carrier strap, the completely empty doorway with only the two uprights and its structural top lintel, single brass hinge, transparent swirl of question marks, Echo beside bare water, flooded arcades and sky. No new bars, interior door panels, or props. The result should be the full artwork with the edit confined to Cole's headset.
+```
+
+</details>
+
+## 2026-11-28T18:38:26-08:00 · Repair Cole’s camera grip in He walks away
+
+Decision recorded in Pacific time from the [artwork repair chat](codex://threads/01a22523-ee6a-7a23-8629-7112691fe7ea).
+
+> and teh camerea holding for this image
+
+In [He walks away](../public/generated/backgrounds/ink-ocean/P2-3-he-walks-away.webp), make Cole’s bare hand wrap around the short handle. The phone and ring light hang from their mount, matching the rig in the adjacent road scene. Use built-in ImageGen on a close crop and blend the grip and rig into the installed still.
+
+<details>
+<summary>ImageGen prompt</summary>
+
+Precise local repair to image 1, the square crop of our finished coastal animation still. The only edit is the malformed hanging hand and compact phone rig in the lower center beside the black trouser leg. Image 2 shows how the same phone rig is gripped and assembled in the adjoining shot. Use it for the grip and stacked hardware only, adapting the hand to image 1's rear side view and preserving bare wrist. Image 3 is Cole's older identity sheet for prop identity only. At the end of the exact existing descending bare forearm, draw a distinct natural wrist and a relaxed closed hand with the fingers curling around one short dark rubber grip and the thumb opposing them. Show skin uninterrupted across the whole wrist; the grip is visible only within the hand and as a small piece that protrudes below the curled fingers. Hang the compact rig from that grip in a physically clear sequence: a short black mounting stem directly below the hand, a small black smartphone in landscape orientation tilted slightly with its back and small lens cluster toward us, and one small warm-white circular ring light connected by a short dark bracket on the other side of the phone below it. The lit ring's center is open. All parts are visibly connected, hanging naturally at his side, in the same general location and scale in the open space to the left of his leg. No black hardware climbing the wrist, no fingers fused with the phone, no extra camera, no wristwatch or strap. Keep the exact same camera framing, ankle and trouser silhouettes, backpack, jacket, forearm placement, white top rail, screws and blue sea. Repaint the railing behind the changed silhouette with precisely the same straight lines and original colors. Match the warm side lighting and linework already present. Return the exact same square crop of image 1.
+
+</details>
+
+## 2026-11-28T18:42:11-08:00 · Rework both bicycle grips in Arrival on the coastal road
+
+Decision recorded in Pacific time from the [artwork repair chat](codex://threads/01a22523-ee6a-7a23-8629-7112691fe7ea).
+
+> I don't think this looks correct either. Think about it, what it really should look like and fix it。
+
+Replace the earlier far-hand repair in [Arrival on the coastal road](../public/generated/backgrounds/ink-ocean/P2-arrival-coastal-road.webp). Redraw both hands and the bar together. Each hand grips a distinct capped end of the same bar, the brake levers sit inboard of the grips, and each cable connects to a lever. Use [Park Tool’s upright handlebar guide](https://www.parktool.com/en-int/blog/repair-help/brake-lever-mounting-positioning-upright-bars) for the lever placement. Apply both built-in ImageGen edits locally to the original frame.
+
+<details>
+<summary>ImageGen prompts</summary>
+
+**Hands and handlebar**
+
+Retouch image 1, an exact square crop of an original anime coastal bicycle scene. The current hands and handlebar geometry are wrong. Rebuild the two wrists, the two hands, both grips and the short chrome handlebar above the existing vertical stem together as one physically coherent object. The bicycle points to screen right and is viewed from its near side and slightly behind; the near hand is large, lower left of center, and the smaller far hand is above and further right. Retain those two hand centers and the stem clamp location. Both opposing hands use a natural overhand bicycle power grip: heel of palm seated on top of its rubber cylinder, knuckles curve around the front, four distinct fingers curl down and disappear behind the grip, one low thumb opposes the fingers underneath on the inboard side toward the center of the actual handlebar. Hide a thumb if this view occludes it. Their poses mirror each other in three dimensions. Wrists flow continuously from the same diagonal forearms with a small natural bend and no broad flat plateau or 90-degree kink. Each dark cylindrical grip has a short visible outboard tip and a clear junction with chrome at its INBOARD end. The chrome is one open swept-back city-bike bar, mechanically traceable from each grip through one bend to one center clamp on the existing stem. Brake lever clamps sit immediately inboard of the rubber, with lever blades ahead/below and within finger reach; keep the existing silver bell on the near side and thin black cable ends where they pass the basket. Preserve image 1's exact crop, arms at the sleeves, frame and stem below the clamp, purple shell and basket edge, sea and straight rail, lighting, and 2D cel-painted finish. Image 2 is the character sheet for identity only. Only the immediate wrist, hand, and handlebar assembly is redrawn. Return the same square crop. For this camera, the near grip projects down-left from the central clamp and shows its dark circular end at the far left of the hand. The far grip projects up-right from the central clamp; draw its capped outer tip visibly beyond the raised far hand, and let its chrome tube approach the hand from below-left, on the inboard side. This produces a visible open path through the center with two distinct dead ends and mirrored thumb positions. There is no U-turn or loop of chrome outside her far hand. A short exposed segment of rubber at each tip makes it obvious what she holds.
+
+**Brake cables**
+
+Make an extremely small technical retouch to this exact already-correct square artwork crop. The two hands, wrist shapes, two grips with caps, both chrome tubes, bell, silver brake levers, center stem clamp, stem, background, and composition must remain exactly as they are. Edit two cable connections only. The two thin black cable housings now visibly curve down along the right of the center clamp. Each housing must originate in one of the two brake lever bodies, not in the stem clamp. Add one subtle thin black cable housing that enters the near (lower-left) brake lever body at a small black ferrule facing toward the center and runs just behind the chrome handlebar, partially occluded by it, then joins one existing descending cable smoothly. Add the similarly subtle housing from the far (upper-right) brake lever body, routed behind its chrome branch and toward the same point. Use only two cables total, dark fine lines, subtle and orderly. Preserve the exact existing path of both black cables as they turn down alongside the purple shell. Keep the stem clamp clearly separate from both cables, with the cables running past behind it. Absolutely no redraw of hands or any other part. Return the identical square crop with these tiny cable joins fixed.
+
+</details>
+
+## 2026-11-28T18:44:12-08:00 · Introduce Simone in The Trial
+
+Decision recorded in Pacific time from the [character reveal chat](codex://threads/01a2252f-0ce9-7f23-a7e9-f770024f3076).
+
+> And let's say, first for a CMON. So here, when CMON first appear, basically you have the graph of CMON where the background should be themed.
+
+> And for this prop, if there's anything we can reuse or being inspired from Ace Attorney, then trying to do it in Ace Attorney style.
+
+Open the [reusable reveal](../src/story-reveal.ts) before Simone’s first spoken cue. The card uses her courtroom sprite, a teal spotlight and a short description of sensitive invariantism grounded in the court’s objections. The same cue starts on dismissal. Show the card once per loaded presentation. Simone is the first entry for the planned set of reveals.
+
+## 2026-11-28T18:46:48-08:00 · Remove the video after the Trial verdict
+
+Decision recorded in Pacific time in the [transition removal chat](codex://threads/01a22531-ee66-75d1-91a7-1c50c690492b).
+
+> remvoe teh transitaion video clip here (the transitio video after this pic 2nd pic
+
+After “Silence. BANG. The dream breaks.”, advance directly from the courtroom still to Arrival on the coastal road. This supersedes the earlier purple-and-gold video transition at this cue.
+
+## 2026-11-28T18:47:02-08:00 · Use the canvas reference in Simone’s reveal
+
+Decision recorded in Pacific time from the [character reveal chat](codex://threads/01a2252f-0ce9-7f23-a7e9-f770024f3076).
+
+> for the viusal use the one we have on canvas )the refrence thing
+
+Use the [full-body Simone reference from the canvas lineup](../src/assets/full-body-cast/simone.webp) as the reveal illustration. This supersedes the courtroom sprite in the reveal.
+
+## 2026-11-28T18:47:29-08:00 · Show Simone’s reveal after her first line
+
+Decision recorded in Pacific time from the [character reveal chat](codex://threads/01a2252f-0ce9-7f23-a7e9-f770024f3076).
+
+> and put that pop up window after this line is showed
+
+Let the dialogue page ending in “It’s fake.” finish before the next advance opens the reveal. Dismissing the reveal continues to the following dialogue page. This supersedes opening the card before Simone’s first line.
+
+## 2026-11-28T18:51:34-08:00 · Give Simone’s reveal a role label and courtroom briefing
+
+Decision recorded in Pacific time from the [character reveal chat](codex://threads/01a2252f-0ce9-7f23-a7e9-f770024f3076).
+
+> add Subject into this popo up window somewhere it fits in natural and try to rewrite the description where it both like being academically accurate and concise and effective in terms of introducing insensitive invaritism and how subject is related, but also Like in a style of a game, like the style of gaming dialogue style where think of how usually does such a game introduces ideas in the language of that type of language.
+
+Place the Subject role above Simone’s name. Open the description with her belief on trial, state the fixed meaning and situation-dependent justification, and end with a cue to watch whose objections she has to answer.
+
+## 2026-11-28T18:53:13-08:00 · Apply the regenerated coastal arrival with the canvas character designs
+
+Decision recorded in Pacific time from the [artwork repair chat](codex://threads/01a22523-ee6a-7a23-8629-7112691fe7ea).
+
+> regernate again base on thsi as reference make sure the character look consistenet and faithful to the character design reference (the canoical reference we have i.e the one on cavas
+
+> and applky it after the regeration is completed
+
+Replace [Arrival on the coastal road](../public/generated/backgrounds/ink-ocean/P2-arrival-coastal-road.webp) with the built-in ImageGen redraw. Use the [wide road meeting](../public/generated/backgrounds/ink-ocean/P2-1-road-meeting.webp) for style, bicycle and the coastal outfit, and the canvas figures for [Simone](../src/assets/full-body-cast/simone.webp) and [Echo](../src/assets/full-body-cast/echo.webp) for character design. Keep the medium-close framing, with Simone looking back and Echo settled in the basket.
+
+<details>
+<summary>ImageGen prompts</summary>
+
+**New coastal frame**
+
+One new 16:9 cinematic cel-animated frame, “Arrival on the coastal road,” a medium close shot that precedes the wide road meeting. Image 1 is the canonical head from the actual canvas figure. Image 2 is the actual full-body canvas Simone figure. Image 3 is the actual canvas Echo figure. Preserve their character design faithfully in the animation frame. Images 4 and 5 are the approved wide road painting and the crop of its Simone/bike side. Copy these two references for the specific Door World wardrobe, side-on bike pose, proportions of the bike and crab, environment, coloring, and fine painterly anime finish. No other figures from the wide shot. Do not use the standing turn, theatrical outfit details, or facial expression from the cutout figures. Render in the delicate 2D animation style of Images 4 and 5, not cut paper.
+Simone must be instantly the same person as Images 1 and 2: same sharper, narrow angular jaw and firm small chin, same eye size and shape (narrow clear almond eyes, not round), strong asymmetric triangular bangs that give her recognizable forehead silhouette, short angular nape, and one high tied ponytail made of the same three distinct locks, a swept upper section, tapered long middle lock, and curved outward lower tip. Tie it behind her head. Her ponytail falls broadly toward the left like the wide shot and canvas reference, anatomically attached behind her head, not an enormous plume. Match the canvas face and head scale and warm skin. Relaxed level brows, a quiet noticing look with a small catchlight, mouth almost closed. She is looking back to screen left, in restrained backward three-quarter profile, with neck and shoulder movement modest and anatomically comfortable.
+Show her seated left, mounted on the same brick-red city bicycle as Image 5, with upright shoulders still facing and traveling screen right, hips centered above the saddle. Both arms reach right naturally with a soft elbow bend. Show realistic small bare hands and two simple compact grips closely layered in perspective from a side view. The near grip and fingers are clear; the far hand is mostly behind the nearer grip at this angle. Reuse Image 5's slim silver handlebar, quiet bell, brake lines and tier of bike details, and its exact low flat teal jacket collar layered over the small cream shirt points. Plain muted dark teal cropped jacket with clean rolled cuffs, tucked cream buttoned collared shirt, high-waisted charcoal wide-leg trousers. One uninterrupted brown strap going down to the tan five-slot rectangular carrier at her left hip. No trim, ribbon, pin, paint, metallic buttons, wristwear, or other costume accessories.
+One hermit crab Echo rides low and settled inside the open wire basket ahead of Simone. Match the canvas Echo shape, with the pointy asymmetrical purple faceted shell, lilac banding and cream-edged triangular opening, small athletic coral-red crab shape, restrained angular claw, pointed jointed legs, ivory half-lidded eye stalks and little flat closed mouth. His one oversized claw is tucked horizontally beside the body, at rest, and his small feet contact the visible wire basket floor. He is exactly in the basket rather than growing to the size of the front wheel. Keep Echo's proportions consistent with Image 5.
+Medium close cut: top of her entire ponytail through knees, show the basket and red frame around lower middle with the wheels allowed to exit the bottom, Simone's head around x=23%, the sea horizon y=28%, old sloping silver guardrail at y=66-74%, and the right half open blue harbor. Same distant summer cumulus, sunlit sparkling cobalt sea, small fishing boat and green headland with the coastal white harbor at far right. Thin nuanced warm-gray linework with the same shading as the wide shot. Cole is outside the shot. The picture is one complete finished illustration without any captions, UI, logos or border.
+
+**Simone’s backward glance**
+
+Make a precise head-turn correction to Image 1, the entire finished wide 16:9 coastal still. Keep exactly its framing, sunlight, outfit, torso pointing RIGHT, jacket collar, hands, bicycle, Echo and coast. Repaint ONLY Simone's head, ponytail and immediate neck. Her nose MUST visibly point toward the LEFT edge of the picture. Her gaze follows it toward the LEFT edge of the picture. She is looking back over her nearer shoulder, away from the bicycle's direction, quietly noticing a sound behind her. Image 2 is the exact canonical canvas Simone head reflected leftward solely as an orientation and identity guide. Match the image 2 lean angular jaw, almond eye, triangular bangs and three-part ponytail silhouette in the already-painted Image 1 animation style, translated to a natural left-facing three-quarter head turn. Hair remains visibly tied behind the skull at the back, with a high swept volume, separated taper, hooked lower tip, and no crossing or duplicated sections. Keep the head the same scale as Image 1, meet the neck and cream collar naturally, relaxed level brows, catchlight, small closed soft mouth without a smirk. Keep the entire head and ponytail comfortably inside the frame. Redraw the sky and sea behind the former hair as needed to match. Entire image outside the immediate head and neck region stays exactly as in Image 1. The character’s body stays facing RIGHT and both wrists remain on the bicycle as drawn. Return one complete 16:9 still.
+
+</details>
+
+## 2026-11-28T18:53:17-08:00 · Give Simone a standalone character bio and catchphrase
+
+Decision recorded in Pacific time from the [character reveal chat](codex://threads/01a2252f-0ce9-7f23-a7e9-f770024f3076).
+
+> We don't have to say Simon's belief is on trial。Because this is the introduction to the character itself。It has nothing to do with the scene with the environment with the context it is in right now。So remove that line。And also try to think of like a parody punchline for Simon，like a quote right beneath the character's feet visual
+
+> and add THE before subject too
+
+Use The Subject as her role. Keep the description independent of the scene. Set “My situation changed. Put the dictionary down.” under her portrait as a deadpan play on circumstances changing while meaning stays fixed.
+
+## 2026-11-28T18:55:35-08:00 · Use Simone’s selected catchphrase and center her role
+
+Decision recorded in Pacific time from the [character reveal chat](codex://threads/01a2252f-0ce9-7f23-a7e9-f770024f3076).
+
+> let's use 4 , and alsof as for teh THE SUBJECT remove teh | before it and have it relative center (horizontally ) alinged in that section right above
+
+Option 4 is “Of course I’m sensitive. Have you seen the stakes?” Center The Subject horizontally in the text panel above Simone’s name and remove its leading bar.
+
+## 2026-11-28T18:57:25-08:00 · Reveal the Gavel in The Trial
+
+Decision recorded in Pacific time from the [character reveal chat](codex://threads/01a2252f-0ce9-7f23-a7e9-f770024f3076).
+
+> In here, similarly have a pop-up window for the gavel, but the style of it Think of the pop-up window for legendary artifact should be different from the one for characters.
+
+After “The gallery roars with laughter.”, the next advance opens The Gavel’s legendary artifact card. Use the existing brass Gavel artwork against a gold circular spotlight, with centered item text and a gold continue button. Describe its power through which objections get answered. This is the first use of the artifact reveal style.
+
+## 2026-11-28T18:59:53-08:00 · Tie the Gavel’s description to epistemic community
+
+Decision recorded in Pacific time from the [character reveal chat](codex://threads/01a2252f-0ce9-7f23-a7e9-f770024f3076).
+
+> First of all, remove the line "legendary artifact". People would already know this is like a legendary artifact. And also For the description, make it something more coherent or more related to the paper, or more related to the paper's examination for justification as a social activity, and including the keywords like epistemic community. But just keep it effective and concise.
+
+Drop the artifact label. Connect the Gavel’s power to how the norms of an epistemic community help determine which objections require a response, following Greco’s discussion of Annis in §2.1.
+
+## 2026-11-28T19:01:44-08:00 · Match the bicycle bell in the wide road meeting
+
+Decision recorded in Pacific time from the [artwork repair chat](codex://threads/01a22523-ee6a-7a23-8629-7112691fe7ea).
+
+> look for the bike in other scnes where they have the ring thing, add that here
+
+Add the small silver bicycle bell from [Arrival on the coastal road](../public/generated/backgrounds/ink-ocean/P2-arrival-coastal-road.webp) above the handlebar in the [wide road meeting](../public/generated/backgrounds/ink-ocean/P2-1-road-meeting.webp). Use built-in ImageGen on the affected crop and blend the bell into the full scene.
+
+<details>
+<summary>ImageGen prompt</summary>
+
+Precise prop insertion in Image 1, the square detail crop of the wide coastal road meeting. Image 2 shows the matching bicycle bell on the same bike in the preceding arrival shot. Add a single small silver mechanical bicycle bell matching Image 2, a shallow rounded chrome dome with soft sunny top highlight and a dark mounting collar, visually mounted above the chrome bend at the existing little warm metallic nub just to the right of Simone's fingers near the crop center, adjacent to the handlebar stem. Scale it to this camera distance: roughly one black grip-end diameter across (about 65–80 pixels in this enlarged crop, around 8–10 pixels in the native wide), sized so it does not cover her fingers. Seat it on the handlebar tube with a tiny dark band and a small understated striker only if visible. Painted daytime metal with soft blue reflected light. Preserve the exact hand positions, fingers, grip, brake lever, chrome bar, cables, basket, violet shell, rail and sea. Change only this tiny spot above the bar, replacing the little nub with the real bell. Do not add a lamp, halo, empty ring, extra controls, or text. Exact same square crop and registration.
+
+</details>
+
+## 2026-11-28T19:02:07-08:00 · Name the local foundation in the Gavel popup
+
+Decision recorded in Pacific time from the [character reveal chat](codex://threads/01a2252f-0ce9-7f23-a7e9-f770024f3076).
+
+> We need a line like explicitly saying which will allow or make something like a local Foundation.
+
+> okay use this
+
+Use the approved sentence after the explanation of community norms. “The Gavel lets a claim serve as a local foundation when no one in the epistemic community entitled to object would challenge it.”

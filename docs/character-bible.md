@@ -1,10 +1,10 @@
 # PHI 102 canvas · Character bible: personality, acting and expression
 
-**Canonical for how the cast thinks, feels, moves and speaks. November 21, 2026.** Identity details (face shape, hair, costume, colour, props) come from the [Version C model sheets](character-references/version-c/) and the [story bible](story-and-characters.md). This file covers acting: expression, posture, gesture, motion and dialogue tone. Read it before writing any image, video or dialogue prompt that shows a member of the cast.
+**Canonical for how the cast thinks, feels, moves and speaks. November 21, 2026.** Choose the current identity reference from the [reference-image rules](#reference-image-rules). This file covers acting: expression, posture, gesture, motion and dialogue tone. Read it before writing any image, video or dialogue prompt that shows a member of the cast.
 
 ## Ink Ocean character design
 
-**Canvas lineup, November 23, 2026.** Use the [canonical lineup](character-references/ink-ocean-redesign/cast-lineup-canonical.png) for the four full-body canvas figures and future references based on those looks. Simone has empty hands and a relaxed half-smile. Cole wears headphones around his neck and holds a smartphone with a ring light. His squint and crooked grin make his teasing feel playful. Rae holds a brass lens with her other hand empty. Echo stays half-lidded with one claw raised. The Version C sheets below document the original train-scene designs.
+**Canvas lineup, November 23, 2026.** Use the [canonical lineup](character-references/ink-ocean-redesign/cast-lineup-canonical.png) for the four full-body canvas figures and future references based on those looks. Simone has empty hands and a relaxed half-smile. In Door World she wears a plain cropped teal-green jacket with a flat collar and rolled cuffs, a cream collared shirt tucked into high-waisted charcoal trousers, and her brown carrier strap. Keep map-pin badges, red dabs, and other lapel emblems out of her outfit, including when a scene reference shows them. Cole wears headphones around his neck and holds a smartphone with a ring light. His squint and crooked grin make his teasing feel playful. Rae holds a brass lens with her other hand empty. Echo stays half-lidded with one claw raised. The Version C sheets below document the original train-scene designs.
 
 
 Only NPCs have bodies visibly built from solid ink cubes. Give these villagers slightly irregular cuboid heads packed with small cubes and ease the change in density through the shoulders and limbs. This includes the unnamed man with the raven and the woman at the Inkwell.
@@ -128,7 +128,9 @@ Show the switch as a visible snap. It is both the gag and the philosophy.
 | 2 · Performed surprise or outrage | "Oh, come on." Palm out, eyebrows up, mouth open, half-turned to the camera. |
 | 3 · Genuine shock or pain | Wide eyes and an open mouth, recoiling. For example, "Ow, that hurts" when Echo pinches him: comic exaggeration, never real distress. |
 
-**Signature tells.** He talks into the phone even when addressing the people beside him. He winks at the lens. The earbud wire is always visible. He reads the chat out loud.
+**Signature tells.** He talks into the phone even when addressing the people beside him. He winks at the lens and reads the chat out loud.
+
+**Headphones.** Cole wears one pair of large black-and-cream over-ear headphones at the base of his neck: two padded round cups connected by a curved cream headband. His ears are bare. Omit earbuds and dangling cables, including when editing a still that has them. Use his [current full-body canvas art](../src/assets/full-body-cast/cole.webp) for identity and headphone design, and the [repaired coastal still](../public/generated/backgrounds/ink-ocean/P2-3-he-walks-away.webp) for side and rear placement.
 
 **Never.** A smug villain's smirk, sly narrowed scheming eyes, a sneer, cruel mockery, sullenness, boredom or cool detachment. His brows are angular by design, so the prompt has to make his expression read *friendly*.
 
@@ -336,7 +338,7 @@ When starting a clip from a keyframe, use a keyframe that already passes the rev
 | Sheet | Use for | Do not use for |
 | --- | --- | --- |
 | [Simone (JUSTINE)](character-references/version-c/justine-model-sheet.png) | The top-row figures for costume, carrier, strap and ponytail silhouette. The bottom-middle profile for head shape. | Bottom-left (glaring at the watch) and bottom-right (bored, chin on hand). Both faces are off-tone. |
-| [Cole (KIT)](character-references/version-c/kit-model-sheet.png) | Every panel. The bottom row is his acting range. | — |
+| [Cole’s current canvas art](../src/assets/full-body-cast/cole.webp) | Face, hair, rust jacket, ring-light phone, and large black-and-cream headphones at the base of his neck. | The Version C KIT sheet documents his earlier wired-earbud design. Keep it out of prompts and image inputs for new renders. |
 | [Rae (JO)](character-references/version-c/jo-model-sheet.png) | The top row for uniform, cap, bob and pliers. The bottom-middle panel for hand position while punching. | Every bottom-row face (pursed lips, scowl, chin-stroking). |
 | [Echo (GUS)](character-references/version-c/gus-model-sheet.png) | Every panel | — |
 | [Evan (A1)](character-references/evan-a1-courteous-scribe.png) | The whole design | — |
@@ -362,7 +364,7 @@ Check every generated frame or clip before showing it:
 - [ ] At thumbnail size, can you tell the temperaments apart? (Cole performs, Simone notices, Rae assesses, Echo abides.)
 - [ ] **Simone:** her eyes are alive and the feeling is small. There is no sulk, glare, pout or chin-on-hand slump.
 - [ ] **Rae:** level brows and a straight mouth. No scowl, pout, smirk or hand on the hip. Any verdict is expressed through the punch.
-- [ ] **Cole:** big energy that reads as friendly, not sly.
+- [ ] **Cole:** friendly energy, with large black-and-cream over-ear headphones visibly connected by their headband and resting at the neck when it is in frame. His ears are bare and there is no dangling cable.
 - [ ] **Echo:** half-lidded, one crab, one clear claw state.
 - [ ] No face copies an off-tone sheet panel.
 - [ ] Each character's feeling matches the beat in the acting map.

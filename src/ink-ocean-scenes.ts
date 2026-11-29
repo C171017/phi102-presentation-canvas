@@ -43,8 +43,9 @@ function storySlide(id: StorySceneId): InkOceanScene {
   const entry: Omit<StoryScene, 'id'> = inkOceanStory[id];
   const { summary, illustration } = entry;
   const { title, paragraphs } = savedStoryText[inkOceanStoryTextId(id)] ?? entry;
-  // A title card occupies its own navigation step without a transcript.
-  const cues: InkOceanCue[] = illustration?.imageOnly ? [{ speaker: '', text: '' }]
+  const imageOnly = illustration?.imageOnly || id === 'P2-3' || id === 'P2-4' || id === 'P2-5';
+  // Artwork-only beats occupy their own navigation step without a transcript.
+  const cues: InkOceanCue[] = imageOnly ? [{ speaker: '', text: '' }]
     : paragraphs.flatMap(paragraph => paragraph.split('\n').map(line => line.trim())
       .filter(line => line && !isStoryBeatHeading(line)).map(cueFromParagraph));
   if (id === 'P2-1') {
@@ -74,7 +75,7 @@ function storySlide(id: StorySceneId): InkOceanScene {
     title,
     takeaway: summary,
     background: illustration?.src,
-    imageOnly: illustration?.imageOnly,
+    imageOnly: imageOnly || undefined,
     cues,
   };
 }

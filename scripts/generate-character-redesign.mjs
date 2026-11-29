@@ -35,11 +35,11 @@ const object = [
 export const items = {
   simone: {
     size: '1024x1536', references: ['simone.webp', 'cole.webp'],
-    prompt: `${figure} Keep the woman in the first reference, Simone, the first hero: her face, her black hair in a high looped ponytail, her teal-green cropped jacket, cream shirt and wide dark trousers. Changes: remove both wristwatches and the sealed letter completely. On her lapel, one small red map-pin badge shaped like a "you are here" marker. On her shoulder strap, a small vented pet carrier, with a palm-sized hermit crab with a violet shell peeking out of it. New pose with main-character energy: chin slightly raised, one hand on her hip, a small self-assured half-smile, as if the whole world is arranged around her. Confident, not mean.`,
+    prompt: `${figure} Keep the woman in the first reference, Simone, the first hero: her face, her black hair in a high looped ponytail, her teal-green cropped jacket, cream shirt and wide dark trousers. Changes: remove both wristwatches and the sealed letter completely. Keep her lapels plain, with no pins, badges, emblems or paint marks. On her shoulder strap, a small vented pet carrier, with a palm-sized hermit crab with a violet shell peeking out of it. New pose with main-character energy: chin slightly raised, one hand on her hip, a small self-assured half-smile, as if the whole world is arranged around her. Confident, not mean.`,
   },
   cole: {
     size: '1024x1536', references: ['cole.webp', 'simone.webp'],
-    prompt: `${figure} Keep the young man in the first reference, Cole, almost exactly: his spiky dark hair, rust-red cropped jacket, black slim outfit, earbud wire and confident showman pose, holding a phone on a ring-light selfie stick. He is a present-day livestreamer. Add three small floating chat bubbles near his phone, blank inside, in pale paper tones. His signature color stays rust red.`,
+    prompt: `${figure} Keep the young man in the first reference, Cole, almost exactly: his spiky dark hair, rust-red cropped jacket, black slim outfit and confident showman pose, holding a phone on a ring-light selfie stick. His large black-and-cream over-ear headphones rest at the base of his neck, with two padded cups connected by a curved headband. His ears are bare, with no earbuds or dangling cables. He is a present-day livestreamer. Add three small floating chat bubbles near his phone, blank inside, in pale paper tones. His signature color stays rust red.`,
   },
   rae: {
     size: '1024x1536', references: ['rae.webp', 'simone.webp'],

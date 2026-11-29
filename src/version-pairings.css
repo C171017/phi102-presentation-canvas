@@ -21,6 +21,8 @@
   padding: 0;
 }
 
+.pairing-card[data-slide-only]:not(.page-foreground) { visibility: hidden; }
+
 .pairing-card > :is(.pairing-route-art, .pairing-figure, .pairing-trial-art) {
   display: block;
   flex: none;

@@ -15,8 +15,6 @@ const anchorSlots: Record<string, number> = {
   'P2-arrival': 21,
   'P2-1': 21,
   'P2-2a': 22,
-  'P2-2b': 23,
-  'P2-2c': 24,
   'P2-3': 25,
   'P2-4': 26,
   'P2-5': 27,

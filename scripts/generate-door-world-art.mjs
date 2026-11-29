@@ -32,17 +32,18 @@ const manifestName = 'P2-door-world.manifest.json';
 const refSet = flag('refs') ?? 'canon';
 
 // Identity references, relative to the project root. `canon` is the current Ink Ocean cast on the canvas (one neutral
-// figure each, so no off-tone panel can be copied). `version-c` is the original model sheets; the prompt then tells
-// the model to ignore the panels the character bible bans.
+// figure each, so no off-tone panel can be copied). `version-c` uses the original Simone and Echo sheets.
+// Cole always uses his current figure because his original sheet shows superseded audio gear.
+const coleReference = 'src/assets/full-body-cast/cole.webp';
 const referenceSets = {
   canon: {
     simone: 'src/assets/full-body-cast/simone.webp',
-    cole: 'src/assets/full-body-cast/cole.webp',
+    cole: coleReference,
     echo: 'src/assets/full-body-cast/echo.webp',
   },
   'version-c': {
     simone: 'docs/character-references/version-c/justine-model-sheet.png',
-    cole: 'docs/character-references/version-c/kit-model-sheet.png',
+    cole: coleReference,
     echo: 'docs/character-references/version-c/gus-model-sheet.png',
   },
 };
@@ -71,15 +72,15 @@ const inkWorld = 'World rule: everything here is made of ink except the brass hi
 const contrast = 'Each character’s emotional energy must read differently at a glance: Cole performs, Simone notices, Echo abides.';
 
 const identity = {
-  simone: 'Simone: a young woman with black hair in a high looped ponytail and sharp bangs, a teal-green cropped jacket over a cream shirt, wide dark charcoal trousers, and one small red map-pin badge on her lapel. No wristwatch and no letter.',
-  cole: 'Cole: a young man with spiky dark hair, a rust-red cropped jacket over a slim black outfit, headphones resting around his neck, and a smartphone mounted in a small glowing ring light.',
+  simone: 'Simone: a young woman with black hair in a high looped ponytail and sharp bangs, a plain teal-green cropped jacket over a tucked-in cream collared shirt, and wide dark charcoal trousers. Keep the jacket free of pins, badges, emblems and paint marks. No wristwatch and no letter.',
+  cole: 'Cole: a young man with spiky dark hair, a rust-red cropped jacket over a slim black outfit, and a smartphone mounted in a small glowing ring light. His large black-and-cream over-ear headphones rest at the base of his neck, with two padded round cups connected by a curved cream headband. Bare ears, no earbuds or dangling cables, even if a continuity still shows them.',
   echo: 'Echo: one palm-sized hermit crab with a tall faceted violet shell, one oversized coral claw, small legs and two ivory eyes on stalks. Exactly one crab in the picture.',
   gavel: 'The Gavel: a judge’s gavel with a honey-gold brass head, octagonal beveled faces, a narrow teal enamel band, and a tapered dark walnut handle.',
   hinge: 'The hinge: one plain antique brass door hinge, dry, warm and solid, the only thing in this world that is not ink.',
   townsfolk: 'Townspeople: background figures only, each visibly built from small solid ink cubes, with a slightly irregular, faceless, cube-shaped head packed with the finest cubes; indigo bodies with steel-blue lit planes and a thin amber edge. They have no faces.',
 };
 const referenceLabel = {
-  simone: 'Simone identity reference', cole: 'Cole identity reference', echo: 'Echo identity reference',
+  simone: 'Simone identity reference', cole: 'current Cole identity and over-ear headphones reference', echo: 'Echo identity reference',
   gavel: 'Gavel prop reference', hinge: 'brass hinge prop reference', townsfolk: 'ink-cube townspeople reference',
 };
 
@@ -170,13 +171,13 @@ export const shots = {
   },
   'P2-6-no-time-to-explain': {
     refs: ['simone', 'cole', 'echo', 'hinge'], after: 'P2-5-the-source',
-    alt: 'In the flooded ruin, Simone and Cole push shoulder to shoulder against a half-built door of dried black ink while black question marks flood through the gaps. The brass hinge glows with engraved lines. Cole chants with his eyes closed and one hand raised; Echo presses his claw to the door.',
+    alt: 'In a flooded courtyard, Simone reaches toward an open doorway as Cole chants with his eyes closed and one palm raised. Question marks spiral through the empty frame beside a glowing brass hinge. Echo raises one claw in the shallow water.',
     acting: [
-      act.simone('quiet, precise effort: her jaw is set, her brows are level with a faint crease between them, her eyes are open and fixed on the glowing hinge, and both hands and one shoulder are braced flat against the planks. Determined, not angry'),
-      'Cole: warm, sunny livestream hype man, fully committed to the bit, and the bit is now deadly earnest. His eyes are closed, his brows are raised, and his mouth is open in the middle of a chanted word. One shoulder and one forearm are braced against the door beside Simone; his other hand is raised high with the palm flat and open, in his solemn "for the record" gesture. His phone hangs on his chest with the ring light still glowing. Earnest and sincere, never smug, sly or sneering.',
-      act.echo('pressed flat against the door, low down beside Simone’s hands, doing his small part; he stands on a plank edge, and his face shows nothing'),
+      act.simone('quiet, precise effort: her lips are relaxed and closed, her eyes are fixed on the glowing hinge, and she holds one open palm toward the threshold. Match her profile and the continuous brown strap attached to her tan carrier in The source'),
+      'Cole: warm, sunny livestream hype man, fully committed to the bit, and the bit is now deadly earnest. His eyes are closed and his mouth is open in the middle of a chanted word. He holds one palm high and flat at the threshold and the lit ring-light phone grip in the other hand. Earnest and sincere, never smug, sly or sneering.',
+      act.echo('raised above bare water beside the doorway; he stands in the shallows with no solid object under his claw'),
     ],
-    scene: 'Scene: the same flooded resort courtyard and the same black door frame as in the last attached image, now seen from closer and from the side the two of them push on, at about waist height. The frame is no longer empty: it holds a half-built door made of rough vertical planks of dried matte black ink, with wide gaps still open between them and the upper third missing. Simone and Cole lean into it shoulder to shoulder, left of centre, their feet braced in the shallow water and spray kicking up around their ankles; both faces are clearly visible in three-quarter view. Through every gap, and over the unfinished top, a flood of tiny black question-mark glyphs blasts toward them like a gale of soot, whipping their hair and jackets back. On the frame, at the right, the brass hinge glows gold-white; fine engraved lines of tiny lettering burn on its plate, too small to read, and its light rims the planks and both their faces with warm gold against the cold blue-black of the storm. Shafts of late sun and the pale arches are dimly visible behind.',
+    scene: 'Scene: the same flooded resort courtyard and empty dried-ink frame as the last attached image, seen closer and from the side at waist height. The frame has two narrow uprights, a top lintel and one brass hinge on the right. Its opening is clear from the lintel to the water, with zero crossbars, planks, panels or sill. Simone and Cole brace beside each other in shallow water on the left, their open palms held near the threshold with clear air behind Simone’s hand. One twisting current of black question-mark glyphs and mist passes through the clear opening, with the distant pale arcades and water visible behind. The brass hinge casts warm gold rim light against the cold blue-black storm. There is no block in the water beside Echo.',
     treatment: inkWorld, textException: ' except the tiny black question-mark glyphs and the unreadably small engraved lines on the hinge.',
   },
   'P2-7-white': {
