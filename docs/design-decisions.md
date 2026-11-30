@@ -3141,3 +3141,11 @@ Decision recorded in Pacific time in the [Door World audio chat](codex://threads
 > double check taht make sure all the diagloue in suzume have their japnese genrated audio if not genrate and apply them
 
 The train flashback uses Kano for Simone, Koichi Yashiro for Cole, and three takes of Amuro for the Chat replies. Each take follows its own cue and highlights the corresponding English phrase at the existing 1.3× playback rate.
+
+## 2026-11-29T17:31:08-08:00 · Give each Chat reply a different voice
+
+Decision recorded in Pacific time in the [Door World audio chat](codex://threads/01a22a04-32e5-72c2-b723-e0959f9fb663).
+
+> for those three agree lines each use a differnet voice and make sure it is agree in japanese (go use eleven lab to find random japnese voice of each of those 3
+
+Use Koji, Unya, and Satoru from the ElevenLabs Japanese Voice Library, in that order. Each speaks 「賛成」 for one Chat cue. The English “Agree.” captions continue to follow their individual clips.
