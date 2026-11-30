@@ -2927,3 +2927,11 @@ Decision recorded in Pacific time from the [canvas preview chat](codex://threads
 > so in the live website, there's a bit of overflow for the texts, have a mechainism where font will automtically resize a bit to be smaller if overflow ahpens
 
 Keep the normal notes typography when it fits. Recalculate on slide or panel size changes and use the largest fitting size down to 82 percent. When the notes still exceed the panel at that size, let the reader scroll through the full text from the top.
+
+## 2026-11-29T16:54:24-08:00 · Hide the unfinished Application shortcut
+
+Decision recorded in Pacific time from the [canvas preview chat](codex://threads/01a229d9-b802-7482-8b5b-23b60a1427a7) and the screenshot of the clock thumbnail.
+
+> also remove this since this one is not buit at this point
+
+Omit the Application chapter from the left rail while it is unfinished. Retain its canvas illustrations and slide IDs.

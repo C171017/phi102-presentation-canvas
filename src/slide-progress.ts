@@ -3,14 +3,13 @@ import { slideProgressIcon } from './slide-progress-icons';
 import unitransPreview from './assets/section-previews/unitrans.webp';
 import lawOfInkPreview from './assets/section-previews/law-of-ink.webp';
 import trialPreview from './assets/section-previews/trial.webp';
-import accessPreview from './assets/section-previews/access.webp';
 import './slide-progress.css';
 
 const sectionStarts = [
   ['unitrans-arrival', 'Before OP', unitransPreview],
   ['L0', 'Introduction', lawOfInkPreview],
   ['P1', 'Routes & Versions', trialPreview],
-  ['access-heading', 'Application', accessPreview],
+  ['access-heading', 'Application', null],
 ] as const;
 
 const hoverCloseDelayMs = 1000;
@@ -18,6 +17,7 @@ const hoverCloseDelayMs = 1000;
 export function createSlideProgress(rail: HTMLElement, open: (index: number) => void) {
   const railBounds = rail.closest('.presentation-rail')!;
   const sections = sectionStarts.map(([, title, preview], index) => {
+    if (!preview) return;
     const group = document.createElement('div');
     group.className = 'slide-progress-section';
     const heading = document.createElement('button');
@@ -50,7 +50,8 @@ export function createSlideProgress(rail: HTMLElement, open: (index: number) => 
     return { group, heading, flyout, list };
   });
 
-  type ProgressSection = typeof sections[number];
+  const visibleSections = sections.filter(section => section !== undefined);
+  type ProgressSection = typeof visibleSections[number];
   let expanded: ProgressSection | undefined;
   let hovered: ProgressSection | undefined;
   let closeTimer: number | undefined;
@@ -98,18 +99,18 @@ export function createSlideProgress(rail: HTMLElement, open: (index: number) => 
     button.className = 'slide-progress-page';
     button.dataset.slide = slideId;
     // Keep every button indexed for the paper pane and live presenter state.
-    button.hidden = sectionStarts[sectionIndex][0] === 'P1' && !legendById.has(slideId);
+    button.hidden = !section || (sectionStarts[sectionIndex][0] === 'P1' && !legendById.has(slideId));
     button.setAttribute('aria-label', `Slide ${index + 1} of ${slides.length}: ${title}`);
     const label = document.createElement('span');
     label.className = 'slide-progress-label';
     label.textContent = title;
     button.append(slideProgressIcon(slideId), label);
     button.addEventListener('click', () => open(index));
-    section.list.append(button);
+    (section?.list ?? rail).append(button);
     return { button, section };
   });
 
-  for (const section of sections) {
+  for (const section of visibleSections) {
     const { group, heading } = section;
     group.addEventListener('pointerenter', event => {
       if (event.pointerType !== 'mouse') return;
@@ -151,7 +152,7 @@ export function createSlideProgress(rail: HTMLElement, open: (index: number) => 
       if (position === index) button.setAttribute('aria-current', 'step');
       else button.removeAttribute('aria-current');
     }
-    for (const section of sections) {
+    for (const section of visibleSections) {
       const active = section === current.section;
       section.heading.classList.toggle('is-current-section', active);
       if (active) section.heading.setAttribute('aria-description', current.button.getAttribute('aria-label') ?? '');
