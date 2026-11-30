@@ -3,8 +3,17 @@ import type { CameraView } from './layout';
 import { slides } from './slide-content';
 import { createSlideProgress } from './slide-progress';
 import { inkPassages } from './ink-ocean-scenes';
+import { trialArt } from './trial-art';
 
 type FramingMode = 'classroom' | 'dialogue';
+
+const mapSlideDestinations = new Map([
+  ['regress-problem', 'L2'],
+  ['pairing-social-simone', 'P1'],
+  ['pairing-social-cole', 'P2-2a'],
+  ['pairing-hinges-cole', 'P2-6'],
+]);
+const mapControls = '.presentation-entry, .resize-handle, .slide-paper-link, input, textarea, select, a, button[data-choice], [contenteditable="true"]';
 
 export function createSlideNavigation(world: HTMLElement, navigate: (view: CameraView, animate: boolean) => void, onChange: (index: number) => void) {
   const viewport = world.parentElement!;
@@ -24,30 +33,31 @@ export function createSlideNavigation(world: HTMLElement, navigate: (view: Camer
   let entering: number | undefined;
   let requested: { index: number } | undefined;
   let sceneTransition: HTMLElement | undefined;
+  let stopVerdictPlayback: (() => void) | undefined;
+  let verdictFilm: HTMLVideoElement | undefined;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   const slideProgress = createSlideProgress(progress, index => open(index));
 
+  const indexById = new Map<string, number>(slides.map(({ members }, index) => [members[0], index]));
   groups.forEach((group, index) => {
-    const entries = group.filter(item => !item.matches('#unitrans-arrival, #before-lecture, .legend-anchor'));
-    const visuals = entries.filter(item => item.matches('.canvas-media, .regress-hub, .regress-position, .pairing-card'));
-    for (const item of visuals.length ? visuals : entries) {
-      item.dataset.slideEntry = String(index);
+    for (const item of group) {
+      if (item.matches('#unitrans-arrival, #before-lecture, .legend-anchor')) continue;
+      const destination = mapSlideDestinations.get(item.id);
+      item.dataset.slideEntry = String(destination ? indexById.get(destination) ?? index : index);
       item.tabIndex = 0;
     }
   });
 
   function entryFor(element: Element) {
-    if (visible >= 0) return;
+    if (visible >= 0 || element.closest(mapControls)) return;
     const entry = element.closest<HTMLElement>('[data-slide-entry]')?.dataset.slideEntry;
     if (entry !== undefined) return Number(entry);
   }
 
   world.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.shiftKey || event.metaKey || event.ctrlKey || event.altKey) return;
-    const element = event.target as Element;
-    if (element.closest('.presentation-entry, .resize-handle, .slide-paper-link, input, textarea, select, a, [contenteditable="true"]')) return;
-    const index = entryFor(element);
+    const index = entryFor(event.target as Element);
     if (index === undefined) return;
     event.preventDefault();
     event.stopPropagation();
@@ -57,11 +67,10 @@ export function createSlideNavigation(world: HTMLElement, navigate: (view: Camer
   world.addEventListener('keydown', event => {
     if (event.defaultPrevented || event.isComposing || event.shiftKey || event.metaKey || event.ctrlKey || event.altKey ||
         (event.key !== 'Enter' && event.key !== ' ')) return;
-    const element = event.target as HTMLElement;
-    if (element.dataset.slideEntry === undefined) return;
-    const index = entryFor(element);
+    const index = entryFor(event.target as Element);
     if (index === undefined) return;
     event.preventDefault();
+    event.stopPropagation();
     if (!event.repeat) open(index, true);
   }, { capture: true });
 
@@ -131,6 +140,16 @@ export function createSlideNavigation(world: HTMLElement, navigate: (view: Camer
     foregroundGroups[visible]?.forEach(item => item.classList.remove('page-foreground'));
     foregroundGroups[next]?.forEach(item => item.classList.add('page-foreground'));
     visible = next;
+    if (slides[next]?.members[0] === 'P1' && !reducedMotion.matches && !verdictFilm) {
+      verdictFilm = document.createElement('video');
+      verdictFilm.className = 'verdict-film';
+      verdictFilm.muted = true;
+      verdictFilm.playsInline = true;
+      verdictFilm.preload = 'auto';
+      verdictFilm.poster = trialArt.doorTransitionStart;
+      verdictFilm.src = '/generated/backgrounds/ink-ocean/court-to-coast-kling4.mp4';
+      verdictFilm.setAttribute('aria-hidden', 'true');
+    }
     viewport.classList.toggle('is-page-focused', next >= 0);
     if (next >= 0 && next !== lastVisited) {
       lastVisited = next;
@@ -149,6 +168,8 @@ export function createSlideNavigation(world: HTMLElement, navigate: (view: Camer
   function clearSceneTransition() {
     const overlay = sceneTransition;
     sceneTransition = undefined;
+    stopVerdictPlayback?.();
+    stopVerdictPlayback = undefined;
     overlay?.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
     overlay?.remove();
   }
@@ -171,6 +192,35 @@ export function createSlideNavigation(world: HTMLElement, navigate: (view: Camer
     }
   }
 
+  function playVerdictFilm(video: HTMLVideoElement, showPage: () => void) {
+    const overlay = document.createElement('div');
+    overlay.className = 'verdict-exit';
+    overlay.style.backgroundImage = `url("${trialArt.doorTransitionStart}")`;
+    overlay.setAttribute('aria-hidden', 'true');
+    video.hidden = true;
+    if (video.readyState > 0) video.currentTime = 0;
+    overlay.append(video);
+    viewport.parentElement!.append(overlay);
+    sceneTransition = overlay;
+    const controller = new AbortController();
+    const options = { signal: controller.signal };
+    const finish = () => { if (sceneTransition === overlay) clearSceneTransition(); };
+    video.addEventListener('playing', () => { video.hidden = false; }, options);
+    video.addEventListener('ended', finish, options);
+    video.addEventListener('error', finish, options);
+    // Give the clean courtroom its own beat after the last dialogue click.
+    const start = window.setTimeout(() => { void video.play().catch(finish); }, 280);
+    const timeout = window.setTimeout(finish, 9000);
+    stopVerdictPlayback = () => {
+      clearTimeout(start);
+      clearTimeout(timeout);
+      controller.abort();
+      video.pause();
+    };
+    // Cue followers now so their copies play while the coastal still loads below.
+    showPage();
+  }
+
   function open(index: number, fromCanvas = false, immediate = false) {
     if (!framingGroups[index]) return;
     if (sceneTransition && index === (requested?.index ?? visible)) return;
@@ -191,8 +241,10 @@ export function createSlideNavigation(world: HTMLElement, navigate: (view: Camer
     const to = slides[index].members[0];
     const leavingVerdict = from === 'P1' && to === 'P2-arrival' &&
       viewport.parentElement!.querySelector('.trial-screen[data-door-exit]:not([hidden])') !== null;
-    if (immediate || fromCanvas || reducedMotion.matches || leavingVerdict) {
+    if (immediate || fromCanvas || reducedMotion.matches) {
       showPage();
+    } else if (leavingVerdict && verdictFilm) {
+      playVerdictFilm(verdictFilm, showPage);
     } else if (from === 'L7' && to === 'P1') {
       void fadeIntoTrial(showPage);
     } else if (visible >= 0 && visible !== index && document.startViewTransition) {

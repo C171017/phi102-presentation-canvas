@@ -1,4 +1,5 @@
 import coleManifest from './cole-voice-clips.json';
+import doorChatManifest from './door-chat-voice-clips.json';
 import { dialoguePlaybackRate } from './dialogue-playback';
 import simoneManifest from './simone-voice-clips.json';
 import sowattManifest from './sowatt-voice-clips.json';
@@ -11,6 +12,7 @@ const coleClips: Readonly<Record<string, Clip & {
   text: string;
   duet?: { file: string; simoneFile: string };
 }>> = coleManifest;
+const doorChatClips: Readonly<Record<string, Clip & { text: string }>> = doorChatManifest;
 const sowattClips: Readonly<Record<string, Clip & { text: string }>> = sowattManifest;
 
 export function createDialogueVoice() {
@@ -50,6 +52,11 @@ export function createDialogueVoice() {
   function playDoorCole(target: HTMLElement, text: string, cueKey: string) {
     const clip = coleClips[cueKey];
     return clip?.text === spokenText(text) && playClip(target, text, clip, 'cole', cueKey);
+  }
+
+  function playDoorChat(target: HTMLElement, text: string, cueKey: string) {
+    const clip = doorChatClips[cueKey];
+    return clip?.text === spokenText(text) && playClip(target, text, clip, 'door-chat', cueKey);
   }
 
   function playSowatt(target: HTMLElement, text: string, cueKey: string) {
@@ -155,5 +162,5 @@ export function createDialogueVoice() {
     completed.clear();
   }
 
-  return { play, playDoorSimone, playDoorCole, playSowatt, stop, resetVisit };
+  return { play, playDoorSimone, playDoorCole, playDoorChat, playSowatt, stop, resetVisit };
 }

@@ -8,13 +8,14 @@
 .presentation-rail {
   --section-stack-space: 340px;
   --section-width: 86px;
+  --section-top: max(clamp(12px, 2.5dvh, 24px), env(safe-area-inset-top));
   position: absolute;
-  inset-block-start: 0;
-  inset-block-end: clamp(0px, calc(100% - var(--section-stack-space)), calc(var(--transcript-height) + var(--transcript-bottom)));
+  inset-block-start: var(--section-top);
+  inset-block-end: clamp(8px, calc(100% - var(--section-stack-space) - var(--section-top)), calc(var(--transcript-height) + var(--transcript-bottom)));
   left: 10px;
   width: var(--section-width);
   display: grid;
-  align-content: center;
+  align-content: start;
 }
 .presentation-rail-content { position: relative; }
 #slide-progress {
@@ -51,15 +52,12 @@
 }
 .slide-progress-heading {
   display: grid;
-  grid-template-rows: var(--section-preview-height) 1fr;
   place-items: center;
-  gap: 2px;
   width: 100%;
-  min-height: calc(var(--section-preview-height) + 38px);
+  min-height: 44px;
   padding: 3px 6px;
   border: 0;
   border-radius: 9px;
-  color: var(--section-text);
   background: none;
 }
 .slide-progress-preview {
@@ -72,13 +70,20 @@
   pointer-events: none;
 }
 .slide-progress-heading > .slide-progress-label {
-  font-size: 11.5px;
-  text-align: center;
-  text-wrap: balance;
-  text-shadow: var(--section-shadow, none);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
 }
-.slide-progress-heading.is-current-section > .slide-progress-label {
-  color: var(--current-section-text);
+.slide-progress-heading:is(:hover, [aria-expanded='true']) > .slide-progress-preview {
+  outline: 1px solid var(--section-focus);
+  outline-offset: 2px;
+}
+.slide-progress-heading.is-current-section > .slide-progress-preview {
+  outline: 2px solid var(--current-section-text);
+  outline-offset: 2px;
 }
 .slide-progress-page[aria-current] > .slide-progress-label {
   text-decoration: underline;
@@ -86,8 +91,7 @@
 }
 .slide-progress-flyout {
   position: absolute;
-  inset-block-start: 50%;
-  transform: translateY(-50%);
+  inset-block-start: var(--slide-flyout-top, 0px);
   left: 100%;
   width: min(214px, calc(100vw - var(--section-width) - 26px));
   /* The padding also keeps the pointer inside the section between columns. */
@@ -130,10 +134,6 @@
   pointer-events: none;
 }
 .slide-progress-page[aria-current] { color: var(--current-section-text); }
-.slide-progress-heading:is(:hover, [aria-expanded='true']) > .slide-progress-label {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
 .slide-progress-page:is(:hover, :focus-visible) > .slide-progress-label {
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -190,9 +190,7 @@
     gap: 6px;
   }
   .slide-progress-heading {
-    min-height: calc(var(--section-preview-height) + 24px);
-    gap: 1px;
+    min-height: 36px;
     padding-block: 1px;
   }
-  .slide-progress-heading > .slide-progress-label { font-size: 10px; line-height: 1.1; }
 }

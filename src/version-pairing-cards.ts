@@ -4,6 +4,8 @@ import cole from './assets/full-body-cast/cole.webp';
 import rae from './assets/full-body-cast/rae.webp';
 import echo from './assets/full-body-cast/echo.webp';
 import dryInk from './assets/foundations/undoubted-dry.webp';
+import socialCole from './assets/version-pairings/social-cole.webp';
+import hingesCole from './assets/version-pairings/hinges-cole.webp';
 import { gavelArtwork } from './gavel-scene';
 import { hingeArtwork } from './hinge-door';
 import { knowledgeLetterArtwork } from './knowledge-pipeline';
@@ -12,6 +14,11 @@ import './version-pairings.css';
 import { cast, pairingView, versionPairings } from './version-pairings';
 
 const figures = { simone, cole, rae, echo };
+const pairingArtwork: Partial<Record<(typeof versionPairings)[number]['id'], string>> = {
+  'pairing-social-simone': simoneTrial,
+  'pairing-social-cole': socialCole,
+  'pairing-hinges-cole': hingesCole,
+};
 const routeArtwork = {
   'Social norms': gavelArtwork,
   Hinges: hingeArtwork,
@@ -59,8 +66,9 @@ export function initializeVersionPairings(world: HTMLElement) {
     card.setAttribute('aria-label', character ? `${card.dataset.label}, ${character.name}` : card.dataset.label);
     card.title = card.dataset.label;
     if (pairing.character) card.dataset.character = pairing.character;
-    if (pairing.id === 'pairing-social-simone') {
-      card.append(illustration(simoneTrial, 'pairing-trial-art'));
+    const preview = pairingArtwork[pairing.id];
+    if (preview) {
+      card.append(illustration(preview, 'pairing-preview-art'));
     } else {
       const route = routeArtwork[pairing.route];
       if (route) card.append(illustration(route, 'pairing-route-art'));

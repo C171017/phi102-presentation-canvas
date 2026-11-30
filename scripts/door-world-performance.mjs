@@ -6,6 +6,10 @@ const stabilityByScene = {
 // Each cue specifies speed and style, followed by the corresponding English and Japanese phrases.
 const dialogue = [
   [1.0, 0.15, ['Have you seen a door around here?', 'この辺で、扉を見なかった？']],
+  [0.94, 0.14, ['They keep calling my world fake.', 'みんな、私の世界は偽物だって言い続けてる。']],
+  [1.02, 0.25, ['Simone’s community takes it for granted that her world is fake.', 'シモーヌの周りじゃ、彼女の世界は偽物だっていうのが当たり前なんだ。'],
+    ['I don’t.', '俺はそう思わない。'], ['You with me, chat?', 'みんなはどう？ 俺に賛成？']],
+  [1.03, 0.17, ['Agree.', '賛成。']],
   [1.08, 0.26, ['Quick:', 'ほら、即答！'], ['what color is the sky?', '空は何色？']],
   [1.02, 0.13, ['Orange.', 'オレンジ。']],
   [1.07, 0.25, ['See?', 'ほらね？'],
@@ -66,13 +70,16 @@ const continuity = new Map([
   ['Different speaker, different hinge!', { previous_text: '覚えている！' }],
 ]);
 
+const chatDeliveries = new Map([[3, [1.03, 0.17]], [4, [1.09, 0.23]], [5, [0.98, 0.28]]]);
+
 export function doorWorldPerformance(cue, text, spokenWords) {
   const line = translatedLines.get(text);
   if (!line) throw new Error(`Door World dialogue needs a Japanese translation: ${text}`);
   const context = continuity.get(text);
+  const [speed, style] = (cue.speaker === 'Chat' && chatDeliveries.get(cue.sourceNumber)) || [line.speed, line.style];
   return {
     input: line.phrases.map(([, japanese]) => japanese).join(' '),
-    voiceSettings: { similarity_boost: 0.8, stability: stabilityByScene[cue.scene] ?? 0.4, speed: line.speed, style: line.style },
+    voiceSettings: { similarity_boost: 0.8, stability: stabilityByScene[cue.scene] ?? 0.4, speed, style },
     alignWords: alignment => translatedWordTimes(line.phrases, alignment, spokenWords),
     context,
     // Timing and neighboring dialogue both affect the generated clip.

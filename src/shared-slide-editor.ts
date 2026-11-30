@@ -199,7 +199,7 @@ export function addSharedSlideEditor(shell: HTMLElement, client: SharedSlideClie
     if (!(event.target instanceof Element)) return;
     if (event.target.closest('.slide-paper-link')) return;
     if (inline) {
-      if (!event.target.closest('#slide-progress, .preview-presentation, .legend-paging, .classroom-character, .record-quiz, .story-reader__launch')) return;
+      if (!event.target.closest('#slide-progress, .legend-paging, .classroom-character, .record-quiz')) return;
       event.preventDefault();
       event.stopPropagation();
       status.textContent = 'Save or cancel to leave edit mode.';

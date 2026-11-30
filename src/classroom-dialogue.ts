@@ -115,7 +115,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
   const panel = document.createElement('section');
   panel.className = 'transcript-panel';
   panel.setAttribute('aria-label', 'Opening dialogue');
-  const notes = createPaperMiniSlide(sharedCopy);
+  const notes = createPaperMiniSlide(sharedCopy, panel);
   const reader = document.createElement('div');
   reader.className = 'transcript-reader';
   reader.tabIndex = 0;
@@ -193,7 +193,9 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
   const voice = createDialogueVoice();
   const showMusicScene = createDoorClosingMusic(stage);
   const trial = createTrialDialogue(stage, () => move(1));
-  const storyReveal = createStoryReveal(shell, navigation);
+  const storyReveal = createStoryReveal(shell, navigation, {
+    cole: coleReveal, simone: simoneReveal, gavel: gavelReveal, hinge: hingeReveal,
+  });
   let onCueChange: (() => void) | undefined;
   shell.append(stage);
 
@@ -459,6 +461,8 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
         else voice.play(target, lineText(index), line.key);
       } else if (line.speaker === 'Cole' && isDoorWorldScene(line.scene)) {
         voice.playDoorCole(target, lineText(index), line.key);
+      } else if (line.speaker === 'Chat' && isDoorWorldScene(line.scene)) {
+        voice.playDoorChat(target, lineText(index), line.key);
       } else voice.playSowatt(target, lineText(index), line.key);
     }
     announcement.textContent = line.silent ? '' : (appearance(line)?.name ?? line.speaker) + '. ' + lineText(index);
@@ -673,7 +677,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
     if (!editing && !stage.hidden && !panel.hidden && active >= 0 && !rows[active].hidden) reader.scrollTop = center(active);
   }).observe(reader);
 
-  function showScene(id?: string) {
+  function showScene(id?: string, fromMap = false) {
     if (id === 'P2-6' && script[active]?.scene === 'P2-5' && storyReveal.remotePremiere) storyReveal.dismiss();
     if (script[active]?.scene !== id) voice.resetVisit();
     if (id === 'P1') storyReveal.preload(simoneReveal, gavelReveal);
@@ -693,7 +697,11 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
     const nextScene = id === 'contemporary-heading' ? 'L0'
       : id === 'L7' ? 'P1' : id === 'P1' ? 'P2-arrival' : id === 'P2-arrival' ? 'P2-1' : undefined;
     const nextBackground = nextScene && legendById.get(nextScene)?.background;
-    if (id === 'P2-1' || id === 'P2-2a') artwork.preload(...trainFrames);
+    if (id === 'P1') {
+      const trialFrames = new Set(legendById.get(id)?.cues.flatMap(cue => cue.background ? [cue.background] : []));
+      if (nextBackground) trialFrames.add(nextBackground);
+      artwork.preload(...trialFrames);
+    } else if (id === 'P2-1' || id === 'P2-2a') artwork.preload(...trainFrames);
     else if (nextBackground) artwork.preload(nextBackground);
     else if (id !== 'P2-5' && id !== 'P2-6' && id !== 'P2-7' &&
       ['P2-1', 'P2-2a', 'P2-5', 'P2-6'].includes(script[active]?.scene)) artwork.preload();
@@ -718,7 +726,9 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
       return;
     }
     if (script[active]?.scene !== id) {
-      const step = nextLine === index && hasArtworkStep(index) ? 'artwork' : opensTranscript(nextLine) ? 'preview' : 'line';
+      const preview = opensTranscript(nextLine);
+      const establishing = nextLine === index && hasArtworkStep(index) && !(fromMap && preview);
+      const step = establishing ? 'artwork' : preview ? 'preview' : 'line';
       select(nextLine, { step });
     }
   }

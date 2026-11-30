@@ -7,7 +7,11 @@ const directionShots: readonly [RegExp, string][] = [
   [/^The laughter stops\.$/i, trialArt.confetti],
   [/slumps over the desk/i, trialArt.asleep],
   [/a small old woman stands/i, trialArt.motherObjects],
-  [/jolts awake|prosecutor sweats/i, trialArt.prosecutor],
+  [/jolts awake/i, trialArt.prosecutor],
+  [/^Smirking\.$/, trialArt.prosecutorSmirk],
+  [/prosecutor sweats/i, trialArt.prosecutorRattled],
+  [/^She points at the bench\.$/i, trialArt.witnessPoints],
+  [/^She raises the gavel\.$/i, trialArt.witnessGavel],
   [/the dream breaks/i, trialArt.doorTransitionStart],
 ];
 
@@ -20,6 +24,15 @@ const speakerShots: Readonly<Record<string, string | undefined>> = {
 
 export function trialShout(raw: string) {
   return /^(OBJECTION!|TAKE THAT!)/.exec(raw)?.[0];
+}
+
+function speakerShot(cue: InkOceanCue) {
+  const shout = trialShout(cue.text);
+  if (shout === 'OBJECTION!' && cue.speaker === 'Prosecutor') return trialArt.prosecutorObjection;
+  if (shout === 'OBJECTION!' && cue.speaker === 'Old woman') return trialArt.motherPoints;
+  if (shout === 'TAKE THAT!' && cue.speaker === 'Simone') return trialArt.witnessRebuttal;
+  if (cue.speaker === 'Prosecutor' && /I withdraw the objection\./i.test(cue.text)) return trialArt.prosecutorRattled;
+  return speakerShots[cue.speaker];
 }
 
 export function trialDialogueText(raw: string, edited?: string) {
@@ -55,14 +68,14 @@ export function trialPages(beats: InkOceanScene[]): InkOceanCue[] {
   return beats.flatMap(beat => {
     let background = trialArt.witness;
     const pages = beat.cues.flatMap(cue => {
-      background = speakerShots[cue.speaker] ?? background;
+      background = speakerShot(cue) ?? background;
       return (cue.text.match(/\[[^\]]*\]|[^\[]+/g) ?? []).flatMap(part => {
         const direction = part.startsWith('[');
         const text = direction ? part.slice(1, -1).trim() : part.trim();
         if (!text) return [];
+        if (direction) background = directionShots.find(([pattern]) => pattern.test(text))?.[1] ?? background;
         // Performance cues color the actor's delivery without interrupting it.
         if (direction && /^(Smirking|Quietly|Calmly|Looking at the gavel)\.$/.test(text)) return [];
-        if (direction) background = directionShots.find(([pattern]) => pattern.test(text))?.[1] ?? background;
         const pages = direction ? [text] : dialoguePages(text);
         return pages.map(text => ({
           ...cue, background, text,

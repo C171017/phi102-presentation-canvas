@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
@@ -6,14 +7,14 @@ import { buildSync } from 'esbuild';
 
 const bundle = buildSync({
   stdin: {
-    contents: "export * from './classroom-cues'; export * from './live-protocol'; export { slides, legendById } from './slide-content'; export { doorAssemblyFrames } from './door-assembly'; export { createDialogueFrame } from './dialogue-frame';",
+    contents: "export * from './classroom-cues'; export * from './live-protocol'; export { slides, legendById } from './slide-content'; export { doorAssemblyFrames } from './door-assembly'; export { createDialogueFrame } from './dialogue-frame'; export { spokenText, spokenWords } from './timed-voice-words'; export { isDoorWorldScene } from './simone-voice-lines';",
     resolveDir: fileURLToPath(new URL('../src/', import.meta.url)),
   },
   bundle: true, write: false, format: 'esm',
 });
 const { authoredCues, buildClassroomScript, customCueNumber, inkPassageStarts, joinInkPassageEdits,
   firstPresentationCue, establishingCueOffset, transcriptPreviewCue, customCueOffset, slides, legendById, doorAssemblyFrames,
-  createDialogueFrame } =
+  createDialogueFrame, isDoorWorldScene, spokenText, spokenWords } =
   await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
 
 const id = n => 'line-' + n.toString(16).padStart(12, '0') + '0'.repeat(20);
@@ -131,6 +132,28 @@ test('the sea train comes into focus on the three distinct chat replies', () => 
     'P2-2a-flashback-train.webp',
     'P2-2a-flashback-train.webp',
   ]);
+});
+
+test('every spoken Door World cue in the saved presentation has matching Japanese audio', () => {
+  const { document } = JSON.parse(readFileSync(new URL('../shared-slides.json', import.meta.url), 'utf8'));
+  const folders = { Simone: 'simone', Both: 'simone', Cole: 'cole', Chat: 'door-chat' };
+  const manifests = Object.fromEntries([...new Set(Object.values(folders))].map(folder => [folder,
+    JSON.parse(readFileSync(new URL(`../src/${folder}-voice-clips.json`, import.meta.url), 'utf8')),
+  ]));
+  const chatFiles = new Set();
+  for (const cue of buildClassroomScript(document.dialogueStructure)) {
+    if (cue.silent || cue.kind || !isDoorWorldScene(cue.scene)) continue;
+    const text = spokenText(document.dialogue?.[cue.key] ?? cue.text);
+    if (!text) continue;
+    const folder = folders[cue.speaker];
+    const clip = manifests[folder]?.[cue.key];
+    assert.equal(clip?.text, text, cue.key);
+    assert.equal(clip.phrases, true, cue.key);
+    assert.equal(clip.words.length, spokenWords(text).length, cue.key);
+    assert.ok(existsSync(new URL(`../public/voices/${folder}/${clip.file}`, import.meta.url)), cue.key);
+    if (cue.scene === 'P2-2a' && cue.speaker === 'Chat') chatFiles.add(clip.file);
+  }
+  assert.equal(chatFiles.size, 3);
 });
 
 test('the door assembles in order even when the closing dialogue is removed', () => {

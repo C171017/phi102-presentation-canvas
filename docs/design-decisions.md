@@ -2904,6 +2904,14 @@ Decision recorded in Pacific time in the [canvas controls chat](codex://threads/
 
 Hide the Story and Presentation entrance buttons on the deployed site. Show the previous and next cue arrows only when a slide is in focus. Keep the section rail available on the canvas.
 
+## 2026-11-29T16:30:03-08:00 · Match the canvas controls in local development
+
+Decision recorded in Pacific time in the [canvas controls chat](codex://threads/01a229d6-584c-7c72-a3be-551bbb7f42e7).
+
+> the local one shall be updated as well with those cahnges or like have this dev closed and either merge or delte it and then start another up to date local dev
+
+Apply the same entrance button and arrow visibility rules in local development. Keep the Editor, Audience, Presenter, and Live Preview mode switcher.
+
 ## 2026-11-29T16:35:01-08:00 · Open on the map and move into Contemporary Contextualism
 
 Recorded time in Pacific time from the [opening camera chat](codex://threads/01a229dd-2cc6-7182-b381-546fff35db28) and its two screenshots.
@@ -2912,6 +2920,18 @@ Recorded time in Pacific time from the [opening camera chat](codex://threads/01a
 
 The public preview and local Live Preview start on the whole map. After a 1.7-second hold, the camera pans and zooms for 3.6 seconds to frame the B/13 tiles and title on the canvas. The close-up follows the viewport size. Home returns to the overview and cancels the opening. Reduced motion keeps the hold and cuts to the same close-up.
 
+## 2026-11-29T16:37:27-08:00 · Update the Routes × Versions map previews
+
+Decision recorded in Pacific time from the [map preview chat](codex://threads/01a229d9-b802-7482-8b5b-23b60a1427a7) and the three screenshots.
+
+> use this one apply it
+
+> also apply this one
+
+> and remove all these
+
+Use the selected plaster train artwork for Social norms × Contextualism and the full flooded threshold artwork for Hinges × Contextualism. Hide the four Knowledge at the base previews and the Belief at the base preview from the map and remove their map connections. Keep their individual slides available in presentation navigation.
+
 ## 2026-11-29T16:40:11-08:00 · Guide first-time visitors into the presentation
 
 Recorded time in Pacific time from the [opening camera chat](codex://threads/01a229dd-2cc6-7182-b381-546fff35db28) and the close-up of the B/13 tiles.
@@ -2919,3 +2939,205 @@ Recorded time in Pacific time from the [opening camera chat](codex://threads/01a
 > and then add like an animaiton cursor thing indicating clicking the visual thing which should disappaer after 4 seconds and never appear again for that session, and if cache is not cleared a simple refresh wouldn't trigger thisshowl like deafult view to zoom tansiton and this visual where thin of that cue is for new suer only (and obvisouly if someoen cleared cache or whatever we can keep track of we still treat them as new users) and also clicking this should lead you to the presentaiotn section , if no presenter then it hsould be the first slide, if there's pressenter then go to the sldies part but the presenter's part (sync)
 
 Run the opening and show a four-second pointer over the gold tile on the first visit. Store a visit marker in the browser. Returning visitors open directly on the close-up. Activating the tiles starts at Unitrans arrival when the room is empty, or joins the connected presenter at their current slide and cue.
+
+## 2026-11-29T16:41:27-08:00 · Open presentation sections from the map
+
+Decision recorded in Pacific time from the [map preview chat](codex://threads/01a229d9-b802-7482-8b5b-23b60a1427a7).
+
+> also now everysingle one if you clcik it ti should lead you to the relevant section of th eslide if there's one
+
+Make both headings and illustrations open their associated slides. Link the regress hub to The Regress Problem, the Simone courtroom preview to The Trial, and the Cole previews to Flashback · The train and No time to explain. Open dialogue slides from the map with their silent transcript preview visible. Preserve the application context choices and the B/13 presentation entrance where it is enabled.
+
+## 2026-11-29T16:47:51-08:00 · Preview undiscovered story cards
+
+Decision recorded in Pacific time in the [canvas controls chat](codex://threads/01a229d6-584c-7c72-a3be-551bbb7f42e7).
+
+> also here you should show like a shadow type of things for all the ones that we can have like cole , hinges, simone etc indicating there's something that can happen to let the audentice anticipate or like as a motive for the audience to figure them out in the sotry where if they haven't been figoured out yet then if you click them it's gonna open lkea mysteious version of those cards where the texts are just ? the quesiton mark
+
+> you can use imaggen to genreate all those mysteroius vresion of the card
+
+Show all four collectible silhouettes under the chapter rail from the start. Before discovery, a slot opens its own mystery card with a single question mark. Continue from the full story reveal to unlock that card in its fixed slot. The lecture's earlier Contextualism teaser leaves Cole's collection slot locked.
+
+<details>
+<summary>Built-in ImageGen prompts</summary>
+
+Each generation used the shared prompt below and one subject paragraph. The text appears in the website.
+
+Use case: illustration-story. Create one new locked collectible card illustration for the original Ink Ocean story website. Reference image: inspiration for the existing collectible and the only subject identity reference. Make a cohesive companion, using the reference's hand-inked 2D manga style, traditional halftone field, torn cream paper perimeter and robust black outlines, with a quieter shadowed ink palette. Single card completely visible with 3% transparent margins on all four sides, landscape 4:3 composition, near-rectangular four-edge silhouette with lively jagged paper edges. The actual outside is true transparent alpha. Upper three quarters feature the subject as a deep black ink silhouette with a subtle pale gold rim and an evocative halftone backdrop. The bottom quarter is a broad completely blank lightly aged cream paper label, whose center at x=50%, y=84% is clear for the website's single question mark. Keep the top visual strong, with generous breathing room around the silhouette. IMPORTANT: no text of any kind anywhere in the image, no title, letters, digits, question marks, brackets, quotes, captions, type decoration or speech balloons. No interface or other cards. No close button. No drop shadow on the surrounding alpha.
+
+**Cole.** A silhouette of the friendly animated young speaker, swept black hair, casual open-handed presenting pose, a smartphone ring light in the other hand, and his large over-ear headphones resting around his neck. The ears and face are wholly obscured; depict only an energetic exterior contour. Use warm ocher and rust paper halftone with dark ink. Unlike the reference there is no speech balloon and there are no graphic marks in the label.
+
+**Simone.** A silhouette of the quietly capable young woman with the distinctive swept hooked ponytail, upright at ease, relaxed shoulders, subtly attentive head tilt, plain cropped green jacket outline over collared shirt and a carrier strap. Let the shape carry the identity: no facial features, mouth, emblems or lapel decorations. No aggressive posing. Place her against a weathered deep teal and warm cream halftone burst. There are no speech balloons or markings in the cream label.
+
+**Gavel.** A silhouette of the single rounded courtroom gavel, chunky banded cylindrical head and long sweeping wooden handle, poised just above a low round sound block in the same angle family as the reference. Silhouette the whole object in near black; no star engraving. Use restrained oxblood and vermilion halftone with a soft warm-edged impact burst. No typography or onomatopoeia, particularly no BAM text; the label stays blank.
+
+**Hinge.** A silhouette of one open rectangular two-leaf door hinge with its central hinge pin at a slight three-quarter angle, floating against deep indigo and teal halftone. A balanced gold brush arc suggests rotation behind the object, without obscuring its readable outline. No descriptive fine hardware detail, no second object, dark silhouette with only an edge light. Keep the entire bottom label blank.
+
+</details>
+
+## 2026-11-29T16:48:07-08:00 · Fit presentation notes to the dialogue box
+
+Decision recorded in Pacific time from the [canvas preview chat](codex://threads/01a229d9-b802-7482-8b5b-23b60a1427a7).
+
+> so in the live website, there's a bit of overflow for the texts, have a mechainism where font will automtically resize a bit to be smaller if overflow ahpens
+
+Keep the normal notes typography when it fits. Recalculate on slide or panel size changes and use the largest fitting size down to 82 percent. When the notes still exceed the panel at that size, let the reader scroll through the full text from the top.
+
+## 2026-11-29T16:50:40-08:00 · Anchor the chapter rail at the top
+
+Decision recorded in Pacific time in the [canvas controls chat](codex://threads/01a229d6-584c-7c72-a3be-551bbb7f42e7).
+
+> also move the entire section  upward where the first before OP thing start from the top (vertically) with a bit of proper amount of padding on top
+
+Start with Before OP at the top left, using 12–24 px of padding depending on viewport height and respecting the safe area. Move the chapter rail and its collection together. Keep chapter flyouts within the available vertical space.
+
+## 2026-11-29T16:51:50-08:00 · Show chapter thumbnails without captions
+
+Decision recorded in Pacific time in the [canvas controls chat](codex://threads/01a229d6-584c-7c72-a3be-551bbb7f42e7).
+
+> also remove all the text lables here
+
+Show only the thumbnails for Before OP, Introduction, Routes & Versions, and Application. Preserve their accessible names and the slide titles in their menus. Use a thumbnail outline to indicate the current chapter.
+
+## 2026-11-29T16:53:56-08:00 · Refine the character thumbnails
+
+Decision recorded in Pacific time in the [canvas controls chat](codex://threads/01a229d6-584c-7c72-a3be-551bbb7f42e7).
+
+> also try make them look a bit more clean look for the little edges etc refine it
+
+Crop the handheld rig out of Cole’s thumbnail and give Simone’s full ponytail room inside her thumbnail. Fade Simone’s shoulders into the canvas.
+
+## 2026-11-29T16:54:24-08:00 · Hide the unfinished Application shortcut
+
+Decision recorded in Pacific time from the [canvas preview chat](codex://threads/01a229d9-b802-7482-8b5b-23b60a1427a7) and the screenshot of the clock thumbnail.
+
+> also remove this since this one is not buit at this point
+
+Omit the Application chapter from the left rail while it is unfinished. Retain its canvas illustrations and slide IDs.
+
+
+## 2026-11-29T16:58:35-08:00 · Add courtroom poses and reactions
+
+Decision recorded in Pacific time in the [courtroom animation chat](codex://threads/01a229f0-3be8-7461-b57f-5e4bb92ecab7).
+
+> also for the game part the ace attoerny game part i want there to be extra frames where the cahracter should have the ace attoenry signaure objection gesture also some of the other classic expressions facial expression etc where applciable you can find more references etc if you need to go online find the thigns you need
+
+Use the existing game cues to show the prosecutor and his mother pointing on “Objection!” and Simone pointing on “Take that!” Give Simone a smaller bench-pointing pose during testimony and show the gavel in her hand during her rebuttal. The prosecutor smirks at his opening claim and sweats as he withdraws his objection. Use seven 256 × 192 pixel-art frames with the existing dialogue and callout timing. [Courtroom art](../public/generated/backgrounds/ink-ocean/trial-pixel/)
+
+<details>
+<summary>Built-in ImageGen prompts</summary>
+
+Each frame used the following common prompt followed by its pose direction.
+
+Use case: identity-preserve. Make one full-bleed gameplay frame for the original Ink Ocean courtroom scene by editing the attached project frame, which establishes the exact composition, camera, lighting, character identities, palette and design. Keep it 4:3. Reproduce hand-placed 256×192 console pixel art enlarged with nearest-neighbor. Keep clear square steps, sparse two-to-three-tone shading, strong dark pixel contours, no soft edges or texture. Register the artwork against the reference: leave the architecture, room geometry, furniture, background characters, borders and crop fixed. Keep the entire changed gesture and face in the upper 63% of the game frame, above where the engine draws a dialogue box. No words, lettering, graphic effects, callout, dialogue box, UI, border, or foreign game assets.
+
+**prosecutor-objection.png** used `prosecutor.png`.
+
+The bespectacled prosecutor has just interjected. He punches his near arm straight out toward screen right on a slight upward diagonal. The index finger points decisively and the other fingers curl into the palm. Make the pointing silhouette unmistakable, from shoulder through extended elbow to fingertip, with the fingertip several pixels inside the right edge. He looks along the pointing arm and shouts with a broad open mouth, angular brow and clamped focus. Fit the gesture using a turn at the shoulder and a modest lean to the left, preserving his current vertical scale. His brown swept-back forelock, narrow gold glasses, burgundy coat with gold piping, ochre vest, white collar and dark tie are unchanged in design. His mother remains seated and visible just behind him on the left, in the same position.
+
+**prosecutor-smirk.png** used `prosecutor.png`.
+
+Only at his face and upper shoulder, the established auburn-haired prosecutor with delicate gold spectacles, plum coat and ochre waistcoat gives a deliberately smug, restrained, one-sided smile. His chin tilts up a little, one eyebrow rises a touch, and his eyelid lowers slightly under his gold glasses. Match his head size and exact position, facing screen right. This is a subtle change in expression for the confident early line. Keep the mother in her seat, untouched. Leave the hands out of view.
+
+**prosecutor-rattled.png** used `prosecutor.png`.
+
+The original prosecutor has just lost his composure. His head pulls back a little above stiff hunched shoulders and his visible eye is comically wide behind the very same golden wire spectacles, with the eyebrow high, mouth parted in a crooked grimace and two clear, small cool-colored sweat drops at his temple. Make fear legible and mildly exaggerated like a hand-drawn reaction sprite. Keep his head in the original camera space and facing screen right. Preserve the swept chestnut hair, wine-red coat and gold waistcoat, cream collar and dark tie. Behind him his older bonneted mother is still seated in her original spot, quiet. No abstract reaction symbols other than the two tiny drops.
+
+**mother-objection.png** used `mother-objects.png`.
+
+This is the very next frame after the small older woman stood up with a raised palm. Keep her exactly in the same part of the frame on the left. Change her raised hand to a stern, unmistakable accusatory index-finger point aimed diagonally toward screen right, above the sleeping man's nightcap. Elbow extends and other fingers fold. Her mouth is open in an indignant shout and one brow angles down. Preserve her grey face-framing curls, small burgundy bonnet, plum dress, cream trim and watch chain, and the resting hand that holds the bench. Maintain the sleeping prosecutor on the right, in the exact same slumped position with blue crescent nightcap. Preserve everything outside her arm and face strictly.
+
+**simone-take-that.png** used `witness.png`.
+
+The defender with the high black loop ponytail is calm, observant and quietly caring with level brows, attentive eyes and purposeful movement. On the pivotal rebuttal, she decisively stretches her near arm across the image to screen right, with the elbow almost straight and one index finger pointing, all other fingers curled. Show the whole hand and forearm in silhouette just right of her face and above the rail, above the small crab, ending inside the frame. Turn or lean subtly toward the target at the same eye line and head scale. Her mouth is just open mid-syllable in a concise, firm interjection. Clear focused gaze, no rage, glare or panic. Preserve her dark looped ponytail, green jacket with narrow gold piping, cream shirt, black ribbon tie and brown carrier strap. Echo, the small coral crab in angular purple shell, is half-lidded and has just one raised claw. Keep him exactly where he is on the rail. No prop in her pointing hand.
+
+**simone-gavel.png** used `witness.png` and the existing brass gavel illustration.
+
+This is the beat immediately after her sharp interjection. The original green-jacketed witness with the great looped black ponytail holds up a small distinctive judge's gavel close to her right side at shoulder height, as proof. Use reference 2 only for the gavel: short octagonal amber brass head with a slim teal enamel band, dark walnut handle. She grips the handle with one hand, elbow bent, other hand relaxed near the rail. Her eyes look level toward the court in her established screen-right three-quarter profile, her brows relaxed, face composed, mouth softly closed. Maintain her recognizable cheeks, cream collar, black ribbon, brown strap and fine gold piping. Keep Echo exactly where he is with his half-lidded eyes and one raised coral claw. Keep the hand and gavel silhouette distinct from her face and Echo.
+
+**simone-points.png** used `witness.png`.
+
+The original Simone calmly indicates the judge's bench offscreen to the right during her opening testimony. She stays upright, with a soft closed mouth, relaxed level brows and an attentive gaze. With her elbow comfortably bent and kept close to her torso, she raises the nearer hand to chest height and points one index finger on a subtle upward right diagonal. The other fingers stay naturally curled, the other hand rests where it already is on the rail, and her hand and pointing direction read cleanly. This is a quiet and economical gesture, with a smaller reach than a dramatic rebuttal. Keep her eye line, high looped black ponytail, green jacket with fine gold piping, cream shirt, black ribbon tie and diagonal brown strap. Echo remains completely still with half-lidded eyes and one raised claw. Keep the wall, carved reed panel, window, rail and all character placement and scale registered to the source.
+
+</details>
+
+## 2026-11-29T17:00:23-08:00 · Center the B/13 selector and give it a glow
+
+Recorded time in Pacific time. Howie pointed to the two vinyl records in the classroom screenshot.
+
+> for the little selection thing here when it appear i tshould be at somewhat between the contemporary contexluiam visual and prof. lin in the middle and have some visual cue to indiate user should interact with it , either shaking or glowing choose one of the 2 whichever you tin kwork bette
+
+Place the records between the tile demonstration and Professor Lin. Use a pulsing turquoise glow during voting, with a steady glow for reduced motion. The countdown stays on the rims. The tally uses the same position and its existing leader highlight.
+
+## 2026-11-29T17:01:34-08:00 · Give the classroom selector room beside Professor Lin
+
+Recorded time in Pacific time. Howie shared a screenshot with the 13 record close to Professor Lin’s hair.
+
+> make it like in a more proper place, maybe yo ucan move porf link a bit right ward or like just kept it in its orignal palce
+
+Keep Professor Lin in his usual dialogue position through the vote and tally. Center the records in the open space beside the tile demonstration. In narrow windows, raise the records to clear the tiles and portrait.
+
+
+## 2026-11-29T17:05:13-08:00 · Redraw Simone’s courtroom rebuttal
+
+Decision recorded in Pacific time in the [courtroom animation chat](codex://threads/01a229f0-3be8-7461-b57f-5e4bb92ecab7).
+
+> this is a bit too much.....
+>
+> it shold look coherent with teh character also this doesn't look that ochernet either
+>
+> maybe try regernate teh whole thing again
+>
+> so you are not just focues on local fix
+
+Redraw both complete shots as a pair. Simone’s conviction comes through the extended point and a small speaking expression. In the next shot she settles upright and presents the gavel in a natural grip. Its compact brass barrel crosses the walnut handle at the center. [Courtroom art](../public/generated/backgrounds/ink-ocean/trial-pixel/)
+
+<details>
+<summary>Built-in ImageGen prompts</summary>
+
+**simone-take-that.png**
+
+Use case: illustration-story. Redraw a complete new 4:3 frame for the original Ink Ocean handheld pixel-art courtroom. Image 1 is the approved neutral scene and sets the identities, eye line, height scale, camera angle, room layout and hues for this shot. Do an entirely new character pose drawn as a whole, with natural continuous head, neck, shoulders, arms and hands. Preserve the same identifiable face shape, pointed bangs and high dark looped ponytail. Simone is observant and quietly certain; attentive dark eyes, relaxed mostly level brow, no anger or glare. She wears the moss-green courtroom coat with restrained golden piping, cream shirt, small black neck ribbon and reddish-brown carrier strap. Echo, small coral hermit crab, retains half-lidded ivory eyes, flat mouth, the same angular purple shell, a single raised claw and his spot on the rail. Cream and ochre wood paneling, indigo reed carving, blue window and dark terracotta witness rail establish the same room. Draw like one hand-pixeled 256×192 frame, square stair-step edges, a few matte palette colors per material, clean dark contours, and restrained highlights. Keep her face, hands in action and all key silhouettes in the upper 63% for the existing game dialogue overlay. No text, border, flash, graphics or interface. Beat: she decisively interjects and points. Image 2 is her own prior softer acting and establishes her facial identity. From the base shot, design a fresh theatrical pose with her lead arm extending to screen right and its index finger clearly pointing on a shallow upward angle, the whole finger several pixels from the edge. Keep the rear hand near the rail. The upper torso subtly rotates and leans toward the gesture, with an organic continuous shoulder and sleeve. The eyes are alert and focused. The expression reads as a crisp, slightly animated speaking beat: lips comfortably parted into a small short angular opening and a slight lift at the forward mouth corner, jaw open only a little, natural chin silhouette, no visible tongue and no angry eyebrow pinch. The character's confidence and verbal energy come through the lean and the long decisive point. Do not exaggerate the face: she is composed while she makes her case. A warm and lively look that is recognizable as the same person in the approved neutral frame. No gavel in this shot.
+
+**simone-gavel.png**
+
+Use case: illustration-story. Draw a new full 4:3 original Ink Ocean courtroom frame to follow image 1. Image 1 is the immediately preceding shot, so use its woman, crab, handheld pixel grid, and indistinguishable locked camera, rail and room. Image 2 supplies only the correct T-shaped construction for the small gavel. Image 3 supplies the same woman's baseline expression and posture. In the new pose, after her point she eases back into a balanced upright stance at the same head scale with a naturally lowered rear shoulder. She speaks with a small part in her lips and a level attentive gaze. Her right forearm comes up comfortably with bent elbow, and she exhibits the judge's little gavel at shoulder height in the open space to the right, about a head-width away from her face so it is not close to her nose. One hand naturally closes around the full shaft, and the other rests on the rail. The prop MUST have the T-junction shown in image 2: copy the crosswise geometry faithfully, with its brass barrel laid sideways from left to right and its walnut shaft entering the middle of the bottom edge of the barrel at ninety degrees. Draw the whole T-shape with a subtle 8–10-degree tilt as one rigid piece. The head includes two short octagonal striking caps and a single thin teal center band. Same compact design, only a palm and a half wide, drawn in a few matte ochre pixels and one gold highlight so it belongs with the scene; the visible end face carries a small simple engraving. Do not show a block. The grip and forearm angle support this real T-shaped hammer naturally. Preserve Simone's recognizable face shape, cropped pine-green gold-trim jacket, cream collar and black ribbon and diagonal brown strap. Preserve her high dark looped ponytail. Leave the crab half-lidded with one raised claw in his exact place. Render the whole shot in consistent sharp 256×192 indexed pixel art. No text, watermark or UI.
+
+</details>
+
+
+## 2026-11-29T17:06:50-08:00 · Let the courtroom become the coastal road
+
+Decision recorded in Pacific time in the [courtroom transition chat](codex://threads/01a229f4-c068-73a2-aa30-1dd7a68a1b2c).
+
+> when you click next，you first should make the dialog box disappear，and then you can have like a more natural transition。
+
+> The start and end frame, but there should be some organic transformation, pixel by pixel.
+
+> Use standard Kling 4.0 with both frames
+
+The final verdict click shows the clean courtroom for 280 ms before playing the [four-second silent film](../public/generated/backgrounds/ink-ocean/court-to-coast-kling4.mp4). Simone looks back as the coastal sky spreads across the courtroom and Echo settles into the bicycle basket. The original courtroom and arrival artwork bookend the 1080p export. This supersedes the November 28 direct cut for ordinary playback. The reduced-motion setting still goes directly to Arrival.
+
+
+## 2026-11-29T17:13:55-08:00 · Correct Simone’s pointing hand
+
+Decision recorded in Pacific time in the [courtroom animation chat](codex://threads/01a229f0-3be8-7461-b57f-5e4bb92ecab7).
+
+> the finger still look unnatural where think of what would the left ahdn in that angle should ook like
+
+Use a three-quarter palm view of Simone’s left hand at the “Take that!” cue. The wrist follows the forearm, the index extends from the thumb side of the hand, and the thumb folds in over the curled fingers. [Corrected frame](../public/generated/backgrounds/ink-ocean/trial-pixel/simone-take-that.png)
+
+<details>
+<summary>Built-in ImageGen prompt</summary>
+
+Use case: identity-preserve. Correct the pointing LEFT hand in the rightmost part of this exact Ink Ocean pixel-art frame. Draw only the anatomy from the cream cuff to the fingertip, with a slight cuff adjustment if needed. The same original 4:3 frame, camera, pixel grid, costume and body pose, face and quiet speaking expression, room, lighting, rail, and crab must match the supplied artwork. Keep the elbow and aiming direction leading screen right and slightly upward. The wrist should continue the angle of the forearm with natural taper, a compact palm and a proportional index finger. The index finger starts at the correct MCP knuckle beside the thumb and extends from there as one continuous finger. Give it a gentle taper and a rounded tip, with a slight change of direction at its middle joint. Three fingers curl naturally inward into a compact stacked fist, not drawn at full length or separated into dangling lobes. Place the thumb over the curled middle finger in a relaxed, natural fold. There are only five digits, including the partly hidden ones. A few broad shapes and short separation lines establish the silhouette with the same warm peach, one warm shadow cluster and dark pixel contours. Preserve a small buffer between the fingertip and the image edge. No text or overlays. Use a three-quarter PALM view of the left hand. Test the silhouette against a real left hand angled screen right, with the heel of the palm just visible and the back turned slightly away. In this view the LEFT thumb originates on the UPPER side, just behind the base of the extended index, with a small curved thumb pad above the palm. The folded middle, ring and little fingers form a soft tucked stack below the index, with only two short crease lines visible. The thumb bends across the inside edge of the compact curled middle finger and does not stick out as a second index. The front knuckle of the index is just below the thumb-side edge and the index emerges from that knuckle, extending straight and slightly upward with a short round tip.
+
+</details>
+
+## 2026-11-29T17:16:02-08:00 · Complete the Door World Japanese dub
+
+Decision recorded in Pacific time in the [Door World audio chat](codex://threads/01a22a04-32e5-72c2-b723-e0959f9fb663).
+
+> double check taht make sure all the diagloue in suzume have their japnese genrated audio if not genrate and apply them
+
+The train flashback uses Kano for Simone, Koichi Yashiro for Cole, and three takes of Amuro for the Chat replies. Each take follows its own cue and highlights the corresponding English phrase at the existing 1.3× playback rate.

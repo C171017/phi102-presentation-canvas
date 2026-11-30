@@ -124,14 +124,14 @@
 .story-reveal-footer button:hover { filter: brightness(1.16); }
 .story-reveal-footer button:active { filter: brightness(.87); }
 
-.story-reveal.is-review .story-reveal-footer button::before {
+.story-reveal.is-review:not(.is-locked) .story-reveal-footer button::before {
   content: '';
   position: absolute;
   inset: 0;
   background: var(--plaque-color);
   clip-path: var(--plaque-inner);
 }
-.story-reveal.is-review .story-reveal-footer button::after {
+.story-reveal.is-review:not(.is-locked) .story-reveal-footer button::after {
   content: 'Close';
   position: absolute;
   inset: 4% auto 37% var(--plaque-text-center);
@@ -141,6 +141,52 @@
   color: #fff1cd;
   font: italic 700 3.8cqi/1 Georgia, serif;
 }
+
+.story-reveal.is-locked .story-reveal-card { position: relative; }
+.story-reveal.is-locked .story-reveal-art { aspect-ratio: 4 / 3; }
+.story-reveal.is-locked .story-reveal-copy { background: none; }
+.story-reveal.is-locked .story-reveal-labels {
+  inset: 84% 12% auto;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  translate: 0 -50%;
+  text-align: center;
+}
+.story-reveal.is-locked #story-reveal-name {
+  margin: 0;
+  color: #1d160f;
+  font: 900 16cqi/1 Georgia, serif;
+}
+.story-reveal.is-locked .story-reveal-footer {
+  position: absolute;
+  inset: 7% 6% auto auto;
+  width: clamp(32px, 8cqi, 48px);
+  aspect-ratio: 1;
+  background: none;
+}
+.story-reveal.is-locked .story-reveal-footer button {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #241910;
+  border-radius: 50%;
+  clip-path: none;
+  background: #f5deb1;
+  color: #241910;
+}
+.story-reveal.is-locked .story-reveal-footer button::before,
+.story-reveal.is-locked .story-reveal-footer button::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 42%;
+  height: 2px;
+  translate: -50% -50%;
+  rotate: 45deg;
+  background: currentColor;
+}
+.story-reveal.is-locked .story-reveal-footer button::after { rotate: -45deg; }
 
 .story-collection {
   position: absolute;
@@ -165,7 +211,6 @@
   cursor: pointer;
   pointer-events: auto;
 }
-.story-collection-slot[data-locked] { visibility: hidden; }
 .story-collection-slot:focus-visible { outline: 2px solid #ffe29b; outline-offset: -1px; }
 .story-collection-slot:is(:hover, :focus-visible) .story-collection-icon { scale: 1.07; }
 .story-collection-icon {
@@ -185,20 +230,29 @@
   filter: drop-shadow(0 1px 1px #111719a8);
   pointer-events: none;
 }
-.story-collection-icon:is([data-reveal='contextualism'], [data-reveal='cole'], [data-reveal='simone']) {
-  --token-zoom: 185%;
-  --token-x: -55%;
+.story-collection-icon:is([data-reveal='cole'], [data-reveal='simone']) {
   --token-y: 0%;
-  mask-image: linear-gradient(#000 85%, transparent);
+  mask-image: linear-gradient(#000 var(--token-fade-start, 85%), transparent);
 }
-.story-collection-icon:is([data-reveal='contextualism'], [data-reveal='cole'], [data-reveal='simone']) img {
+.story-collection-icon:is([data-reveal='cole'], [data-reveal='simone']) img {
   top: 0;
   filter: drop-shadow(0 0 .6px #e9cf9ca8) drop-shadow(0 1px 1px #111719a8);
 }
-.story-collection-icon[data-reveal='simone'] { --token-zoom: 115%; --token-x: -53%; }
-.story-collection-icon[data-reveal='contextualism'] img {
-  filter: brightness(0) drop-shadow(0 0 1px #deb168) drop-shadow(0 0 1px #deb168);
+.story-collection-icon[data-reveal='cole'] {
+  --token-zoom: 185%;
+  --token-x: -55%;
 }
+/* Keep the handheld rig outside Cole's portrait crop. */
+.story-collection-icon[data-reveal='cole'] img { clip-path: inset(0 22% 0 0); }
+.story-collection-icon[data-reveal='simone'] {
+  --token-zoom: 96%;
+  --token-fade-start: 73%;
+}
+.story-collection-slot[data-locked] .story-collection-icon img {
+  opacity: .64;
+  filter: brightness(0) drop-shadow(0 0 1px #e7c997);
+}
+.story-collection-slot[data-locked]:is(:hover, :focus-visible) .story-collection-icon img { opacity: .92; }
 .story-reveal-flight {
   position: fixed;
   z-index: 32;
@@ -250,8 +304,8 @@
 
 @media (forced-colors: active) {
   .story-reveal-card { background: Canvas; }
-  .story-reveal-labels { position: static; width: auto; height: auto; clip-path: none; text-align: center; }
-  .story-reveal-footer button {
+  .story-reveal:not(.is-locked) .story-reveal-labels { position: static; width: auto; height: auto; clip-path: none; text-align: center; }
+  .story-reveal:not(.is-locked) .story-reveal-footer button {
     inset: 4% 30% auto;
     width: 40%;
     height: 65%;
@@ -260,7 +314,9 @@
     color: ButtonText;
   }
   #presentation-shell .story-reveal-footer button:focus-visible { outline: 2px solid Highlight; }
-  .story-reveal-footer button::after { content: 'Continue'; }
-  .story-reveal.is-review .story-reveal-footer button::before { display: none; }
-  .story-reveal.is-review .story-reveal-footer button::after { inset: 0; translate: none; color: ButtonText; }
+  .story-reveal:not(.is-locked) .story-reveal-footer button::after { content: 'Continue'; }
+  .story-reveal.is-review:not(.is-locked) .story-reveal-footer button::before { display: none; }
+  .story-reveal.is-review:not(.is-locked) .story-reveal-footer button::after { inset: 0; translate: none; color: ButtonText; }
+  .story-reveal.is-locked .story-reveal-footer button { forced-color-adjust: none; }
+  .story-reveal.is-locked #story-reveal-name { forced-color-adjust: none; }
 }

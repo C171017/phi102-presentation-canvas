@@ -31,7 +31,7 @@ function makePanel(scene: InkOceanScene, selectCue: (cue: number) => void) {
   picture.className = 'school-picture';
   const panel = document.createElement('div');
   panel.className = 'school-dialogue transcript-panel';
-  const notes = createPaperMiniSlide();
+  const notes = createPaperMiniSlide(undefined, panel);
   notes.show(scene.id);
   const reader = document.createElement('div');
   reader.className = 'transcript-reader';

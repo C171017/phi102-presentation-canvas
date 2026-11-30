@@ -1,11 +1,18 @@
+import lockedCole from './assets/locked-cards/cole.webp';
+import lockedSimone from './assets/locked-cards/simone.webp';
+import lockedGavel from './assets/locked-cards/gavel.webp';
+import lockedHinge from './assets/locked-cards/hinge.webp';
 import './story-reveal.css';
 
 const collectionGroups = [
-  { label: 'Characters', slots: ['cole', 'simone'] },
-  { label: 'Legendary Artifacts', slots: ['gavel', 'hinge'] },
+  { label: 'Characters', kind: 'character', slots: ['cole', 'simone'] },
+  { label: 'Legendary Artifacts', kind: 'artifact', slots: ['gavel', 'hinge'] },
 ] as const;
 
 type CollectionKey = typeof collectionGroups[number]['slots'][number];
+const lockedArtwork: Record<CollectionKey, string> = {
+  cole: lockedCole, simone: lockedSimone, gavel: lockedGavel, hinge: lockedHinge,
+};
 
 export interface StoryReveal {
   id: string;
@@ -27,7 +34,7 @@ type CollectionSlot = {
   reveal?: StoryReveal;
 };
 
-export function createStoryReveal(shell: HTMLElement, navigation: HTMLElement) {
+export function createStoryReveal(shell: HTMLElement, navigation: HTMLElement, fullCards: Record<CollectionKey, StoryReveal>) {
   const collection = navigation.querySelector<HTMLElement>('.story-collection')!;
   collection.addEventListener('wheel', event => event.stopPropagation(), { passive: true });
 
@@ -69,26 +76,41 @@ export function createStoryReveal(shell: HTMLElement, navigation: HTMLElement) {
   let reviewTrigger: HTMLButtonElement | undefined;
   let resume: (() => void) | undefined;
 
-  for (const { label, slots } of collectionGroups) {
+  for (const { label, kind, slots } of collectionGroups) {
     const group = document.createElement('div');
     group.className = 'story-collection-slots';
     group.setAttribute('role', 'group');
     group.setAttribute('aria-label', label);
-    for (const key of slots) {
+    for (const [index, key] of slots.entries()) {
+      const fullCard = fullCards[key];
+      const mystery: StoryReveal = {
+        id: `locked-${key}`,
+        collectionKey: key,
+        kind: fullCard.kind,
+        artwork: lockedArtwork[key],
+        iconArtwork: fullCard.iconArtwork,
+        name: '?',
+        description: '',
+      };
       const slot = document.createElement('button');
       slot.type = 'button';
       slot.className = 'story-collection-slot';
       slot.setAttribute('aria-haspopup', 'dialog');
+      slot.setAttribute('aria-label', `Preview mystery ${kind} ${index + 1}`);
       slot.dataset.locked = '';
       const icon = document.createElement('span');
       icon.className = 'story-collection-icon';
+      icon.dataset.reveal = key;
       const image = new Image();
       image.alt = '';
       image.draggable = false;
+      image.src = mystery.iconArtwork;
       icon.append(image);
       slot.append(icon);
       const entry: CollectionSlot = { button: slot, icon, image };
-      slot.addEventListener('click', () => { if (entry.reveal && !dialog.open) display(entry.reveal, slot); });
+      slot.addEventListener('click', () => {
+        if (!dialog.open) display(entry.reveal ?? mystery, slot, !entry.reveal);
+      });
       entries.set(key, entry);
       group.append(slot);
     }
@@ -105,12 +127,13 @@ export function createStoryReveal(shell: HTMLElement, navigation: HTMLElement) {
     reviewTrigger?.focus({ preventScroll: true });
     reviewTrigger = undefined;
   }
-  function display(reveal: StoryReveal, trigger?: HTMLButtonElement) {
+  function display(reveal: StoryReveal, trigger?: HTMLButtonElement, locked = false) {
     current = reveal;
     reviewTrigger = trigger;
     dialog.dataset.reveal = reveal.id;
     dialog.classList.toggle('is-artifact', reveal.kind === 'artifact');
     dialog.classList.toggle('is-review', Boolean(trigger));
+    dialog.classList.toggle('is-locked', locked);
     artwork.src = reveal.artwork;
     catchphrase.textContent = reveal.catchphrase ?? '';
     catchphrase.hidden = !reveal.catchphrase;
@@ -120,6 +143,7 @@ export function createStoryReveal(shell: HTMLElement, navigation: HTMLElement) {
     subtitle.textContent = reveal.subtitle ?? '';
     subtitle.hidden = !reveal.subtitle;
     description.textContent = reveal.description;
+    description.toggleAttribute('hidden', !reveal.description);
     button.setAttribute('aria-label', trigger ? 'Close card' : 'Continue');
     collection.inert = true;
     dialog.showModal();
@@ -130,14 +154,13 @@ export function createStoryReveal(shell: HTMLElement, navigation: HTMLElement) {
   function collect(reveal: StoryReveal) {
     collected.add(reveal.id);
     const key = reveal.collectionKey;
+    // The lecture teaser can play once without revealing Cole's collection card.
+    if (reveal.id !== key) return;
     const entry = entries.get(key)!;
-    // If a viewer goes back to the teaser, keep the already revealed Cole.
-    if (entry.reveal?.id === key && reveal.id !== key) return;
     entry.reveal = reveal;
     entry.icon.dataset.reveal = reveal.id;
     entry.image.src = reveal.iconArtwork;
-    const label = reveal.name === '?' ? 'Mystery speaker' : reveal.name;
-    entry.button.setAttribute('aria-label', `Review ${label}`);
+    entry.button.setAttribute('aria-label', `Review ${reveal.name}`);
     entry.button.disabled = false;
     delete entry.button.dataset.locked;
     return entry;

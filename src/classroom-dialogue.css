@@ -211,18 +211,19 @@
 .transcript-row:is([data-speaker="Head disciple"], [data-speaker="Heckler"]) { color: #ffb9a5; }
 .transcript-row[aria-current] { opacity: 1; }
 .record-quiz:not([hidden]) {
+  --quiz-height-fraction: .39;
   position: absolute;
   z-index: 2;
-  inset-block-start: max(3vh, env(safe-area-inset-top));
-  inset-inline-end: clamp(18px, 3vw, 48px);
+  top: calc((100% - var(--transcript-height) - var(--transcript-bottom)) * var(--quiz-height-fraction));
+  left: 52%;
+  transform: translate(-50%, -50%);
   display: flex;
   gap: clamp(8px, 1.25vw, 20px);
   pointer-events: auto;
 }
-.classroom-stage:has(> .record-quiz:not([hidden])) .classroom-character { right: 13%; }
 .record-quiz button {
   position: relative;
-  width: clamp(56px, min(13.2vw, 21vh), 146px);
+  width: clamp(48px, min(6.1vw, 12vh), 128px);
   aspect-ratio: 1;
   padding: 0;
   border: 0;
@@ -233,8 +234,19 @@
     repeating-radial-gradient(circle, #263e3b 0 1px, #132925 2px 4px);
   color: #123c38;
   box-shadow: 2px 4px 0 #101b1dc9;
-  font: 700 clamp(20px, min(4vw, 6.2vh), 49px)/1 Georgia, serif;
+  font: 700 clamp(20px, min(2.1vw, 4.2vh), 44px)/1 Georgia, serif;
   cursor: pointer;
+}
+.record-quiz:not([data-mode]) button:enabled {
+  box-shadow: 2px 4px 0 #101b1dc9, 0 0 0 1px #79e3d3b3, 0 0 12px #79e3d37a;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .record-quiz:not([data-mode]) button:enabled {
+    animation: record-choice-glow 1.5s ease-in-out infinite alternate;
+  }
+  @keyframes record-choice-glow {
+    to { box-shadow: 2px 4px 0 #101b1dc9, 0 0 0 2px #a4f6e5, 0 0 22px #79e3d3d9; }
+  }
 }
 .record-quiz button:hover { filter: brightness(1.12); }
 .record-quiz svg {
@@ -278,8 +290,7 @@
   .record-quiz { --countdown-easing: steps(10, end); }
 }
 @media (max-width: 640px) {
-  #presentation-shell:has(.dev-role-picker) .record-quiz { inset-block-start: 50px; }
-  .classroom-stage:has(> .record-quiz:not([hidden])) .classroom-character { right: 10%; top: 16%; }
+  .record-quiz:not([hidden]) { --quiz-height-fraction: .30; left: 48%; }
 }
 .transcript-reader:focus-visible {
   outline: 2px solid #ffdc9e;

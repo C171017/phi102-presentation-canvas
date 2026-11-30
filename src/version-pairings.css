@@ -23,7 +23,7 @@
 
 .pairing-card[data-slide-only]:not(.page-foreground) { visibility: hidden; }
 
-.pairing-card > :is(.pairing-route-art, .pairing-figure, .pairing-trial-art) {
+.pairing-card > :is(.pairing-route-art, .pairing-figure, .pairing-preview-art) {
   display: block;
   flex: none;
   max-width: none;
@@ -40,9 +40,12 @@
   height: 268px;
 }
 
-.pairing-card > .pairing-trial-art {
+.pairing-card > .pairing-preview-art {
   width: 268px;
   height: 268px;
+}
+
+#pairing-social-simone > .pairing-preview-art {
   image-rendering: pixelated;
 }
 

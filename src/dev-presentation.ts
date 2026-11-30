@@ -1,6 +1,5 @@
 import { createPresentationClient } from './live-presentation';
 import { isSlide, type PresentationCues, type RoomSnapshot } from './live-protocol';
-import { addStoryReader } from './story-reader';
 import type { SchoolRoomDisplay } from './legend-schools';
 import './dev-presentation.css';
 
@@ -38,7 +37,6 @@ export function addDevRolePicker(shell: HTMLElement, role: DevRole, canSwitchRol
     if (canSwitchRoles || value === 'audience') appendRole(value, title);
   }
   shell.append(picker);
-  addStoryReader(shell, picker, role === 'editor');
   if (canSwitchRoles) appendRole('live-preview', 'Live Preview');
   return picker;
 }

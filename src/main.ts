@@ -103,7 +103,6 @@ const openingDialogue = createClassroomDialogue(backdrop, navigation, quizEnable
   role === 'presenter', openingVideo?.play, sharedCopy, key => slideDocument()?.dialogue?.[key],
   () => slideDocument()?.dialogueStructure, () => !playsOpeningCamera || Boolean(room?.isFollowingPresenter()));
 let currentIndex = -1;
-let overviewView: View = { ...view };
 const sharedPageCopy = createPaperMiniSlide(key => {
   if (key === 'L3-continued') return { sections: [{ kind: 'heading', text: 'The Whypocalypse' }] };
   return sharedCopy(key);
@@ -138,7 +137,6 @@ function showSharedPageCopy() {
     canvasTitle.append(canvasTitleLink);
   }
 }
-const previewControl = localLivePreview ? document.createElement('button') : undefined;
 let pendingCue: {slide: number; cue: number} | undefined;
 const cues: PresentationCues = {
   read: index => index === currentIndex ? openingDialogue.getCue() : 0,
@@ -150,14 +148,13 @@ const cues: PresentationCues = {
 };
 const slideNavigation = createSlideNavigation(world, showSlideFrame, index => {
   currentIndex = index;
-  if (previewControl) previewControl.textContent = index < 0 ? 'Presentation' : 'Back to map';
   const slide = slides[index];
   const id = slide?.members[0];
   const legend = id && legendById.get(id);
   viewport.toggleAttribute('data-regress-flashback', Boolean(legend));
   viewport.toggleAttribute('data-door-memory', id === 'P2-2a');
   if (!legend || !legend.background) viewport.style.removeProperty('--regress-background');
-  openingDialogue.showScene(id);
+  openingDialogue.showScene(id, viewport.classList.contains('from-canvas'));
   showSharedPageCopy();
   if (id === 'before-lecture' || id === 'contemporary-heading') openingVideo?.preload();
   openingVideo?.close();
@@ -174,7 +171,6 @@ const openingGuide = playsOpeningCamera ? createOpeningGuide(document.getElement
   else slideNavigation.open(0);
 }) : undefined;
 viewport.classList.toggle('canvas-editable', !readOnly);
-viewport.classList.toggle('public-preview', publicPreview);
 viewport.querySelector<HTMLButtonElement>('.before-lecture-scene')!.addEventListener('click', () => {
   viewport.focus({ preventScroll: true });
   openingDialogue.advance();
@@ -182,7 +178,6 @@ viewport.querySelector<HTMLButtonElement>('.before-lecture-scene')!.addEventList
 let connectionsDirty = true;
 const getLayoutView = () => ({ ...target });
 function restoreLayoutView(restored: View) {
-  if (localLivePreview) overviewView = { ...restored };
   Object.assign(view, restored);
   Object.assign(target, restored);
   connectionsDirty = true;
@@ -656,22 +651,6 @@ const connectionObserver = new ResizeObserver(invalidateConnections);
 world.querySelectorAll('.canvas-label').forEach(label => connectionObserver.observe(label));
 void document.fonts.ready.then(invalidateConnections);
 resize();
-if (previewControl) {
-  previewControl.type = 'button';
-  previewControl.className = 'preview-presentation';
-  previewControl.textContent = 'Presentation';
-  previewControl.disabled = true;
-  viewport.append(previewControl);
-  previewControl.addEventListener('click', () => {
-    if (slideNavigation.isOnCanvas()) {
-      slideNavigation.open(0);
-      viewport.focus({ preventScroll: true });
-    } else {
-      goTo(overviewView);
-    }
-  });
-  void layout.ready.then(() => { previewControl.disabled = false; });
-}
 if (hostedRoom) {
   void layout.ready.then(() => {
     requestAnimationFrame(() => {
