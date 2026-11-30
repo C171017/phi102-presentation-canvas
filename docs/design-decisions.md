@@ -3149,3 +3149,11 @@ Decision recorded in Pacific time in the [Door World audio chat](codex://threads
 > for those three agree lines each use a differnet voice and make sure it is agree in japanese (go use eleven lab to find random japnese voice of each of those 3
 
 Use Koji, Unya, and Satoru from the ElevenLabs Japanese Voice Library, in that order. Each speaks 「賛成」 for one Chat cue. The English “Agree.” captions continue to follow their individual clips.
+
+## 2026-11-29T20:25:04-08:00 · Map previews and Door World image delivery
+
+Decision recorded in Pacific time in the [canvas optimization chat](codex://threads/01a22aa0-8fe4-7cb2-9d0f-bce26b5c207a).
+
+> ok go ahead and implement the Door World compression and the smaller map previews first. keep the full quality art when you zoom in or open a card, then test how much less the site loads
+
+The three illustrated pairing cards use 192-pixel previews on the overview and their original art for detail. Five painted Door World backgrounds retain their dimensions and use the reviewed quality-85 WebP encodes.

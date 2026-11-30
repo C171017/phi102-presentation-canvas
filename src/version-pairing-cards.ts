@@ -6,6 +6,11 @@ import echo from './assets/full-body-cast/echo.webp';
 import dryInk from './assets/foundations/undoubted-dry.webp';
 import socialCole from './assets/version-pairings/social-cole.webp';
 import hingesCole from './assets/version-pairings/hinges-cole.webp';
+import simoneTrialPreview from './assets/version-pairings/simone-trial-preview.webp';
+import socialColePreview from './assets/version-pairings/social-cole-preview.webp';
+import hingesColePreview from './assets/version-pairings/hinges-cole-preview.webp';
+import type { CanvasItemBounds } from './canvas-pan';
+import type { CameraView } from './layout';
 import { gavelArtwork } from './gavel-scene';
 import { hingeArtwork } from './hinge-door';
 import { knowledgeLetterArtwork } from './knowledge-pipeline';
@@ -14,10 +19,11 @@ import './version-pairings.css';
 import { cast, pairingView, versionPairings } from './version-pairings';
 
 const figures = { simone, cole, rae, echo };
-const pairingArtwork: Partial<Record<(typeof versionPairings)[number]['id'], string>> = {
-  'pairing-social-simone': simoneTrial,
-  'pairing-social-cole': socialCole,
-  'pairing-hinges-cole': hingesCole,
+const previewPixels = 192;
+const pairingArtwork: Partial<Record<(typeof versionPairings)[number]['id'], { preview: string; original: string }>> = {
+  'pairing-social-simone': { preview: simoneTrialPreview, original: simoneTrial },
+  'pairing-social-cole': { preview: socialColePreview, original: socialCole },
+  'pairing-hinges-cole': { preview: hingesColePreview, original: hingesCole },
 };
 const routeArtwork = {
   'Social norms': gavelArtwork,
@@ -37,6 +43,7 @@ function illustration(src: string, className: string) {
 }
 
 export function initializeVersionPairings(world: HTMLElement) {
+  const previews = new Map<string, { card: HTMLElement; upgrade: () => void }>();
   const heading = document.createElement('div');
   heading.id = 'pairings-heading';
   heading.className = 'canvas-label pairing-heading';
@@ -66,9 +73,22 @@ export function initializeVersionPairings(world: HTMLElement) {
     card.setAttribute('aria-label', character ? `${card.dataset.label}, ${character.name}` : card.dataset.label);
     card.title = card.dataset.label;
     if (pairing.character) card.dataset.character = pairing.character;
-    const preview = pairingArtwork[pairing.id];
-    if (preview) {
-      card.append(illustration(preview, 'pairing-preview-art'));
+    const artwork = pairingArtwork[pairing.id];
+    if (artwork) {
+      const thumbnail = illustration(artwork.preview, 'pairing-preview-art');
+      const upgrade = () => {
+        if (!previews.delete(card.id)) return;
+        const original = illustration(artwork.original, 'pairing-preview-art');
+        void original.decode().then(() => {
+          thumbnail.replaceWith(original);
+          card.removeEventListener('pointerdown', upgrade);
+          card.removeEventListener('focus', upgrade);
+        }, () => previews.set(card.id, { card, upgrade }));
+      };
+      previews.set(card.id, { card, upgrade });
+      card.addEventListener('pointerdown', upgrade);
+      card.addEventListener('focus', upgrade);
+      card.append(thumbnail);
     } else {
       const route = routeArtwork[pairing.route];
       if (route) card.append(illustration(route, 'pairing-route-art'));
@@ -79,4 +99,19 @@ export function initializeVersionPairings(world: HTMLElement) {
     world.append(card);
   }
   heading.style.left = `${(start + left - 22) / 2}px`;
+
+  return (view: CameraView, viewport: DOMRectReadOnly, items: CanvasItemBounds[], onCanvas: boolean) => {
+    if (!previews.size) return;
+    const halfWidth = viewport.width / (2 * view.zoom);
+    const halfHeight = viewport.height / (2 * view.zoom);
+    for (const { id, left, right, top, bottom } of items) {
+      const entry = previews.get(id);
+      if (!entry) continue;
+      // The square artwork fills the card height. Cached world bounds include editor resizing.
+      const needsDetail = (bottom - top) * view.zoom * window.devicePixelRatio > previewPixels;
+      const inView = right > view.x - halfWidth && left < view.x + halfWidth &&
+        bottom > view.y - halfHeight && top < view.y + halfHeight;
+      if (entry.card.classList.contains('page-foreground') || (onCanvas && inView && needsDetail)) entry.upgrade();
+    }
+  };
 }

@@ -92,7 +92,7 @@ test('camera-only frames reuse connections and section washes; explicit invalida
     view, target: view, tween: undefined, drag: undefined, connectionsDirty: true, frame: undefined,
     canvasBounds: { left: 320, top: 30 }, canvasContent: undefined,
     openingLayoutReady: true, playsOpeningCamera: false, openingFrame: undefined,
-    renderGrid() {}, world: { style: {}, classList: { add() {} } }, threeLayer: undefined,
+    renderGrid() {}, updatePairingPreviews() {}, world: { style: {}, classList: { add() {} } }, threeLayer: undefined,
     updateConnections: () => connections++,
     updateSectionWashes(bounds) { assert.equal(bounds, items); washes++; },
     measureCanvasContent() { measurements++; return { items }; },

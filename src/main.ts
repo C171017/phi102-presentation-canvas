@@ -42,7 +42,7 @@ const world = document.querySelector<HTMLElement>('#world')!;
 initializeIllustrations();
 initializePaperSlides(world);
 addLegendAnchors(world);
-initializeVersionPairings(world);
+const updatePairingPreviews = initializeVersionPairings(world);
 const updateConnections = createConnections(world);
 const updateSectionWashes = createSectionWashes(world);
 const disposeRegressAnimations = initializeRegressAnimations();
@@ -339,6 +339,7 @@ function render() {
   }
   renderGrid(view, canvasBounds);
   slideNavigation.update(settled);
+  if (canvasContent) updatePairingPreviews(view, canvasBounds, canvasContent.items, onCanvas);
   threeLayer?.render(view);
 }
 let frame: number | undefined;
