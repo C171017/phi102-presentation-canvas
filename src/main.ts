@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import { createCanvasGrid } from './canvas-grid';
-import { constrainCanvasView, measureCanvasContent } from './canvas-pan';
+import { constrainCanvasView, measureCanvasContent, openingCanvasFrames } from './canvas-pan';
 import { createSectionWashes } from './canvas-section-washes';
 import { createHostedLayout, createLayoutController } from './layout';
 import initialLayout from './initial-layout';
@@ -69,6 +69,11 @@ const hostedRoom = liveMode && !sharedEditing && (hostedPresenter || import.meta
 const localLivePreview = localDev && onHostMac && requestedRole === 'live-preview';
 const publicPreview = localLivePreview || (liveMode && !hostedRoom);
 const readOnly = (liveMode && !sharedEditing) || localLivePreview || previewRole !== null;
+const playsOpeningCamera = publicPreview && readOnly;
+let openingLayoutReady = !playsOpeningCamera;
+let openingFrame: 'overview' | 'contextualism' | undefined = playsOpeningCamera ? 'overview' : undefined;
+let openingFrames: ReturnType<typeof openingCanvasFrames> | undefined;
+let openingTimer: number | undefined;
 const role = hostedPresenter ? 'presenter' : hostedRoom ? 'audience'
   : localLivePreview ? 'live-preview' : previewRole ?? 'editor';
 declare const __LOCAL_OPENING_VIDEO__: string;
@@ -191,33 +196,43 @@ function enableThree() {
 
 let stops: Stop[] = [];
 let stopIndex = -1;
-let tween: { from: View; to: View; start: number; duration: number } | undefined;
+let tween: { from: View; to: View; start: number; duration: number; opening: boolean } | undefined;
 const clickTolerance = 5;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const clampZoom = (zoom: number) => Math.min(8, Math.max(0.1, zoom));
+const clampZoom = (zoom: number) => Math.min(8, Math.max(Math.min(.1, openingFrames?.overview.zoom ?? .1), zoom));
 const pageExit = createPageExit(backdrop, viewport, view, slideNavigation.previewExit, render, () => {
   slideNavigation.leavePage();
   Object.assign(target, view);
   render();
   layout.schedule();
 });
-function animateTo(next: Partial<View>, duration: number, onCanvas = false) {
+function animateTo(next: Partial<View>, duration: number, onCanvas = false, opening = false) {
   const to = { ...target, ...next };
   if (![to.x, to.y, to.zoom, duration].every(Number.isFinite)) return false;
   to.zoom = clampZoom(to.zoom);
   if (onCanvas) constrainCanvasView(to, canvasBounds, canvasContent);
   Object.assign(target, to);
-  tween = { from: { ...view }, to, start: performance.now(), duration: reducedMotion.matches ? 0 : Math.max(0, duration) };
+  tween = { from: { ...view }, to, start: performance.now(), duration: reducedMotion.matches ? 0 : Math.max(0, duration), opening };
   wake();
   return true;
 }
+function stopOpeningCamera() {
+  openingFrame = undefined;
+  window.clearTimeout(openingTimer);
+  if (tween?.opening) {
+    tween = undefined;
+    Object.assign(target, view);
+  }
+}
 function goTo(next: Partial<View>, duration = 550) {
+  stopOpeningCamera();
   pageExit.reset();
   if (!animateTo(next, duration, true)) return;
   slideNavigation.leavePage();
   layout.schedule();
 }
 function showSlideFrame(next: View, animate: boolean) {
+  stopOpeningCamera();
   pageExit.reset();
   if (animate && !reducedMotion.matches && animateTo(next, 420)) {
     layout.schedule();
@@ -230,9 +245,14 @@ function showSlideFrame(next: View, animate: boolean) {
   layout.schedule();
 }
 function interruptCamera() {
+  stopOpeningCamera();
   tween = undefined;
   slideNavigation.cancelOpening();
   Object.assign(target, view);
+}
+function resetCamera() {
+  stopIndex = -1;
+  goTo(openingFrames?.overview ?? { x: 0, y: 0, zoom: 1 });
 }
 function panBy(x: number, y: number) {
   if (slideNavigation.isFocused()) {
@@ -257,6 +277,7 @@ function positionWorld() {
   world.style.transform = `scale(${view.zoom}) translate(${-view.x}px, ${-view.y}px)`;
 }
 function render() {
+  if (!openingLayoutReady) return;
   const settled = !tween && !drag;
   // Connections live inside the same transformed world: pan/zoom cannot
   // change their world-space geometry. Only content/layout edits invalidate it.
@@ -264,6 +285,20 @@ function render() {
     positionWorld();
     canvasContent = measureCanvasContent(world, view.zoom);
     slideNavigation.measure(view.zoom);
+    if (playsOpeningCamera && canvasContent) {
+      const railRight = document.querySelector('#slide-progress')!.getBoundingClientRect().right - canvasBounds.left;
+      openingFrames = openingCanvasFrames(canvasContent, canvasBounds, railRight);
+    }
+  }
+  if (settled && openingFrame && openingFrames) {
+    Object.assign(view, openingFrames[openingFrame]);
+    Object.assign(target, view);
+    if (openingFrame === 'overview' && openingTimer === undefined && !document.hidden) {
+      openingTimer = window.setTimeout(() => {
+        openingFrame = 'contextualism';
+        animateTo(openingFrames!.contextualism, 3600, true, true);
+      }, 1700);
+    }
   }
   const onCanvas = slideNavigation.isOnCanvas();
   if (onCanvas || pageExit.active()) constrainCanvasView(view, canvasBounds, canvasContent);
@@ -274,6 +309,7 @@ function render() {
     Object.assign(target, fitted);
   }
   positionWorld();
+  world.classList.add('is-positioned');
   if (connectionsDirty) {
     connectionsDirty = false;
     updateConnections(view.zoom);
@@ -290,7 +326,12 @@ function tick(now: number) {
   if (tween) {
     const t = tween.duration ? Math.min(1, (now - tween.start) / tween.duration) : 1;
     const ease = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
-    for (const key of ['x', 'y', 'zoom'] as const) view[key] = tween.from[key] + (tween.to[key] - tween.from[key]) * ease;
+    const { from, to, opening } = tween;
+    view.zoom = opening ? from.zoom * (to.zoom / from.zoom) ** ease : from.zoom + (to.zoom - from.zoom) * ease;
+    // During the opening, the destination moves steadily across the screen as it grows.
+    const remainingPan = opening ? (1 - ease) * from.zoom / view.zoom : 1 - ease;
+    view.x = to.x + (from.x - to.x) * remainingPan;
+    view.y = to.y + (from.y - to.y) * remainingPan;
     if (t === 1) tween = undefined;
   }
   // Public animation callbacks may edit arbitrary HTML content.
@@ -367,7 +408,7 @@ window.addEventListener('keydown', (event) => {
         pageExit.move(0, 0, Math.log(1.2), 450);
       } else goTo({ zoom: target.zoom / 1.2 });
       break;
-    case 'Home': case '0': stopIndex = -1; goTo({ x: 0, y: 0, zoom: 1 }); break;
+    case 'Home': case '0': resetCamera(); break;
     default: return;
   }
   event.preventDefault();
@@ -565,7 +606,7 @@ const presentation = {
   get camera() { return threeLayer?.camera; },
   get THREE() { return threeLayer?.THREE; },
   next: () => step(1), previous: () => step(-1),
-  reset: () => { stopIndex = -1; goTo({ x: 0, y: 0, zoom: 1 }); },
+  reset: resetCamera,
   getView: (): View => ({ ...view }),
   saveLayout: () => layout.save(true),
   setStops: (next: Stop[]) => { stops = next.map(stop => ({ ...stop })); stopIndex = -1; },
@@ -574,6 +615,13 @@ const presentation = {
 };
 declare global { interface Window { presentation: typeof presentation } }
 window.presentation = presentation;
+if (playsOpeningCamera) {
+  document.addEventListener('visibilitychange', wake);
+  void layout.ready.then(() => {
+    openingLayoutReady = true;
+    invalidateConnections();
+  });
+}
 const connectionObserver = new ResizeObserver(invalidateConnections);
 world.querySelectorAll('.canvas-label').forEach(label => connectionObserver.observe(label));
 void document.fonts.ready.then(invalidateConnections);

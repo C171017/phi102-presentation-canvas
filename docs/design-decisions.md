@@ -2903,3 +2903,11 @@ Decision recorded in Pacific time in the [canvas controls chat](codex://threads/
 > remove the sotry contorl (entrance button) for the deplyed version , also remove the presentaiton contorl too and as for the arrows for control the slides they should not appear when you are on the cnavas
 
 Hide the Story and Presentation entrance buttons on the deployed site. Show the previous and next cue arrows only when a slide is in focus. Keep the section rail available on the canvas.
+
+## 2026-11-29T16:35:01-08:00 · Open on the map and move into Contemporary Contextualism
+
+Recorded time in Pacific time from the [opening camera chat](codex://threads/01a229dd-2cc6-7182-b381-546fff35db28) and its two screenshots.
+
+> make teh default view like this and then graduall zoom/move to contemporary contexluism
+
+The public preview and local Live Preview start on the whole map. After a 1.7-second hold, the camera pans and zooms for 3.6 seconds to frame the B/13 tiles and title on the canvas. The close-up follows the viewport size. Home returns to the overview and cancels the opening. Reduced motion keeps the hold and cuts to the same close-up.

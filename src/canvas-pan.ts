@@ -27,6 +27,30 @@ export function measureCanvasContent(world: HTMLElement, zoom: number): CanvasCo
   if (items.length) return { bounds: { left, right, top, bottom }, items };
 }
 
+export function openingCanvasFrames(content: CanvasContent, viewport: { width: number; height: number }, railRight: number) {
+  const { width, height } = viewport;
+  const leftMargin = railRight + 12;
+  function fit(bounds: ContentBounds, widthShare: number, heightShare: number, centerX: number, centerY: number): CameraView {
+    const span = bounds.right - bounds.left;
+    const zoom = Math.min(width * widthShare / span, height * heightShare / (bounds.bottom - bounds.top),
+      Math.max(1, width - leftMargin - 12) / span);
+    const screenX = Math.max(width * centerX, leftMargin + span * zoom / 2);
+    return {
+      x: (bounds.left + bounds.right) / 2 - (screenX - width / 2) / zoom,
+      y: (bounds.top + bounds.bottom) / 2 - height * (centerY - .5) / zoom,
+      zoom,
+    };
+  }
+  const title = content.items.find(item => item.id === 'contemporary-heading');
+  const tiles = content.items.find(item => item.id === 'state-red');
+  const overview = fit(content.bounds, .63, .75, .452, .511);
+  const contextualism = title && tiles ? fit({
+    left: Math.min(title.left, tiles.left), right: Math.max(title.right, tiles.right),
+    top: Math.min(title.top, tiles.top), bottom: Math.max(title.bottom, tiles.bottom),
+  }, .417, .56, .495, .46) : overview;
+  return { overview, contextualism };
+}
+
 function constrainAxis(center: number, first: number, last: number, size: number) {
   // Keep 30% of the usable span on this axis, even when zoomed out past fit.
   const overlap = Math.min(size, last - first) * 0.3;
