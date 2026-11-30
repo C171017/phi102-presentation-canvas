@@ -2919,3 +2919,11 @@ Recorded time in Pacific time from the [opening camera chat](codex://threads/01a
 > and then add like an animaiton cursor thing indicating clicking the visual thing which should disappaer after 4 seconds and never appear again for that session, and if cache is not cleared a simple refresh wouldn't trigger thisshowl like deafult view to zoom tansiton and this visual where thin of that cue is for new suer only (and obvisouly if someoen cleared cache or whatever we can keep track of we still treat them as new users) and also clicking this should lead you to the presentaiotn section , if no presenter then it hsould be the first slide, if there's pressenter then go to the sldies part but the presenter's part (sync)
 
 Run the opening and show a four-second pointer over the gold tile on the first visit. Store a visit marker in the browser. Returning visitors open directly on the close-up. Activating the tiles starts at Unitrans arrival when the room is empty, or joins the connected presenter at their current slide and cue.
+
+## 2026-11-29T16:48:07-08:00 · Fit presentation notes to the dialogue box
+
+Decision recorded in Pacific time from the [canvas preview chat](codex://threads/01a229d9-b802-7482-8b5b-23b60a1427a7).
+
+> so in the live website, there's a bit of overflow for the texts, have a mechainism where font will automtically resize a bit to be smaller if overflow ahpens
+
+Keep the normal notes typography when it fits. Recalculate on slide or panel size changes and use the largest fitting size down to 82 percent. When the notes still exceed the panel at that size, let the reader scroll through the full text from the top.

@@ -115,7 +115,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
   const panel = document.createElement('section');
   panel.className = 'transcript-panel';
   panel.setAttribute('aria-label', 'Opening dialogue');
-  const notes = createPaperMiniSlide(sharedCopy);
+  const notes = createPaperMiniSlide(sharedCopy, panel);
   const reader = document.createElement('div');
   reader.className = 'transcript-reader';
   reader.tabIndex = 0;

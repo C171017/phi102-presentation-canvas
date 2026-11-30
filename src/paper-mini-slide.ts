@@ -65,7 +65,7 @@ export function renderMiniSlideSection(section: SlideSection, index: number) {
   return node;
 }
 
-export function createPaperMiniSlide(sharedCopy?: (key: string) => SlideCopy | undefined) {
+export function createPaperMiniSlide(sharedCopy?: (key: string) => SlideCopy | undefined, panel?: HTMLElement) {
   const element = document.createElement('section');
   element.className = 'paper-mini-slide';
   element.setAttribute('aria-label', 'Presentation notes');
@@ -80,6 +80,38 @@ export function createPaperMiniSlide(sharedCopy?: (key: string) => SlideCopy | u
   let activeKey: string | undefined;
   let activeCopy: SlideCopy | undefined;
   let sections: SlideSection[] = [];
+  let fitFrame = 0;
+
+  function fitNotes() {
+    fitFrame = 0;
+    if (!element.clientHeight || element.hasAttribute('data-section-editor')) return;
+
+    const scrollTop = element.scrollTop;
+    const fits = () => element.scrollHeight <= element.clientHeight && element.scrollWidth <= element.clientWidth;
+    const scaleText = (scale: number) => element.style.setProperty('--notes-fit-scale', String(scale));
+    element.style.removeProperty('--notes-fit-scale');
+    if (fits()) return;
+
+    // Use the largest size that fits. Longer notes can still scroll at the minimum.
+    let small = .82;
+    let large = 1;
+    scaleText(small);
+    if (fits()) {
+      for (let step = 0; step < 6; step++) {
+        const scale = (small + large) / 2;
+        scaleText(scale);
+        if (fits()) small = scale;
+        else large = scale;
+      }
+      scaleText(small);
+    }
+    element.scrollTop = scrollTop;
+  }
+
+  function scheduleFit() {
+    if (panel && !fitFrame) fitFrame = requestAnimationFrame(fitNotes);
+  }
+  if (panel) new ResizeObserver(scheduleFit).observe(panel);
 
   function show(key: string, force = false) {
     const copy = sharedCopy?.(key) ?? sharedSlideByKey.get(key)?.initial;
@@ -100,6 +132,7 @@ export function createPaperMiniSlide(sharedCopy?: (key: string) => SlideCopy | u
       }
     }
     element.scrollTop = 0;
+    scheduleFit();
   }
 
   return {
