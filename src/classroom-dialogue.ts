@@ -1,11 +1,10 @@
 import { addDialogueSpeaker, dialogueSpeaker, groupDialogueLabels } from './dialogue-speakers';
 import { createPaperMiniSlide } from './paper-mini-slide';
 import { createTrialDialogue } from './trial-dialogue';
-import { createDialogueVoice } from './timed-dialogue';
+import { createDialogueVoice, generatedDialogueAudio } from './timed-dialogue';
 import { createDoorClosingMusic } from './door-closing-music';
 import { doorAssemblyFrames, openDoorFrame } from './door-assembly';
 import { createDoorEvidenceLink } from './door-evidence';
-import { isDoorWorldScene, isSimoneCue } from './simone-voice-lines';
 import { createDialogueFrame } from './dialogue-frame';
 import { createSpeakerOutline } from './speaker-outline';
 import { createOperationBecause } from './operation-because';
@@ -148,10 +147,19 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
       const speakerAppearance = appearance(script[index]);
       if (speakerAppearance) addDialogueSpeaker(row, speakerAppearance);
       else if (!script[index].silent && !kind && speaker) row.dataset.dialogueSpeaker = speaker;
+      const line = document.createElement('span');
+      line.className = 'transcript-line';
+      const audioCue = document.createElement('span');
+      audioCue.className = 'generated-audio-cue';
+      audioCue.setAttribute('role', 'img');
+      audioCue.setAttribute('aria-label', 'AI-generated audio');
       const words = document.createElement('span');
       words.className = 'dialogue-words';
-      words.textContent = lineText(index);
-      row.append(words);
+      const text = lineText(index);
+      words.textContent = text;
+      audioCue.hidden = !generatedDialogueAudio(script[index], text);
+      line.append(audioCue, words);
+      row.append(line);
       reader.append(row);
       return row;
     });
@@ -462,14 +470,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
       if (trialRevealed) trial.reveal();
     } else if (playVoice && !editing && !line.silent) {
       const target = rows[index].querySelector<HTMLElement>('.dialogue-words')!;
-      if (isSimoneCue(line)) {
-        if (isDoorWorldScene(line.scene)) voice.playDoorSimone(target, lineText(index), line.key, line.speaker === 'Both');
-        else voice.play(target, lineText(index), line.key);
-      } else if (line.speaker === 'Cole' && isDoorWorldScene(line.scene)) {
-        voice.playDoorCole(target, lineText(index), line.key);
-      } else if (line.speaker === 'Chat' && isDoorWorldScene(line.scene)) {
-        voice.playDoorChat(target, lineText(index), line.key);
-      } else voice.playSowatt(target, lineText(index), line.key);
+      voice.play(target, lineText(index), line);
     }
     announcement.textContent = line.silent ? '' : (appearance(line)?.name ?? line.speaker) + '. ' + lineText(index);
   }
@@ -772,6 +773,10 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
     rows.forEach((row, index) => {
       const next = lineText(index);
       const words = row.querySelector<HTMLElement>('.dialogue-words')!;
+      if (force || words.textContent !== next) {
+        const audioCue = row.querySelector<HTMLElement>('.generated-audio-cue')!;
+        audioCue.hidden = !generatedDialogueAudio(script[index], next);
+      }
       if (words.textContent !== next) {
         if (index === active) voice.stop();
         words.textContent = next;

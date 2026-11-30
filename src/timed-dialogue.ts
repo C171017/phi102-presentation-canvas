@@ -2,8 +2,9 @@ import coleManifest from './cole-voice-clips.json';
 import doorChatManifest from './door-chat-voice-clips.json';
 import { dialoguePlaybackRate } from './dialogue-playback';
 import simoneManifest from './simone-voice-clips.json';
+import { isDoorWorldScene, isSimoneCue } from './simone-voice-lines';
 import sowattManifest from './sowatt-voice-clips.json';
-import { spokenText, spokenWords } from './timed-voice-words';
+import { spokenWords } from './timed-voice-words';
 import './timed-dialogue.css';
 
 type Clip = { file: string; words: readonly (readonly number[])[]; phrases?: boolean };
@@ -14,6 +15,43 @@ const coleClips: Readonly<Record<string, Clip & {
 }>> = coleManifest;
 const doorChatClips: Readonly<Record<string, Clip & { text: string }>> = doorChatManifest;
 const sowattClips: Readonly<Record<string, Clip & { text: string }>> = sowattManifest;
+
+type VoiceCue = { key: string; scene: string; speaker: string; kind?: string; silent?: boolean };
+
+export function generatedDialogueAudio(cue: VoiceCue, text: string) {
+  if (cue.silent || cue.scene === 'P1') return;
+  const words = spokenWords(text);
+  const spoken = words.map(word => word.text).join(' ');
+  const { key, scene, speaker } = cue;
+  const doorWorld = isDoorWorldScene(scene);
+  let folder: string;
+  let clip: Clip | undefined;
+  let file: string | undefined;
+  if (isSimoneCue(cue)) {
+    folder = 'simone';
+    if (doorWorld) {
+      const simone = simoneClips[key];
+      if (simone?.text !== spoken) return;
+      clip = simone;
+      const cole = coleClips[key];
+      if (speaker === 'Both' && cole?.text === spoken && cole.duet?.simoneFile === simone.file) {
+        folder = 'cole';
+        file = cole.duet.file;
+      }
+    } else {
+      clip = Object.hasOwn(simoneClips, spoken) ? simoneClips[spoken] : undefined;
+    }
+  } else {
+    const manifest = doorWorld && speaker === 'Cole' ? coleClips
+      : doorWorld && speaker === 'Chat' ? doorChatClips : sowattClips;
+    const matched = manifest[key];
+    if (matched?.text !== spoken) return;
+    clip = matched;
+    folder = manifest === coleClips ? 'cole' : manifest === doorChatClips ? 'door-chat' : 'sowatt';
+  }
+  if (!clip || clip.words.length !== words.length) return;
+  return { clip, words, url: `/voices/${folder}/${file ?? clip.file}` };
+}
 
 export function createDialogueVoice() {
   const audio = new Audio();
@@ -29,47 +67,12 @@ export function createDialogueVoice() {
     cancel?.();
   }
 
-  function find(text: string) {
-    const key = spokenText(text);
-    return Object.hasOwn(simoneClips, key) ? simoneClips[key] : undefined;
-  }
-
-  function play(target: HTMLElement, text: string, cueKey: string) {
-    return playClip(target, text, find(text), 'simone', cueKey);
-  }
-
-  function playDoorSimone(target: HTMLElement, text: string, cueKey: string, withCole: boolean) {
-    const clip = simoneClips[cueKey];
-    const spoken = spokenText(text);
-    if (clip?.text !== spoken) return false;
-    const cole = coleClips[cueKey];
-    if (withCole && cole?.text === spoken && cole.duet?.simoneFile === clip.file) {
-      return playClip(target, text, { ...clip, file: cole.duet.file }, 'cole', cueKey);
-    }
-    return playClip(target, text, clip, 'simone', cueKey);
-  }
-
-  function playDoorCole(target: HTMLElement, text: string, cueKey: string) {
-    const clip = coleClips[cueKey];
-    return clip?.text === spokenText(text) && playClip(target, text, clip, 'cole', cueKey);
-  }
-
-  function playDoorChat(target: HTMLElement, text: string, cueKey: string) {
-    const clip = doorChatClips[cueKey];
-    return clip?.text === spokenText(text) && playClip(target, text, clip, 'door-chat', cueKey);
-  }
-
-  function playSowatt(target: HTMLElement, text: string, cueKey: string) {
-    const clip = sowattClips[cueKey];
-    if (clip && clip.text === spokenText(text)) return playClip(target, text, clip, 'sowatt', cueKey);
-    return false;
-  }
-
-  function playClip(target: HTMLElement, text: string, clip: Clip | undefined, folder: string, cueKey: string) {
+  function play(target: HTMLElement, text: string, cue: VoiceCue) {
     stop();
-    if (completed.has(cueKey)) return false;
-    const words = spokenWords(text);
-    if (document.hidden || !clip || clip.words.length !== words.length) return false;
+    if (document.hidden || completed.has(cue.key)) return false;
+    const generated = generatedDialogueAudio(cue, text);
+    if (!generated) return false;
+    const { clip, words, url } = generated;
 
     const fragments = document.createDocumentFragment();
     let offset = 0;
@@ -94,7 +97,7 @@ export function createDialogueVoice() {
     function clear() {
       // Let the current line finish naturally. The threshold only governs replays.
       if (started && Number.isFinite(audio.duration) && audio.duration > 0 && audio.currentTime / audio.duration >= 0.9) {
-        completed.add(cueKey);
+        completed.add(cue.key);
       }
       listeners.abort();
       cancelAnimationFrame(frame);
@@ -107,19 +110,19 @@ export function createDialogueVoice() {
     }
     function highlight(index: number, shown: boolean) {
       if (index < 0) return;
-      const [start, end] = clip!.words[index];
+      const [start, end] = clip.words[index];
       spans[index].classList.toggle('is-spoken-word', shown);
-      if (!clip!.phrases) return;
+      if (!clip.phrases) return;
       // A Japanese phrase and its English translation share one timing interval.
       for (let i = index + 1; i < spans.length; i++) {
-        if (clip!.words[i][0] !== start || clip!.words[i][1] !== end) break;
+        if (clip.words[i][0] !== start || clip.words[i][1] !== end) break;
         spans[i].classList.toggle('is-spoken-word', shown);
       }
     }
     function paint() {
       if (close !== clear) return;
       const position = audio.currentTime;
-      const index = clip!.words.findIndex(([start, end]) => position >= start && position < end);
+      const index = clip.words.findIndex(([start, end]) => position >= start && position < end);
       if (index !== active) {
         highlight(active, false);
         highlight(index, true);
@@ -152,7 +155,7 @@ export function createDialogueVoice() {
     }, options);
     audio.addEventListener('ended', finish, options);
     audio.addEventListener('error', finish, options);
-    audio.src = `/voices/${folder}/${clip.file}`;
+    audio.src = url;
     begin();
     return true;
   }
@@ -162,5 +165,5 @@ export function createDialogueVoice() {
     completed.clear();
   }
 
-  return { play, playDoorSimone, playDoorCole, playDoorChat, playSowatt, stop, resetVisit };
+  return { play, stop, resetVisit };
 }

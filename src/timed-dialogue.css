@@ -1,3 +1,22 @@
+.generated-audio-cue:not([hidden]) {
+  display: inline-block;
+  box-sizing: border-box;
+  inline-size: 1.25em;
+  block-size: 1em;
+  margin-inline-end: .38em;
+  vertical-align: -.13em;
+  border: 1px solid #f8cd7d80;
+  border-radius: .25em;
+  color: #ffe6a5;
+  background:
+    linear-gradient(currentColor, currentColor) 25% center / .09em .27em no-repeat,
+    linear-gradient(currentColor, currentColor) 50% center / .09em .58em no-repeat,
+    linear-gradient(currentColor, currentColor) 75% center / .09em .41em no-repeat,
+    #ffe6a51a;
+}
+
+[data-inline-editing] .generated-audio-cue { display: none; }
+
 .timed-dialogue-word.is-spoken-word {
   --spoken-highlight: #ffe6a5;
   color: #262032;

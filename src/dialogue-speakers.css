@@ -29,5 +29,5 @@
   background: url('./assets/dialogue-speaker-profiles.webp') no-repeat;
   background-size: 500% 400%;
 }
-.dialogue-words { min-width: 0; }
-.has-dialogue-speaker > .dialogue-words { grid-column: 2; }
+:is(.dialogue-words, .transcript-line) { min-width: 0; }
+.has-dialogue-speaker > :is(.dialogue-words, .transcript-line) { grid-column: 2; }

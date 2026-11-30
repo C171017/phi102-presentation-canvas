@@ -3225,3 +3225,11 @@ Decision recorded in Pacific time in the [local canvas chat](codex://threads/01a
 > for this frame add a quesiton mark at the cneter with like a mysterious fancy look (glowing and little animaiton particle around it etc) and if you clcik that it will open the evidencand foundaiton google slide url direcly go there
 
 Center a floating violet question mark with a gold halo and animated sparks inside the open doorway. The link opens the standalone Greco §2.3 deck in a new tab and keeps the presentation open at the same cue. Reduced-motion settings show the mark and sparks without animation.
+
+## 2026-11-30T14:14:29-08:00 · Mark dialogue with generated audio
+
+Recorded in Pacific time in the [audio cue chat](codex://threads/01a22e84-c55b-7910-99f5-e142b33a2fc9).
+
+> for the lines that have AI generated audio add a audio visual cue (no texts just lable) at the begining of that line/paragrphs, update loca and then git add commit andpush to make them deployed
+
+Place a small gold waveform at the start of a dialogue paragraph whenever its current wording has a matching generated clip. The waveform is visible before, during, and after playback. Screen readers can announce it as “AI-generated audio.”

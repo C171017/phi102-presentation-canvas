@@ -50,7 +50,14 @@ test('a voice cue can retry below 90%, plays silently after completion, and rese
   const context = { Audio, document, AbortController, DOMException, requestAnimationFrame() {}, cancelAnimationFrame() {} };
   runInNewContext(outputFiles[0].text, context);
   const voice = context.dialogue.createDialogueVoice();
-  const play = (cue = 'first') => voice.play(target, text, cue);
+  const cue = { key: 'first', scene: 'L0', speaker: 'Narrator' };
+  const generated = context.dialogue.generatedDialogueAudio;
+  assert.ok(generated(cue, text));
+  assert.ok(generated(cue, '[Pause] ' + text));
+  assert.equal(generated(cue, text + ' New wording.'), undefined);
+  assert.equal(generated({ ...cue, speaker: 'Professor Lin' }, text), undefined);
+  assert.equal(generated({ ...cue, silent: true }, text), undefined);
+  const play = (key = 'first') => voice.play(target, text, { key, scene: 'L0', speaker: 'Narrator' });
   const advanceAudio = time => { audio.dispatchEvent(new Event('playing')); audio.currentTime = time; };
   assert.equal(play(), true);
   advanceAudio(8.99);

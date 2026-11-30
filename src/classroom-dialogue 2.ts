@@ -4,7 +4,6 @@ import { createTrialDialogue } from './trial-dialogue';
 import { createDialogueVoice } from './timed-dialogue';
 import { createDoorClosingMusic } from './door-closing-music';
 import { doorAssemblyFrames } from './door-assembly';
-import { isDoorWorldScene, isSimoneCue } from './simone-voice-lines';
 import { createDialogueFrame } from './dialogue-frame';
 import { createSpeakerOutline } from './speaker-outline';
 import { createOperationBecause } from './operation-because';
@@ -456,12 +455,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
       if (trialRevealed) trial.reveal();
     } else if (playVoice && !editing && !line.silent) {
       const target = rows[index].querySelector<HTMLElement>('.dialogue-words')!;
-      if (isSimoneCue(line)) {
-        if (isDoorWorldScene(line.scene)) voice.playDoorSimone(target, lineText(index), line.key, line.speaker === 'Both');
-        else voice.play(target, lineText(index), line.key);
-      } else if (line.speaker === 'Cole' && isDoorWorldScene(line.scene)) {
-        voice.playDoorCole(target, lineText(index), line.key);
-      } else voice.playSowatt(target, lineText(index), line.key);
+      voice.play(target, lineText(index), line);
     }
     announcement.textContent = line.silent ? '' : (appearance(line)?.name ?? line.speaker) + '. ' + lineText(index);
   }
