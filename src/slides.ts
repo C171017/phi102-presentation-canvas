@@ -274,7 +274,12 @@ export function createSlideNavigation(world: HTMLElement, navigate: (view: Camer
 
   return {
     measure, refit, update, open: browseTo, step, entryFor, cancelOpening,
-    openFromRoom: open, showPresence: slideProgress.showPresence,
+    openFromRoom(index: number) {
+      // A new room target can arrive before a local camera transition settles.
+      if (entering !== index) entering = undefined;
+      open(index);
+    },
+    showPresence: slideProgress.showPresence,
     cutTo: (index: number) => browseTo(index, false, true), isFocused: () => visible >= 0,
     isOnCanvas: () => visible < 0 && entering === undefined,
     previewExit(active: boolean) { previewingExit = active; },

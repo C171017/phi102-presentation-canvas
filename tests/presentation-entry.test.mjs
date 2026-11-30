@@ -12,12 +12,13 @@ function loadFunctions(file, names, globals) {
   return vm.runInNewContext(`${ts.transpile(text, { target: ts.ScriptTarget.ES2022 })}\n({ ${names.join(', ')} })`, globals);
 }
 
-function roomFixture({ presenter = false, entryOnDemand = !presenter, autoReport = true } = {}) {
-  let pending, presence, client, cueChanged;
+function roomFixture({ presenter = false, entryOnDemand = !presenter, autoReport = true, cards = false } = {}) {
+  let pending, presence, client, cueChanged, reviewChanged, currentReview;
   let currentCue = 0;
-  const opened = [], applied = [], sent = [];
+  const opened = [], applied = [], sent = [], reviews = [];
   const { createPresentationClient } = loadFunctions('live-presentation.ts', ['createPresentationClient'], {
     isSlide: index => index >= 0, isCue: Number.isInteger,
+    isStoryCardReview: value => value === 'cole' || value === 'locked-cole',
     setTimeout(fn) { pending = fn; return 1; }, clearTimeout() { pending = undefined; },
   });
   client = createPresentationClient({ focus() {} }, index => {
@@ -27,11 +28,19 @@ function roomFixture({ presenter = false, entryOnDemand = !presenter, autoReport
     subscribe: listener => { cueChanged = listener; },
     apply: (index, cue) => applied.push([index, cue]),
     read: () => currentCue,
+    card: cards ? {
+      read: () => currentReview,
+      apply: review => reviews.push(review),
+      clear: () => reviews.push(null),
+      subscribe: listener => { reviewChanged = listener; },
+    } : undefined,
   }, { entryOnDemand, onPresence: value => { presence = value; } });
-  const receive = (slide, cue, presenterOnline, counts = []) => client.showState({ presenterSlide: slide, presenterCue: cue, presenterOnline, counts });
+  const receive = (slide, cue, presenterOnline, counts = [], presenterReview) =>
+    client.showState({ presenterSlide: slide, presenterCue: cue, presenterOnline, counts, presenterReview });
   return {
-    client, opened, applied, sent, receive, expire: () => pending?.(), presence: () => presence,
+    client, opened, applied, sent, receive, reviews, expire: () => pending?.(), presence: () => presence,
     playCue(cue) { currentCue = cue; cueChanged(); },
+    reviewCard(review) { currentReview = review; reviewChanged(); },
   };
 }
 
@@ -124,6 +133,37 @@ test('only the presenter receives audience counts and reconnecting publishes the
   playCue(4);
   receive(7, 2, true, [0, 2]);
   assert.deepEqual(sent, [{ type: 'cue', slide: 7, cue: 4 }]);
+});
+
+test('following viewers mirror card reviews on the same cue and see the current card when rejoining', () => {
+  const { client, presence, receive, reviews, applied } = roomFixture({ cards: true });
+  receive(7, 3, true, [], 'locked-cole');
+  assert.deepEqual(reviews, []);
+  client.enter();
+  receive(7, 3, true);
+  receive(7, 3, true, [], 'cole');
+  receive(7, 3, true, [2], 'cole');
+  assert.deepEqual(reviews, ['locked-cole', undefined, 'cole']);
+  client.browse();
+  receive(7, 3, true, [], 'locked-cole');
+  assert.deepEqual(reviews, ['locked-cole', undefined, 'cole', null]);
+  presence().presenter.follow();
+  receive(7, 3, false);
+  assert.deepEqual(reviews, ['locked-cole', undefined, 'cole', null, 'locked-cole', null]);
+  assert.deepEqual(applied, [[7, 3], [7, 3]]);
+});
+
+test('the presenter reports rapid card open and close events without waiting for a room update', () => {
+  const { client, receive, reviewCard, sent } = roomFixture({ presenter: true, cards: true });
+  receive(7, 3, true);
+  reviewCard('cole');
+  reviewCard(undefined);
+  reviewCard('locked-cole');
+  client.clearState();
+  receive(7, 3, true);
+  assert.deepEqual(sent.filter(event => event.type === 'review').map(event => event.review), [
+    null, 'cole', null, 'locked-cole', 'locked-cole',
+  ]);
 });
 
 test('persistent site storage suppresses the next opening until the marker is cleared', () => {

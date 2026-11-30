@@ -12,6 +12,12 @@ export const revealedTrialCueOffset = 2000;
 export const transcriptPreviewCue = 3000;
 // A reveal is a separate step after an authored dialogue line.
 export const storyRevealCueOffset = 4000;
+const storyCardKeys = ['cole', 'simone', 'gavel', 'hinge'] as const;
+type StoryCardKey = typeof storyCardKeys[number];
+export type StoryCardReview = StoryCardKey | `locked-${StoryCardKey}`;
+const storyCardReviews = new Set<string>(storyCardKeys.flatMap(key => [key, `locked-${key}`]));
+export const isStoryCardReview = (value: unknown): value is StoryCardReview =>
+  typeof value === 'string' && storyCardReviews.has(value);
 export const presenterKeyPattern = /^[0-9a-f]{64}$/;
 export const slideCount = slides.length;
 export const isSlide = (value: unknown): value is number =>
@@ -29,12 +35,19 @@ export type PresentationCues = {
   read(slide: number): number;
   apply(slide: number, cue: number): void;
   subscribe(listener: () => void): void;
+  card?: {
+    read(): StoryCardReview | undefined;
+    apply(review?: StoryCardReview): void;
+    clear(): void;
+    subscribe(listener: () => void): void;
+  };
 };
 
 export type RoomSnapshot = {
   type: 'state';
   presenterSlide: number;
   presenterCue?: number;
+  presenterReview?: StoryCardReview;
   presenterOnline: boolean;
   openingPlaying?: boolean;
   schools?: SchoolCounts;

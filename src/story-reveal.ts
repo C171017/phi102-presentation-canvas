@@ -2,6 +2,7 @@ import lockedCole from './assets/locked-cards/cole.webp';
 import lockedSimone from './assets/locked-cards/simone.webp';
 import lockedGavel from './assets/locked-cards/gavel.webp';
 import lockedHinge from './assets/locked-cards/hinge.webp';
+import type { StoryCardReview } from './live-protocol';
 import './story-reveal.css';
 
 const collectionGroups = [
@@ -72,8 +73,12 @@ export function createStoryReveal(shell: HTMLElement, navigation: HTMLElement, f
   const preloaded = new Map<string, HTMLImageElement>();
   const collected = new Set<string>();
   const entries = new Map<CollectionKey, CollectionSlot>();
+  const reviewCards = new Map<StoryCardReview, StoryReveal>();
   let current: StoryReveal | undefined;
   let reviewTrigger: HTMLButtonElement | undefined;
+  let review: StoryCardReview | undefined;
+  let mirrored = false;
+  let onReview: (() => void) | undefined;
   let resume: (() => void) | undefined;
 
   for (const { label, kind, slots } of collectionGroups) {
@@ -92,6 +97,9 @@ export function createStoryReveal(shell: HTMLElement, navigation: HTMLElement, f
         name: '?',
         description: '',
       };
+      reviewCards.set(key, fullCard);
+      const lockedKey = `locked-${key}` as const;
+      reviewCards.set(lockedKey, mystery);
       const slot = document.createElement('button');
       slot.type = 'button';
       slot.className = 'story-collection-slot';
@@ -109,7 +117,10 @@ export function createStoryReveal(shell: HTMLElement, navigation: HTMLElement, f
       slot.append(icon);
       const entry: CollectionSlot = { button: slot, icon, image };
       slot.addEventListener('click', () => {
-        if (!dialog.open) display(entry.reveal ?? mystery, slot, !entry.reveal);
+        if (!dialog.open) {
+          display(entry.reveal ?? mystery, { review: entry.reveal ? key : lockedKey, trigger: slot });
+          onReview?.();
+        }
       });
       entries.set(key, entry);
       group.append(slot);
@@ -118,22 +129,30 @@ export function createStoryReveal(shell: HTMLElement, navigation: HTMLElement, f
   }
 
   function hide() {
+    const report = review !== undefined && !mirrored;
     current = undefined;
     resume = undefined;
+    review = undefined;
+    mirrored = false;
     if (!dialog.open) return;
     dialog.before(navigation);
     dialog.close();
     collection.inert = false;
     reviewTrigger?.focus({ preventScroll: true });
     reviewTrigger = undefined;
+    if (report) onReview?.();
   }
-  function display(reveal: StoryReveal, trigger?: HTMLButtonElement, locked = false) {
+  function display(reveal: StoryReveal, options: {
+    review?: StoryCardReview; trigger?: HTMLButtonElement; mirrored?: boolean;
+  } = {}) {
     current = reveal;
-    reviewTrigger = trigger;
+    reviewTrigger = options.trigger;
+    review = options.review;
+    mirrored = options.mirrored === true;
     dialog.dataset.reveal = reveal.id;
     dialog.classList.toggle('is-artifact', reveal.kind === 'artifact');
-    dialog.classList.toggle('is-review', Boolean(trigger));
-    dialog.classList.toggle('is-locked', locked);
+    dialog.classList.toggle('is-review', review !== undefined);
+    dialog.classList.toggle('is-locked', review?.startsWith('locked-') === true);
     artwork.src = reveal.artwork;
     catchphrase.textContent = reveal.catchphrase ?? '';
     catchphrase.hidden = !reveal.catchphrase;
@@ -144,7 +163,8 @@ export function createStoryReveal(shell: HTMLElement, navigation: HTMLElement, f
     subtitle.hidden = !reveal.subtitle;
     description.textContent = reveal.description;
     description.toggleAttribute('hidden', !reveal.description);
-    button.setAttribute('aria-label', trigger ? 'Close card' : 'Continue');
+    button.setAttribute('aria-label', review ? 'Close card' : 'Continue');
+    button.disabled = mirrored;
     collection.inert = true;
     dialog.showModal();
     // The chapter and cue controls stay available inside the native modal.
@@ -221,26 +241,29 @@ export function createStoryReveal(shell: HTMLElement, navigation: HTMLElement, f
     if (!current) return;
     const reveal = current;
     const next = resume;
-    const reviewing = Boolean(reviewTrigger);
-    const source = !reviewing && !reduced.matches ? card.getBoundingClientRect() : undefined;
+    const shouldCollect = review === undefined && !collected.has(reveal.id);
+    const source = shouldCollect && !reduced.matches ? card.getBoundingClientRect() : undefined;
     const copy = source ? card.cloneNode(true) as HTMLElement : undefined;
     copy?.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
     copy?.querySelector('[autofocus]')?.removeAttribute('autofocus');
     hide();
-    if (!reviewing) {
+    if (shouldCollect) {
       const entry = collect(reveal);
       if (entry && copy && source) flyToCollection(copy, source, entry, reveal);
     }
     next?.();
   }
-  button.addEventListener('click', dismiss);
+  function dismissLocally() {
+    if (!mirrored) dismiss();
+  }
+  button.addEventListener('click', dismissLocally);
   dialog.addEventListener('click', event => {
-    if (event.target === dialog) dismiss();
-    else if (reviewTrigger && event.target instanceof Element && event.target.closest('.slide-progress-page')) hide();
+    if (event.target === dialog) dismissLocally();
+    else if (review && !mirrored && event.target instanceof Element && event.target.closest('.slide-progress-page')) hide();
   });
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
-    dismiss();
+    dismissLocally();
   });
   dialog.addEventListener('keydown', event => {
     if (navigation.contains(event.target as Node)) return;
@@ -251,9 +274,24 @@ export function createStoryReveal(shell: HTMLElement, navigation: HTMLElement, f
 
   return {
     get open() { return dialog.open; },
-    get premiere() { return dialog.open && !reviewTrigger; },
-    get remotePremiere() { return dialog.open && !reviewTrigger && !resume; },
-    get reviewing() { return Boolean(reviewTrigger); },
+    get premiere() { return dialog.open && review === undefined; },
+    get remotePremiere() { return dialog.open && review === undefined && mirrored; },
+    get reviewing() { return review !== undefined; },
+    get mirrored() { return mirrored; },
+    review: {
+      read: () => mirrored ? undefined : review,
+      subscribe(listener: () => void) { onReview = listener; },
+      apply(id?: StoryCardReview) {
+        const reveal = id && reviewCards.get(id);
+        if (!reveal) {
+          if (mirrored && review !== undefined) hide();
+        } else if (!mirrored || review !== id) {
+          hide();
+          display(reveal, { review: id, mirrored: true });
+        }
+      },
+      clear() { if (mirrored) hide(); },
+    },
     hide,
     dismiss,
     preload(...reveals: StoryReveal[]) {
@@ -264,10 +302,11 @@ export function createStoryReveal(shell: HTMLElement, navigation: HTMLElement, f
         preloaded.set(src, image);
       }
     },
-    show(reveal: StoryReveal, onDismiss?: () => void) {
-      if (collected.has(reveal.id) || current?.id === reveal.id && !reviewTrigger) return false;
+    show(reveal: StoryReveal, onDismiss?: () => void, remote = false) {
+      if ((!remote && collected.has(reveal.id)) ||
+          (current?.id === reveal.id && review === undefined && mirrored === remote)) return false;
       hide();
-      display(reveal);
+      display(reveal, { mirrored: remote });
       resume = onDismiss;
       return true;
     },

@@ -3233,3 +3233,11 @@ Recorded in Pacific time in the [audio cue chat](codex://threads/01a22e84-c55b-7
 > for the lines that have AI generated audio add a audio visual cue (no texts just lable) at the begining of that line/paragrphs, update loca and then git add commit andpush to make them deployed
 
 Place a small gold waveform at the start of a dialogue paragraph whenever its current wording has a matching generated clip. The waveform is visible before, during, and after playback. Screen readers can announce it as “AI-generated audio.”
+
+## 2026-11-30T14:33:46-08:00 · Sync the presenter’s story cards
+
+Recorded in Pacific time.
+
+> pls make the card pop up synced too for like presneter 's 's pop up
+
+Viewers following the presenter see first appearances and side-rail card reviews. The presenter controls the shared popup, and a viewer who rejoins sees the card currently open.

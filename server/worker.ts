@@ -8,7 +8,7 @@ import { slides } from '../src/slide-content';
 import { newOpeningQuiz, openingQuizWindowMs, recordOpeningVote, type OpeningQuizRound } from '../src/opening-quiz';
 import { countSchools, isSchoolVote, type SchoolVote } from '../src/school-vote';
 import { inkPassageStarts, customCueOffset } from '../src/classroom-cues';
-import { establishingCueOffset, firstPresentationCue, isCue, isSlide, slideCount, presenterKeyPattern, type RoomSnapshot } from '../src/live-protocol';
+import { establishingCueOffset, firstPresentationCue, isCue, isSlide, isStoryCardReview, slideCount, presenterKeyPattern, type RoomSnapshot, type StoryCardReview } from '../src/live-protocol';
 
 import { foundationalismScene } from '../src/regress-responses';
 
@@ -18,7 +18,7 @@ interface Env extends SharedSlidesEnv {
   PRESENTER_KEY?: string;
 }
 
-type Member = { presenter: boolean; slide: number | null; schoolVote?: SchoolVote };
+type Member = { presenter: boolean; slide: number | null; schoolVote?: SchoolVote; review?: StoryCardReview };
 const protocol = 'phi102';
 const connectionLimit = 500;
 const error = (message: string, status: number) => new Response(message, { status });
@@ -131,7 +131,7 @@ export class PresentationRoom extends DurableObject<Env> {
   async webSocketMessage(socket: WebSocket, payload: string | ArrayBuffer) {
     const member = socket.deserializeAttachment() as Member | null;
     if (!member || typeof payload !== 'string' || payload.length > 256) return;
-    let message: { type?: unknown; slide?: unknown; cue?: unknown } | null;
+    let message: { type?: unknown; slide?: unknown; cue?: unknown; review?: unknown } | null;
     try { message = JSON.parse(payload); } catch { return; }
     if (isSchoolVote(message) && !member.presenter) {
       if (member.schoolVote?.voter === message.voter && member.schoolVote.school === message.school) return;
@@ -139,7 +139,11 @@ export class PresentationRoom extends DurableObject<Env> {
       this.broadcast();
       return;
     }
-    if (message?.type === 'view' && !member.presenter && (message.slide === null || isSlide(message.slide))) {
+    if (message?.type === 'review' && member.presenter && (message.review === null || isStoryCardReview(message.review))) {
+      const review = message.review ?? undefined;
+      if (member.review === review) return;
+      socket.serializeAttachment({ ...member, review });
+    } else if (message?.type === 'view' && !member.presenter && (message.slide === null || isSlide(message.slide))) {
       if (member.slide === message.slide) return;
       socket.serializeAttachment({ ...member, slide: message.slide });
     } else if (message?.type === 'cue' && member.presenter && message.slide === this.slide && isCue(message.cue)) {
@@ -213,15 +217,19 @@ export class PresentationRoom extends DurableObject<Env> {
     const sockets = this.ctx.getWebSockets().filter(socket => socket.readyState === WebSocket.OPEN);
     const counts = Array<number>(slideCount).fill(0);
     let presenterOnline = false;
+    let presenterReview: StoryCardReview | undefined;
     let browsing = 0;
     for (const socket of sockets) {
       const member = socket.deserializeAttachment() as Member | null;
       if (!member) continue;
-      if (member.presenter) presenterOnline = true;
+      if (member.presenter) {
+        presenterOnline = true;
+        presenterReview = member.review;
+      }
       else if (isSlide(member.slide)) counts[member.slide]++;
       else browsing++;
     }
-    const state: RoomSnapshot = { type: 'state', presenterSlide: this.slide, presenterCue: this.cue, presenterOnline, counts, browsing,
+    const state: RoomSnapshot = { type: 'state', presenterSlide: this.slide, presenterCue: this.cue, presenterOnline, presenterReview, counts, browsing,
       schools: countSchools(this.connectedMembers()), openingQuiz: {
         counts: this.openingQuiz.counts, round: this.openingQuiz.round,
         closesAt: presenterOnline && this.isOpeningQuestion() ? this.openingQuiz.closesAt : 0,

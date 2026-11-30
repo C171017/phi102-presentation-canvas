@@ -474,9 +474,9 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
     }
     announcement.textContent = line.silent ? '' : (appearance(line)?.name ?? line.speaker) + '. ' + lineText(index);
   }
-  function showCueReveal(index: number, onDismiss?: () => void) {
+  function showCueReveal(index: number, onDismiss?: () => void, remote = false) {
     const reveal = revealsByCue.get(script[index]?.key);
-    return reveal ? storyReveal.show(reveal, onDismiss) : false;
+    return reveal ? storyReveal.show(reveal, onDismiss, remote) : false;
   }
   function select(index: number, { local = false, step = 'line', playVoice = true }: CueSelection = {}) {
     if (storyReveal.premiere) storyReveal.hide();
@@ -594,7 +594,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
     select(index, { local: true });
   }
   function move(direction: number) {
-    if (editing) return;
+    if (editing || storyReveal.mirrored) return;
     if (storyReveal.reviewing) { storyReveal.hide(); return; }
     if (storyReveal.open) {
       if (direction > 0) { storyReveal.dismiss(); return; }
@@ -829,6 +829,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
   }
   return {
     showScene, handleArrow, stepDialogue, advance: () => move(1),
+    cardReview: storyReveal.review,
     get slideCopyKey() { return panel.hidden || stage.hidden ? undefined : notes.key; },
     refreshSlideCopy, inlineTarget,
     get inlineEditing() { return editing; },
@@ -875,7 +876,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
           trial.reveal();
           trialRevealed = true;
         }
-        showCueReveal(index);
+        showCueReveal(index, presenter ? () => goToLine(index + 1, step === 'artwork') : undefined, !presenter);
         return;
       }
       const revealed = !custom && scene === 'P1' && cue >= revealedTrialCueOffset;

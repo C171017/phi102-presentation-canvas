@@ -1,4 +1,4 @@
-import { isCue, isSlide, presenterKeyPattern, slideCount, type PresentationCues, type RoomSnapshot } from './live-protocol';
+import { isCue, isSlide, isStoryCardReview, presenterKeyPattern, slideCount, type PresentationCues, type RoomSnapshot, type StoryCardReview } from './live-protocol';
 import type { SchoolRoomDisplay } from './legend-schools';
 import type { SchoolVote } from './school-vote';
 import type { OpeningQuizSnapshot } from './opening-quiz';
@@ -7,6 +7,7 @@ import type { RailPresence } from './slide-progress';
 export const liveMode = import.meta.env.VITE_LIVE_PRESENTATION === '1';
 
 type SlideReport = { type: 'present' | 'view' | 'cue'; slide: number | null; cue?: number };
+type CardReport = { type: 'review'; review: StoryCardReview | null };
 export type RoomOptions = {
   entryOnDemand?: boolean;
   onOpeningQuiz?: (view?: OpeningQuizSnapshot) => void;
@@ -84,7 +85,7 @@ export function createPresentationClient(
   viewport: HTMLElement,
   openSlide: (index: number) => void,
   presenter: boolean,
-  send: (message: SlideReport | SchoolVote) => void,
+  send: (message: SlideReport | CardReport | SchoolVote) => void,
   schools?: SchoolRoomDisplay,
   cues?: PresentationCues,
   { entryOnDemand = false, onOpeningQuiz, onPresence }: RoomOptions = {},
@@ -121,6 +122,15 @@ export function createPresentationClient(
     openSlide(slide);
   }
 
+  function applyReview() {
+    const review = snapshot?.presenterReview;
+    cues?.card?.apply(isStoryCardReview(review) ? review : undefined);
+  }
+
+  function sendReview() {
+    if (snapshot && cues?.card) send({ type: 'review', review: cues.card.read() ?? null });
+  }
+
   function cancelEntry() {
     clearTimeout(entryTimer);
     entryTimer = undefined;
@@ -132,7 +142,10 @@ export function createPresentationClient(
     following = true;
     showAudiencePresence();
     updateQuiz();
-    if (snapshot?.presenterOnline) openRoomSlide(snapshot.presenterSlide, snapshot.presenterCue);
+    if (snapshot?.presenterOnline) {
+      openRoomSlide(snapshot.presenterSlide, snapshot.presenterCue);
+      applyReview();
+    }
     else openRoomSlide(0);
   }
 
@@ -148,6 +161,7 @@ export function createPresentationClient(
     pendingSlide = undefined;
     if (!following) return;
     following = false;
+    cues?.card?.clear();
     showAudiencePresence();
     updateQuiz();
   }
@@ -160,6 +174,7 @@ export function createPresentationClient(
     showAudiencePresence();
     updateQuiz();
     openRoomSlide(snapshot.presenterSlide, snapshot.presenterCue);
+    applyReview();
     viewport.focus({ preventScroll: true });
   }
 
@@ -173,6 +188,7 @@ export function createPresentationClient(
       browse();
     }
   });
+  if (presenter) cues?.card?.subscribe(sendReview);
 
   function showState(state: RoomSnapshot) {
     const previous = snapshot;
@@ -189,6 +205,7 @@ export function createPresentationClient(
     if (entryTimer !== undefined) { finishEntry(); return; }
     if (presenter) {
       if (!previous) {
+        sendReview();
         if (currentSlide === null) openRoomSlide(state.presenterSlide, state.presenterCue);
         else if (currentSlide !== state.presenterSlide) sendView();
         else {
@@ -201,16 +218,19 @@ export function createPresentationClient(
     if (!previous) sendView();
     if (!entered || !following) return;
     if (!state.presenterOnline) {
+      cues?.card?.clear();
       if (!previous && !entryOnDemand && currentSlide === null) openRoomSlide(0);
     } else if (!previous?.presenterOnline || previous.presenterSlide !== state.presenterSlide) {
       openRoomSlide(state.presenterSlide, state.presenterCue);
     } else if (state.presenterCue !== previous.presenterCue && isCue(state.presenterCue)) {
       cues?.apply(state.presenterSlide, state.presenterCue);
     }
+    if (state.presenterOnline && (!previous?.presenterOnline || state.presenterReview !== previous.presenterReview)) applyReview();
   }
 
   function clearState() {
     snapshot = undefined;
+    if (!presenter) cues?.card?.clear();
     updateQuiz();
     schools?.disconnectSchoolVotes();
     onPresence?.();

@@ -147,6 +147,7 @@ const cues: PresentationCues = {
     } else pendingCue = {slide: index, cue};
   },
   subscribe: listener => openingDialogue.onCue(listener),
+  card: openingDialogue.cardReview,
 };
 const slideNavigation = createSlideNavigation(world, showSlideFrame, index => {
   currentIndex = index;

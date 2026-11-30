@@ -121,8 +121,9 @@
   outline: none;
   filter: brightness(1.22) saturate(1.12);
 }
-.story-reveal-footer button:hover { filter: brightness(1.16); }
-.story-reveal-footer button:active { filter: brightness(.87); }
+.story-reveal-footer button:disabled { cursor: default; }
+.story-reveal-footer button:enabled:hover { filter: brightness(1.16); }
+.story-reveal-footer button:enabled:active { filter: brightness(.87); }
 
 .story-reveal.is-review:not(.is-locked) .story-reveal-footer button::before {
   content: '';

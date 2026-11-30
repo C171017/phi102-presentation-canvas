@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { readFile, writeFile, rename, copyFile, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { parseLayout } from './src/layout';
-import { firstPresentationCue, isCue, isSlide, slideCount, type RoomSnapshot } from './src/live-protocol';
+import { firstPresentationCue, isCue, isSlide, isStoryCardReview, slideCount, type RoomSnapshot, type StoryCardReview } from './src/live-protocol';
 import { storyTextStorage } from './scripts/story-text-storage';
 import { localQuizVotes } from './scripts/local-quiz-votes';
 import { localSharedSlides } from './scripts/local-shared-slides';
@@ -123,6 +123,7 @@ function localPresentation(): Plugin {
       let presenter: WebSocketClient | undefined;
       let presenterSlide: number | undefined;
       let presenterCue = 0;
+      let presenterReview: StoryCardReview | undefined;
       let openingPlaying = false;
 
       function broadcast() {
@@ -134,7 +135,7 @@ function localPresentation(): Plugin {
           else counts[slide]++;
         }
         const state: RoomSnapshot = {
-          type: 'state', presenterSlide: presenterSlide ?? 0, presenterCue,
+          type: 'state', presenterSlide: presenterSlide ?? 0, presenterCue, presenterReview,
           presenterOnline: Boolean(presenter), openingPlaying, counts, browsing,
           schools: countSchools(members.values()),
         };
@@ -147,6 +148,7 @@ function localPresentation(): Plugin {
         if (!members.delete(client)) return;
         if (client === presenter) {
           presenter = undefined;
+          presenterReview = undefined;
           openingPlaying = false;
         }
         broadcast();
@@ -163,6 +165,7 @@ function localPresentation(): Plugin {
             if (previous.socket.readyState === 1) previous.send('phi102:preview:superseded');
           }
           presenter = client;
+          presenterReview = undefined;
           openingPlaying = data.openingPlaying === true;
         }
         presenterSlide ??= isSlide(data.slide) ? data.slide : 0;
@@ -184,7 +187,11 @@ function localPresentation(): Plugin {
           broadcast();
           return;
         }
-        if (member?.role === 'presenter' && data?.type === 'cue' && data.slide === presenterSlide && isCue(data.cue)) {
+        if (member?.role === 'presenter' && data?.type === 'review' && (data.review === null || isStoryCardReview(data.review))) {
+          const review = data.review ?? undefined;
+          if (presenterReview === review) return;
+          presenterReview = review;
+        } else if (member?.role === 'presenter' && data?.type === 'cue' && data.slide === presenterSlide && isCue(data.cue)) {
           if (presenterCue === data.cue) return;
           presenterCue = data.cue;
         } else if (member?.role === 'presenter' && data?.type === 'present' && isSlide(data.slide)) {
