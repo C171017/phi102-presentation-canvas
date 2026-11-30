@@ -145,12 +145,13 @@
   inset-inline-end: calc(var(--dialogue-margin) + var(--frame-depth-right) + var(--cue-control-inset));
   inset-block-end: calc(var(--transcript-bottom) + (var(--transcript-height) + var(--frame-depth-bottom) - 1px) / 2);
   translate: 0 50%;
-  display: grid;
+  display: none;
   gap: 2px;
   padding: 4px;
   color: #fff3d9;
   pointer-events: none;
 }
+#presentation-shell:has(#viewport.is-page-focused) .legend-paging { display: grid; }
 .legend-paging button {
   display: grid;
   place-items: center;

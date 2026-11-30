@@ -2895,3 +2895,11 @@ Decision recorded in Pacific time in the [Door World artwork chat](codex://threa
 > There are little flashes between the scene, fix that. And also make sure the dialogue are spoken in the same speed as the other dialogue, because I remember maybe the other one was spoken as 1.3 times speed. If so, whatever that speed is, these dialogue lines should be spoken in that speed as well
 
 Hold each decoded image at full opacity while the next door frame fades in for 120 ms. With reduced motion, switch directly once the image is decoded. Keep the shared 1.3× playback rate and use the media clock for the English highlights.
+
+## 2026-11-29T16:25:00-08:00 · Remove entrance buttons from the deployed canvas
+
+Decision recorded in Pacific time in the [canvas controls chat](codex://threads/01a229d6-584c-7c72-a3be-551bbb7f42e7).
+
+> remove the sotry contorl (entrance button) for the deplyed version , also remove the presentaiton contorl too and as for the arrows for control the slides they should not appear when you are on the cnavas
+
+Hide the Story and Presentation entrance buttons on the deployed site. Show the previous and next cue arrows only when a slide is in focus. Keep the section rail available on the canvas.

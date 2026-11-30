@@ -127,7 +127,7 @@ function showSharedPageCopy() {
     canvasTitle.append(canvasTitleLink);
   }
 }
-const previewControl = publicPreview ? document.createElement('button') : undefined;
+const previewControl = localLivePreview ? document.createElement('button') : undefined;
 let pendingCue: {slide: number; cue: number} | undefined;
 const cues: PresentationCues = {
   read: index => index === currentIndex ? openingDialogue.getCue() : 0,
@@ -164,7 +164,7 @@ viewport.querySelector<HTMLButtonElement>('.before-lecture-scene')!.addEventList
 let connectionsDirty = true;
 const getLayoutView = () => ({ ...target });
 function restoreLayoutView(restored: View) {
-  if (publicPreview) overviewView = { ...restored };
+  if (localLivePreview) overviewView = { ...restored };
   Object.assign(view, restored);
   Object.assign(target, restored);
   connectionsDirty = true;
@@ -632,9 +632,6 @@ if (localDev) {
   });
 } else {
   mountPaperPane();
-  if (liveMode) {
-    void import('./story-reader').then(({ addStoryReader }) => addStoryReader(backdrop));
-  }
 }
 const slideEditor = sharedEditing ? shared : !readOnly && localShared?.snapshot.editable ? localShared : undefined;
 if (slideEditor) {
