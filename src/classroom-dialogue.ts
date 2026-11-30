@@ -97,7 +97,7 @@ if (hingeDebut) revealsByCue.set(hingeDebut.key, hingeReveal);
 type DialogueStep = 'artwork' | 'preview' | 'line';
 type CueSelection = { local?: boolean; step?: DialogueStep; playVoice?: boolean };
 
-export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElement, quizEnabled: boolean, openScene: (id: string) => void, tally?: ReturnType<typeof createLocalQuizVotes>, presenter = false, playOpening?: () => void, sharedCopy?: (key: string) => SlideCopy | undefined, sharedLine?: (key: string) => string | undefined, dialogueStructure?: () => Record<string, DialogueStructure> | undefined) {
+export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElement, quizEnabled: boolean, openScene: (id: string) => void, tally?: ReturnType<typeof createLocalQuizVotes>, presenter = false, playOpening?: () => void, sharedCopy?: (key: string) => SlideCopy | undefined, sharedLine?: (key: string) => string | undefined, dialogueStructure?: () => Record<string, DialogueStructure> | undefined, tallyEnabled = () => true) {
   const stage = document.createElement('div');
   stage.className = 'classroom-stage';
   stage.hidden = true;
@@ -380,7 +380,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
   }
   async function submitAnswer(answer: QuizChoice) {
     if (!quizEnabled || active !== questionIndex) return;
-    if (!tally) { finishQuestion(); return; }
+    if (!tally || !tallyEnabled()) { finishQuestion(); return; }
     const questionVisit = visit;
     answerButtons.forEach(button => { button.disabled = true; });
     try {
@@ -406,7 +406,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
     resultLabel.textContent = total ? `${outcome} · ${total} ${total === 1 ? 'vote' : 'votes'}` : 'No audience votes yet';
   }
   async function refreshResults() {
-    if (!tally || choices.dataset.mode !== 'results') return;
+    if (!tally || !tallyEnabled() || choices.dataset.mode !== 'results') return;
     if (roomQuiz) { paintResults(roomQuiz.counts); return; }
     const read = ++latestRead;
     try {
@@ -520,7 +520,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
       announcement.textContent += ' Choose B or 13 within ten seconds.';
       quizTimer = window.setTimeout(finishQuestion, remaining);
     }
-    if (tally && line.scene === openingClassroomScene && (index === quizResultsIndex() || (presenter && index === questionIndex))) {
+    if (tally && tallyEnabled() && line.scene === openingClassroomScene && (index === quizResultsIndex() || (presenter && index === questionIndex))) {
       choices.dataset.mode = 'results';
       choices.setAttribute('aria-label', 'Audience vote distribution');
       choices.hidden = false;
@@ -537,7 +537,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
     }
   }
   function skipSilentText(index: number, direction: number) {
-    while (script[index]?.silent && (script[index].phase === 'reveal' || (script[index].phase === 'result' && !tally))) index += direction;
+    while (script[index]?.silent && (script[index].phase === 'reveal' || (script[index].phase === 'result' && (!tally || !tallyEnabled())))) index += direction;
     return index;
   }
   function goToLine(index: number, leavingPhoto = false) {

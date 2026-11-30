@@ -58,7 +58,7 @@ Select the gold tab on the right of the canvas in Audience or Presenter mode to 
 
 ## Live presentation
 
-Open https://phi102.c171017.com/ to explore the map at your own pace. Select **Presentation** above the progress rail to start at the first slide, hover over a section in the progress rail to reveal its slides and click a slide to jump to it, and select **Back to map** to return to the overview.
+Open https://phi102.c171017.com/ to explore the map. On the first visit, the camera moves from the map to the B/13 tiles and shows a brief pointer cue. The browser remembers the visit in site storage. Select the tiles to start at the first slide or follow the active presenter. Use the progress rail to jump to a slide, or press **Home** to return to the map.
 
 The 1080p opening plays after the classroom introduction. The web MP4 uses H.264 and the original AAC soundtrack, with its index at the start for streaming. When replacing it, use a versioned filename under `public/media/`, keep it under Cloudflare's 25 MiB asset limit, and update the path and exact byte count in `src/opening-media.json` so the Worker can serve correct byte ranges.
 
@@ -66,7 +66,7 @@ For presentation day, deploy with `VITE_PRESENTATION_DAY=1 npm run deploy`. The 
 
 To present, open the private URL saved in `~/.config/phi102-presentation/presenter-url.txt`. The URL fragment contains the presenter key, so share the root URL with the audience. The latest presenter connection takes over slide control. The server remembers the shared slide when the presenter disconnects.
 
-On `npm run dev` at `http://127.0.0.1:5182/`, choose **Live Preview** to try the self-guided public experience. Keep one tab in **Presenter** and another in **Audience** to test slide following and viewer counts in the local room. Choose **Editor** to move or resize content.
+On `npm run dev` at `http://127.0.0.1:5182/`, choose **Live Preview** to try the public experience, including joining an active **Presenter** from the tiles. Choose **Audience** to join the local room directly or **Editor** to move or resize content.
 
 Run `npm run build:live` to build the public canvas. To test the actual classroom backend on localhost, set a separate random 64-character lowercase hexadecimal `PRESENTER_KEY` in `.dev.vars` and run `VITE_PRESENTATION_DAY=1 npm run dev:live`. Open `http://localhost:5192/` as a viewer or append `#presenter=<local-key>` to present.
 

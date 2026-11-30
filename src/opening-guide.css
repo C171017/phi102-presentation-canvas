@@ -1,0 +1,53 @@
+.presentation-entry {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.presentation-entry:focus-visible { outline: 3px solid #315d56; outline-offset: 4px; }
+.is-page-focused .presentation-entry { display: none; }
+
+.presentation-entry-cue {
+  position: absolute;
+  top: 53%;
+  left: 54%;
+  width: 26px;
+  height: 32px;
+  pointer-events: none;
+}
+.presentation-entry-cue::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid #fff5d9;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #564022;
+  transform: translate(-50%, -50%);
+}
+.presentation-entry-cue::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #30271f;
+  clip-path: polygon(0 0, 94% 56%, 59% 61%, 76% 89%, 59% 100%, 42% 72%, 14% 93%);
+  box-shadow: inset 0 0 0 3px #fdf2d7;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .presentation-entry-cue::before { animation: presentation-entry-ripple 1.3s ease-out 3; }
+  .presentation-entry-cue::after { animation: presentation-entry-click 1.3s ease-in-out 3; }
+}
+@keyframes presentation-entry-ripple {
+  0%, 34% { opacity: 0; transform: translate(-50%, -50%) scale(.35); }
+  38% { opacity: 1; }
+  76%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.8); }
+}
+@keyframes presentation-entry-click {
+  0%, 100% { transform: translate(9px, 11px); }
+  36%, 68% { transform: translate(-2px, -2px); }
+  43% { transform: translate(-1px, -1px) scale(.92); }
+}

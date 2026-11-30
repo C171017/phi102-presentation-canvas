@@ -13,6 +13,7 @@ import { createPageExit } from './page-exit';
 import { legendById, slides } from './slide-content';
 import { addLegendAnchors } from './ink-ocean-entries';
 import { createClassroomDialogue } from './classroom-dialogue';
+import { createOpeningGuide } from './opening-guide';
 import { createOpeningVideo } from './opening-video';
 import openingMedia from './opening-media.json';
 import type { PresentationCues } from './live-protocol';
@@ -47,7 +48,9 @@ const updateSectionWashes = createSectionWashes(world);
 const disposeRegressAnimations = initializeRegressAnimations();
 const view: View = { x: 0, y: 0, zoom: 1 };
 const target: View = { ...view };
-let reportSlide: ((index: number) => void) | undefined;
+type RoomConnection = Pick<ReturnType<typeof connectPresentation>, 'reportSlide' | 'enter' | 'cancelEntry' | 'isFollowingPresenter'>;
+let room: RoomConnection | undefined;
+let localEntryRoom: Promise<RoomConnection> | undefined;
 let paperPane: ReturnType<typeof createPaperPane> | undefined;
 let pendingReference: OpenPaperReference | undefined;
 backdrop.addEventListener(OpenPaperReference.type, event => {
@@ -74,6 +77,7 @@ let openingLayoutReady = !playsOpeningCamera;
 let openingFrame: 'overview' | 'contextualism' | undefined = playsOpeningCamera ? 'overview' : undefined;
 let openingFrames: ReturnType<typeof openingCanvasFrames> | undefined;
 let openingTimer: number | undefined;
+let showOpeningCue = false;
 const role = hostedPresenter ? 'presenter' : hostedRoom ? 'audience'
   : localLivePreview ? 'live-preview' : previewRole ?? 'editor';
 declare const __LOCAL_OPENING_VIDEO__: string;
@@ -94,8 +98,10 @@ const openingVideo = liveMode || localLivePreview || localOpening
   : undefined;
 const sharedCopy = (key: string) => slideDocument()?.copy[key];
 const openingDialogue = createClassroomDialogue(backdrop, navigation, quizEnabled, openScene,
-  !publicPreview && (localDev || hostedRoom) ? createLocalQuizVotes(role === 'audience', hostedRoom) : undefined,
-  role === 'presenter', openingVideo?.play, sharedCopy, key => slideDocument()?.dialogue?.[key], () => slideDocument()?.dialogueStructure);
+  (playsOpeningCamera || (!publicPreview && (localDev || hostedRoom)))
+    ? createLocalQuizVotes(role === 'audience' || playsOpeningCamera, liveMode) : undefined,
+  role === 'presenter', openingVideo?.play, sharedCopy, key => slideDocument()?.dialogue?.[key],
+  () => slideDocument()?.dialogueStructure, () => !playsOpeningCamera || Boolean(room?.isFollowingPresenter()));
 let currentIndex = -1;
 let overviewView: View = { ...view };
 const sharedPageCopy = createPaperMiniSlide(key => {
@@ -158,8 +164,15 @@ const slideNavigation = createSlideNavigation(world, showSlideFrame, index => {
   if (pendingCue?.slide === index) cues.apply(index, pendingCue.cue);
   pendingCue = undefined;
   paperPane?.update(index);
-  reportSlide?.(index);
+  room?.reportSlide(index);
 });
+const openingGuide = playsOpeningCamera ? createOpeningGuide(document.getElementById('state-red')!, () => {
+  stopOpeningCamera();
+  viewport.focus({ preventScroll: true });
+  if (room) room.enter();
+  else if (localEntryRoom) void localEntryRoom.then(connection => connection.enter(), () => slideNavigation.open(0));
+  else slideNavigation.open(0);
+}) : undefined;
 viewport.classList.toggle('canvas-editable', !readOnly);
 viewport.classList.toggle('public-preview', publicPreview);
 viewport.querySelector<HTMLButtonElement>('.before-lecture-scene')!.addEventListener('click', () => {
@@ -219,12 +232,15 @@ function animateTo(next: Partial<View>, duration: number, onCanvas = false, open
 function stopOpeningCamera() {
   openingFrame = undefined;
   window.clearTimeout(openingTimer);
+  showOpeningCue = false;
+  openingGuide?.dismiss();
   if (tween?.opening) {
     tween = undefined;
     Object.assign(target, view);
   }
 }
 function goTo(next: Partial<View>, duration = 550) {
+  room?.cancelEntry();
   stopOpeningCamera();
   pageExit.reset();
   if (!animateTo(next, duration, true)) return;
@@ -232,6 +248,7 @@ function goTo(next: Partial<View>, duration = 550) {
   layout.schedule();
 }
 function showSlideFrame(next: View, animate: boolean) {
+  room?.cancelEntry();
   stopOpeningCamera();
   pageExit.reset();
   if (animate && !reducedMotion.matches && animateTo(next, 420)) {
@@ -245,6 +262,7 @@ function showSlideFrame(next: View, animate: boolean) {
   layout.schedule();
 }
 function interruptCamera() {
+  room?.cancelEntry();
   stopOpeningCamera();
   tween = undefined;
   slideNavigation.cancelOpening();
@@ -291,13 +309,22 @@ function render() {
     }
   }
   if (settled && openingFrame && openingFrames) {
+    if (openingFrame === 'overview' && openingTimer === undefined && !document.hidden) {
+      if (openingGuide?.beginVisit()) {
+        showOpeningCue = true;
+        openingTimer = window.setTimeout(() => {
+          openingFrame = 'contextualism';
+          animateTo(openingFrames!.contextualism, 3600, true, true);
+        }, 1700);
+      } else {
+        openingFrame = 'contextualism';
+      }
+    }
     Object.assign(view, openingFrames[openingFrame]);
     Object.assign(target, view);
-    if (openingFrame === 'overview' && openingTimer === undefined && !document.hidden) {
-      openingTimer = window.setTimeout(() => {
-        openingFrame = 'contextualism';
-        animateTo(openingFrames!.contextualism, 3600, true, true);
-      }, 1700);
+    if (openingFrame === 'contextualism' && showOpeningCue && !document.hidden) {
+      showOpeningCue = false;
+      openingGuide?.show();
     }
   }
   const onCanvas = slideNavigation.isOnCanvas();
@@ -616,6 +643,9 @@ const presentation = {
 declare global { interface Window { presentation: typeof presentation } }
 window.presentation = presentation;
 if (playsOpeningCamera) {
+  if (liveMode) room = connectPresentation(viewport, slideNavigation.open, undefined, cues, {
+    entryOnDemand: true, onOpeningQuiz: openingDialogue.updateOpeningQuiz,
+  });
   document.addEventListener('visibilitychange', wake);
   void layout.ready.then(() => {
     openingLayoutReady = true;
@@ -645,7 +675,9 @@ if (previewControl) {
 if (hostedRoom) {
   void layout.ready.then(() => {
     requestAnimationFrame(() => {
-      reportSlide = connectPresentation(viewport, slideNavigation.open, undefined, cues, openingDialogue.updateOpeningQuiz);
+      room = connectPresentation(viewport, slideNavigation.open, undefined, cues, {
+        onOpeningQuiz: openingDialogue.updateOpeningQuiz,
+      });
       invalidateConnections();
     });
   });
@@ -662,7 +694,12 @@ function mountPaperPane(rolePicker?: HTMLElement) {
   });
 }
 if (localDev) {
-  void import('./dev-presentation').then(({ addDevRolePicker, connectDevPresentation }) => {
+  const devPresentation = import('./dev-presentation');
+  if (localLivePreview) localEntryRoom = devPresentation.then(({ connectDevPresentation }) => {
+    room = connectDevPresentation(viewport, slideNavigation.open, 'audience', openingVideo, undefined, cues, true);
+    return room;
+  });
+  void devPresentation.then(({ addDevRolePicker, connectDevPresentation }) => {
     const rolePicker = addDevRolePicker(backdrop, role, onHostMac);
     if (role === 'editor') {
       void import('./dev-paper').then(({ createPaperPane }) => {
@@ -674,7 +711,7 @@ if (localDev) {
     if (!previewRole) return;
     void layout.ready.then(() => {
       requestAnimationFrame(() => {
-        reportSlide = connectDevPresentation(viewport, slideNavigation.open, previewRole, openingVideo, undefined, cues);
+        room = connectDevPresentation(viewport, slideNavigation.open, previewRole, openingVideo, undefined, cues);
       });
     });
   });
