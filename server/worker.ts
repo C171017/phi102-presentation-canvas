@@ -113,7 +113,7 @@ export class PresentationRoom extends DurableObject<Env> {
       server.send(JSON.stringify({ type: 'rejected', code: candidate ? 4003 : 4008 }));
       server.close(candidate ? 4003 : 4008);
     } else {
-      server.serializeAttachment({ presenter, slide: this.slide } satisfies Member);
+      server.serializeAttachment({ presenter, slide: presenter ? this.slide : null } satisfies Member);
       if (presenter) {
         // Keep one authoritative presenter when the private link is reopened.
         for (const previous of this.ctx.getWebSockets()) {

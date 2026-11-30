@@ -10,7 +10,7 @@ Install Node.js 24 or newer, then run `npm ci` and `npm run dev`. Open `http://1
 
 ## Controls
 
-- Left and Right move between slides. Click any bottom segment to jump to its slide. Up and Down pan vertically, and Shift-Left and Shift-Right pan horizontally when the canvas has focus.
+- Left and Up go back. Right and Down advance through slides and dialogue, even while the paper has focus. Hold Shift and use the arrow keys to pan when the canvas has focus.
 - Two-finger trackpad scrolling: pan. Drag empty space to box-select multiple objects; Shift-drag adds to the selection.
 - Drag a text block or image to move it, or drag any selected object to move the entire selection. Shift-click adds/removes objects. Hover or focus an item and drag its bottom-right square to resize it proportionally. The handle also supports arrow keys (Shift for larger steps).
 - The three aims connect to Flexible Foundationalism with arrows that follow movement and resizing.
@@ -49,7 +49,7 @@ Append positioned HTML to `window.presentation.world`. Its origin is the viewpor
 
 Select the gold tab on the right of the canvas in Audience or Presenter mode to read the full chapter alongside the current slide. The pane starts open in the editor and closed in the live presentation. It remembers its visibility and width in your browser.
 
-- The pane scrolls to the passage for each slide and supports independent scrolling. Drag its left edge to resize or collapse it, or focus the edge and use the arrow keys. Press **P** to toggle the pane.
+- Scroll the paper with a trackpad, mouse wheel, or Page Up and Page Down while the paper has focus. Drag its left edge to resize or collapse it. Press **P** to toggle the pane.
 - Click a blue-underlined term or activate it with **Enter** or **Space** to open its definition. Click the term again, click outside the definition, or press **Escape** to close it. The entries and their search phrases live in `src/paper-glossary-data.json`.
 - In the local Editor, press **⌘B** to toggle manual highlights, drag across the printed text to save a mark, and press **⌘Z** in highlight mode to undo the latest mark.
 - Run `npm run paper:pages` on macOS with `cwebp` installed to regenerate the page images, passage and glossary coordinates, and the local Editor’s word coordinates.
@@ -62,7 +62,7 @@ Open https://phi102.c171017.com/ to explore the map. On the first visit, the cam
 
 The 1080p opening plays after the classroom introduction. The web MP4 uses H.264 and the original AAC soundtrack, with its index at the start for streaming. When replacing it, use a versioned filename under `public/media/`, keep it under Cloudflare's 25 MiB asset limit, and update the path and exact byte count in `src/opening-media.json` so the Worker can serve correct byte ranges.
 
-For presentation day, deploy with `VITE_PRESENTATION_DAY=1 npm run deploy`. The public URL then joins the audience automatically. The progress rail shows connected viewers by slide, and a gold underline marks the presenter’s slide. Audience members can browse and select **Follow presenter** to return to the shared slide. Run `npm run deploy` with the flag unset to restore the self-guided preview.
+For presentation day, deploy with `VITE_PRESENTATION_DAY=1 npm run deploy`. The public URL then joins the audience automatically. Viewers follow the presenter’s slide and dialogue until they navigate on their own. Select **Follow presenter** above the scene to rejoin at the current cue. The rail marks the presenter’s location and shows audience counts by section and slide in Presenter view. Run `npm run deploy` with the flag unset to restore the self-guided preview.
 
 To present, open the private URL saved in `~/.config/phi102-presentation/presenter-url.txt`. The URL fragment contains the presenter key, so share the root URL with the audience. The latest presenter connection takes over slide control. The server remembers the shared slide when the presenter disconnects.
 

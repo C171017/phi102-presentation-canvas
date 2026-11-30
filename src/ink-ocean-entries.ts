@@ -19,7 +19,6 @@ const anchorSlots: Record<string, number> = {
   'P2-4': 26,
   'P2-5': 27,
   'P2-6': 28,
-  'P2-7': 29,
 };
 
 // Story slides without a canvas illustration still need a camera target.

@@ -126,10 +126,6 @@ export const slidePaperLinks: Record<string, SlidePaperLinks> = {
     title: speakersInquiry,
     inline: [beside('asking about a color', colour), beside('serves as a hinge', varyingHinges)],
   },
-  'P2-7': {
-    title: cite('Sensitive invariantism about foundations', 'hinge-sensitive-invariantism'),
-    inline: [beside('their inquiry requires it', subjectsHinges)],
-  },
   'dilemma-heading': { title: cite('The foundationalist’s dilemma', 'the-foundationalists-dilemma') },
   'undoubted-heading': { title: undoubted },
   'route-social-heading': { title: cite('Justification as an activity', 'justification-as-an-activity') },

@@ -1,4 +1,4 @@
-import { createPresentationClient } from './live-presentation';
+import { createPresentationClient, type RoomOptions } from './live-presentation';
 import { isSlide, type PresentationCues, type RoomSnapshot } from './live-protocol';
 import type { SchoolRoomDisplay } from './legend-schools';
 import './dev-presentation.css';
@@ -42,7 +42,7 @@ export function addDevRolePicker(shell: HTMLElement, role: DevRole, canSwitchRol
 }
 
 export function connectDevPresentation(viewport: HTMLElement, openSlide: (index: number) => void, role: PreviewRole,
-  openingVideo?: { isOpen(): boolean; close(): void }, schools?: SchoolRoomDisplay, cues?: PresentationCues, entryOnDemand = false) {
+  openingVideo?: { isOpen(): boolean; close(): void }, schools?: SchoolRoomDisplay, cues?: PresentationCues, options: RoomOptions = {}) {
   const hot = import.meta.hot!;
   const blackout = role === 'audience' ? document.createElement('dialog') : undefined;
   if (blackout) {
@@ -53,10 +53,8 @@ export function connectDevPresentation(viewport: HTMLElement, openSlide: (index:
     viewport.parentElement!.append(blackout);
   }
   const client = createPresentationClient(viewport, openSlide, role === 'presenter',
-    message => hot.send('phi102:preview:report', message), schools, cues, { entryOnDemand });
-  let requested = !entryOnDemand;
+    message => hot.send('phi102:preview:report', message), schools, cues, options);
   function join() {
-    if (!requested) return;
     const buttons = Array.from(document.querySelectorAll('#slide-progress button[data-slide]'));
     const slide = buttons.findIndex(button => button.hasAttribute('aria-current'));
     hot.send('phi102:preview:join', { role, slide: isSlide(slide) ? slide : 0, openingPlaying: openingVideo?.isOpen() });
@@ -68,7 +66,7 @@ export function connectDevPresentation(viewport: HTMLElement, openSlide: (index:
   hot.on('phi102:preview:state', (state: RoomSnapshot) => {
     client.showState(state);
     if (!blackout) return;
-    const showBlackout = state.openingPlaying && (!entryOnDemand || client.isFollowingPresenter());
+    const showBlackout = state.openingPlaying && client.isFollowingPresenter();
     if (showBlackout && !blackout.open) blackout.showModal();
     else if (!showBlackout && blackout.open) blackout.close();
   });
@@ -81,13 +79,5 @@ export function connectDevPresentation(viewport: HTMLElement, openSlide: (index:
     clearState();
   });
   join();
-  return {
-    ...client,
-    enter() {
-      client.enter();
-      if (requested) return;
-      requested = true;
-      join();
-    },
-  };
+  return client;
 }

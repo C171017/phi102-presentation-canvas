@@ -73,7 +73,7 @@ export function createPaperMiniSlide(sharedCopy?: (key: string) => SlideCopy | u
   element.tabIndex = 0;
   element.addEventListener('wheel', event => event.stopPropagation(), { passive: true });
   element.addEventListener('keydown', event => {
-    if (element.scrollHeight > element.clientHeight && ['ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(event.key)) {
+    if (element.scrollHeight > element.clientHeight && ['PageUp', 'PageDown', 'Home', 'End'].includes(event.key)) {
       event.stopPropagation();
     }
   });

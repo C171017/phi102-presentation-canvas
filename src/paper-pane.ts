@@ -15,8 +15,8 @@ const PREFS_KEY = 'phi102-dev-paper-v1';
 const EDGE = 14; // gap between the pane and the window edge, matching the CSS
 const MIN_WIDTH = 320;
 const READING_LINE = 0.18; // where in the pane a slide's passage is placed, from the top
-// Keys the canvas uses for slides, panning and zoom. Inside the pane they scroll the paper instead.
-const CANVAS_KEYS = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' ', 'PageUp', 'PageDown', 'Home', '+', '=', '-', '_', '0', 'f', 'F']);
+// Keep reading shortcuts local and let the presentation handle the arrow keys.
+const PAPER_KEYS = new Set([' ', 'PageUp', 'PageDown', 'Home', '+', '=', '-', '_', '0', 'f', 'F']);
 
 type Page = { file: string; width: number; height: number; printed: string };
 type Anchor = PaperAnchor;
@@ -118,7 +118,6 @@ export function createPaperPane(shell: HTMLElement, { initiallyOpen, rolePicker,
   pane.setAttribute('aria-label', 'Original paper');
 
   const resizer = element('div', 'paper-resizer');
-  resizer.tabIndex = 0;
   resizer.setAttribute('aria-controls', 'paper-pages');
 
   const collapse = element('button', 'paper-collapse', '›');
@@ -196,6 +195,7 @@ export function createPaperPane(shell: HTMLElement, { initiallyOpen, rolePicker,
     const { open } = prefs;
     pane.classList.toggle('is-collapsed', !open);
     collapse.hidden = !open;
+    resizer.tabIndex = open ? -1 : 0;
     resizer.setAttribute('role', open ? 'separator' : 'button');
     resizer.setAttribute('aria-label', open ? 'Resize the paper pane' : 'Show the original paper');
     resizer.title = open ? 'Drag to resize. Drag past the minimum to collapse.' : 'Drag left or click to open the original paper (P)';
@@ -484,7 +484,7 @@ export function createPaperPane(shell: HTMLElement, { initiallyOpen, rolePicker,
   new ResizeObserver(updatePassageCue).observe(scroll);
 
   pane.addEventListener('keydown', event => {
-    if (!event.metaKey && !event.ctrlKey && !event.altKey && CANVAS_KEYS.has(event.key)) event.stopPropagation();
+    if (!event.metaKey && !event.ctrlKey && !event.altKey && PAPER_KEYS.has(event.key)) event.stopPropagation();
   });
   // Pinching over the pane must not zoom the whole browser page.
   pane.addEventListener('wheel', event => { if (event.ctrlKey) event.preventDefault(); }, { passive: false });

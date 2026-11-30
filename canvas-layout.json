@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "savedAt": "2026-11-30T03:21:39.809Z",
+  "savedAt": "2026-11-30T21:31:45.259Z",
   "view": {
-    "x": -5591.485455452128,
-    "y": -2340.3815866023933,
+    "x": -2464.7750997340427,
+    "y": -1176.422134724069,
     "zoom": 2.35
   },
   "items": {
@@ -13,23 +13,23 @@
       "scale": 1
     },
     "aim-motivations": {
-      "x": -4019.46,
-      "y": -110.779,
+      "x": -2028.95,
+      "y": -941,
       "scale": 1
     },
     "aim-versions": {
-      "x": -931,
-      "y": -1040.64,
+      "x": 387,
+      "y": -1122.66,
       "scale": 1
     },
     "aim-applications": {
-      "x": 5758.96,
-      "y": -110.779,
+      "x": 838,
+      "y": -45.5693,
       "scale": 1
     },
     "foundation-left": {
-      "x": -927,
-      "y": 81.9485,
+      "x": -927.35,
+      "y": 81.5694,
       "scale": 1
     },
     "foundation-right": {
@@ -38,13 +38,13 @@
       "scale": 1
     },
     "contemporary-heading": {
-      "x": -934.574,
-      "y": 747.227,
+      "x": -883.462,
+      "y": 803,
       "scale": 1
     },
     "state-red": {
-      "x": -927,
-      "y": 472.341,
+      "x": -878.199,
+      "y": 546.242,
       "scale": 1
     },
     "state-blue": {
@@ -53,178 +53,178 @@
       "scale": 1
     },
     "regress-problem": {
-      "x": -4019.46,
-      "y": -2585.2,
+      "x": -2037.12,
+      "y": -2430.4,
       "scale": 1
     },
     "regress-skepticism": {
-      "x": -5302.81,
-      "y": -2585.2,
+      "x": -2887.12,
+      "y": -2770.4,
       "scale": 1
     },
     "regress-infinitism": {
-      "x": -5019.46,
-      "y": -3495,
+      "x": -2214.12,
+      "y": -3188.4,
       "scale": 1
     },
     "regress-coherentism": {
-      "x": -4019.46,
-      "y": -3690,
+      "x": -1618.12,
+      "y": -3198.4,
       "scale": 1
     },
     "regress-foundationalism": {
-      "x": -3019.46,
-      "y": -3495,
+      "x": -1021.12,
+      "y": -2300.4,
       "scale": 1
     },
     "dilemma-heading": {
-      "x": -1364.33,
-      "y": -6973,
+      "x": 1880,
+      "y": -2260.57,
       "scale": 1
     },
     "dilemma-cartesian": {
-      "x": -1668.33,
-      "y": -7282,
+      "x": 1631.39,
+      "y": -1984.03,
       "scale": 1
     },
     "dilemma-moderate": {
-      "x": -1100,
-      "y": -7282,
+      "x": 2088.66,
+      "y": -1934.1,
       "scale": 1
     },
     "undoubted-heading": {
-      "x": 1260.46,
-      "y": -6973,
+      "x": 2844.1,
+      "y": -2258.76,
       "scale": 1
     },
     "undoubted-logic": {
-      "x": -3147.56,
-      "y": -7245,
+      "x": 2614.38,
+      "y": -1984,
       "scale": 1
     },
     "undoubted-standards": {
-      "x": -3626.56,
-      "y": -7234,
+      "x": 3079.09,
+      "y": -1979.72,
       "scale": 1
     },
     "route-social-heading": {
-      "x": -194.564,
-      "y": -5546.22,
+      "x": 5350,
+      "y": -2856,
       "scale": 1
     },
     "route-social-scene": {
-      "x": -194.564,
-      "y": -5269.22,
+      "x": 5180,
+      "y": -2543,
       "scale": 1
     },
     "route-social-worry": {
-      "x": 470.062,
-      "y": -8574.27,
+      "x": 5650,
+      "y": -2543,
       "scale": 1
     },
     "route-hinges-heading": {
-      "x": 1260.46,
-      "y": -5546.22,
+      "x": 5350,
+      "y": -2096,
       "scale": 1
     },
     "route-hinges-door": {
-      "x": 1260,
-      "y": -5268.94,
+      "x": 5170,
+      "y": -1783,
       "scale": 1
     },
     "route-hinges-swap": {
-      "x": -729.789,
-      "y": -6025.19,
+      "x": 5640,
+      "y": -1783,
       "scale": 1
     },
     "route-knowledge-heading": {
-      "x": 2980.42,
-      "y": -5551.3,
+      "x": 5350,
+      "y": -1336,
       "scale": 1
     },
     "route-knowledge-scene": {
-      "x": 2952.22,
-      "y": -5243.11,
+      "x": 5350,
+      "y": -1023,
       "scale": 1
     },
     "versions-map-heading": {
-      "x": 2074.67,
-      "y": -1040.64,
+      "x": 1834.13,
+      "y": -1232.64,
       "scale": 1
     },
     "versions-map-scene": {
-      "x": 1958.34,
-      "y": -2189.62,
+      "x": 1945.13,
+      "y": -822.639,
       "scale": 1
     },
     "si-heading": {
-      "x": 502.041,
-      "y": -4083,
+      "x": 2884.13,
+      "y": -1232.64,
       "scale": 1
     },
     "si-scene": {
-      "x": 751.041,
-      "y": -4402,
+      "x": 2714.13,
+      "y": -919.639,
       "scale": 1
     },
     "si-worry": {
-      "x": 246.041,
-      "y": -4335,
+      "x": 3184.13,
+      "y": -919.639,
       "scale": 1
     },
     "ctx-heading": {
-      "x": 2436.04,
-      "y": -2826,
+      "x": 3950,
+      "y": -496,
       "scale": 1
     },
     "ctx-evidence": {
-      "x": 2413.04,
-      "y": -2405,
+      "x": 3770,
+      "y": -183,
       "scale": 1
     },
     "ctx-criticism": {
-      "x": 2883.04,
-      "y": -2405,
+      "x": 4240,
+      "y": -183,
       "scale": 1
     },
     "disagree-heading": {
-      "x": 3677.04,
-      "y": -2844,
+      "x": 5000,
+      "y": -496,
       "scale": 1
     },
     "disagree-scene": {
-      "x": 3566.04,
-      "y": -2335,
+      "x": 4917.58,
+      "y": -168,
       "scale": 1
     },
     "disagree-exits": {
-      "x": 4009.04,
-      "y": -2404,
+      "x": 5366.24,
+      "y": -181.801,
       "scale": 1
     },
     "access-heading": {
-      "x": 5758.96,
-      "y": -2554,
+      "x": 1850,
+      "y": 344,
       "scale": 1
     },
     "access-principle": {
-      "x": 5699.96,
-      "y": -3247,
+      "x": 1615,
+      "y": 657,
       "scale": 1
     },
     "access-doubt": {
-      "x": 5677.96,
-      "y": -2768,
+      "x": 2085,
+      "y": 657,
       "scale": 1
     },
     "home-heading": {
-      "x": 6688.96,
-      "y": -3363,
+      "x": 2900,
+      "y": 344,
       "scale": 1
     },
     "home-weather": {
-      "x": 6676.96,
-      "y": -3170,
+      "x": 2665,
+      "y": 657,
       "scale": 1
     },
     "home-cartesian": {
@@ -233,13 +233,13 @@
       "scale": 1
     },
     "mobile-heading": {
-      "x": 7789.96,
-      "y": -4131,
+      "x": 3950,
+      "y": 344,
       "scale": 1
     },
     "mobile-scene": {
-      "x": 7813,
-      "y": -3790.49,
+      "x": 3950,
+      "y": 667,
       "scale": 1
     },
     "conclusion-heading": {
@@ -257,116 +257,6 @@
       "y": 657,
       "scale": 1
     },
-    "hinges-si-heading": {
-      "x": 1061.04,
-      "y": -3536,
-      "scale": 1
-    },
-    "hinges-si-scene": {
-      "x": 1061.04,
-      "y": -3238,
-      "scale": 1
-    },
-    "hinges-ctx-heading": {
-      "x": 2534.04,
-      "y": -3386,
-      "scale": 1
-    },
-    "hinges-ctx-scene": {
-      "x": 3501.04,
-      "y": -3238,
-      "scale": 1
-    },
-    "route-social-consensus": {
-      "x": 60.579,
-      "y": -5286.98,
-      "scale": 1
-    },
-    "undoubted-crystal": {
-      "x": 1111.67,
-      "y": -7280.57,
-      "scale": 1
-    },
-    "pairings-heading": {
-      "x": 2074.67,
-      "y": -4005.51,
-      "scale": 1
-    },
-    "pairing-social-simone": {
-      "x": -563.053,
-      "y": -3675,
-      "scale": 1
-    },
-    "pairing-social-cole": {
-      "x": 574.509,
-      "y": -3680.7,
-      "scale": 1
-    },
-    "pairing-hinges-simone": {
-      "x": 1010.17,
-      "y": -3675.51,
-      "scale": 1
-    },
-    "pairing-hinges-cole": {
-      "x": 1505.17,
-      "y": -3675.51,
-      "scale": 1
-    },
-    "pairing-knowledge-simone": {
-      "x": 3121.17,
-      "y": -3675.51,
-      "scale": 1
-    },
-    "pairing-knowledge-cole": {
-      "x": 3527.17,
-      "y": -3675.51,
-      "scale": 1
-    },
-    "pairing-knowledge-rae": {
-      "x": 3945.17,
-      "y": -3675.51,
-      "scale": 1
-    },
-    "pairing-knowledge-echo": {
-      "x": 4365.67,
-      "y": -3675.51,
-      "scale": 1
-    },
-    "pairing-belief": {
-      "x": 2634.67,
-      "y": -3675.51,
-      "scale": 1
-    },
-    "cast-cole": {
-      "x": 1618.15,
-      "y": -2562.31,
-      "scale": 1
-    },
-    "cast-simone": {
-      "x": 174.722,
-      "y": -2526.53,
-      "scale": 1
-    },
-    "cast-rae": {
-      "x": 2951.44,
-      "y": -2567.56,
-      "scale": 1
-    },
-    "cast-echo": {
-      "x": 3802.42,
-      "y": -2489.09,
-      "scale": 1
-    },
-    "route-knowledge-evan": {
-      "x": 3130.96,
-      "y": -5206,
-      "scale": 1
-    },
-    "cast-quibble": {
-      "x": -3597.33,
-      "y": -2572.76,
-      "scale": 1
-    },
     "unitrans-arrival": {
       "x": -1570,
       "y": 1340,
@@ -377,46 +267,81 @@
       "y": 1040,
       "scale": 1
     },
-    "ink-ocean-op": {
-      "x": -7150,
-      "y": -2900,
+    "undoubted-crystal": {
+      "x": 2846.74,
+      "y": -1981.86,
       "scale": 1
     },
-    "L2": {
-      "x": -6835,
-      "y": -2900,
+    "cast-cole": {
+      "x": 1610.13,
+      "y": -822.639,
       "scale": 1
     },
-    "L3": {
-      "x": -6520,
-      "y": -2900,
+    "cast-simone": {
+      "x": 1840.13,
+      "y": -822.639,
       "scale": 1
     },
-    "L4": {
-      "x": -6205,
-      "y": -2900,
+    "cast-rae": {
+      "x": 2070.13,
+      "y": -822.639,
       "scale": 1
     },
-    "L4-quiz": {
-      "x": -7150,
-      "y": -2670,
+    "cast-echo": {
+      "x": 2280.13,
+      "y": -705.139,
       "scale": 1
     },
-    "L5b": {
-      "x": -6835,
-      "y": -2670,
+    "pairings-heading": {
+      "x": 2253.5,
+      "y": -3390,
       "scale": 1
     },
-    "L6": {
-      "x": -6520,
-      "y": -2670,
+    "pairing-social-simone": {
+      "x": 133.5,
+      "y": -3060,
       "scale": 1
     },
-    "L6-battle": {
-      "x": -6205,
-      "y": -2670,
+    "pairing-social-cole": {
+      "x": 871,
+      "y": -3060,
+      "scale": 1
+    },
+    "pairing-hinges-simone": {
+      "x": 1615,
+      "y": -3060,
+      "scale": 1
+    },
+    "pairing-hinges-cole": {
+      "x": 2110,
+      "y": -3060,
+      "scale": 1
+    },
+    "pairing-knowledge-simone": {
+      "x": 2621,
+      "y": -3060,
+      "scale": 1
+    },
+    "pairing-knowledge-cole": {
+      "x": 3027,
+      "y": -3060,
+      "scale": 1
+    },
+    "pairing-knowledge-rae": {
+      "x": 3445,
+      "y": -3060,
+      "scale": 1
+    },
+    "pairing-knowledge-echo": {
+      "x": 3865.5,
+      "y": -3060,
+      "scale": 1
+    },
+    "pairing-belief": {
+      "x": 4354.5,
+      "y": -3060,
       "scale": 1
     }
   },
-  "writer": "dcc12203-0dbd-4531-928c-fac1316f7847"
+  "writer": "3e9c6b89-bd50-4992-b05e-9263ba306924"
 }

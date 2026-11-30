@@ -48,7 +48,7 @@ const updateSectionWashes = createSectionWashes(world);
 const disposeRegressAnimations = initializeRegressAnimations();
 const view: View = { x: 0, y: 0, zoom: 1 };
 const target: View = { ...view };
-type RoomConnection = Pick<ReturnType<typeof connectPresentation>, 'reportSlide' | 'enter' | 'cancelEntry' | 'isFollowingPresenter'>;
+type RoomConnection = Pick<ReturnType<typeof connectPresentation>, 'reportSlide' | 'browse' | 'enter' | 'cancelEntry' | 'isFollowingPresenter'>;
 let room: RoomConnection | undefined;
 let localEntryRoom: Promise<RoomConnection> | undefined;
 let paperPane: ReturnType<typeof createPaperPane> | undefined;
@@ -141,8 +141,10 @@ let pendingCue: {slide: number; cue: number} | undefined;
 const cues: PresentationCues = {
   read: index => index === currentIndex ? openingDialogue.getCue() : 0,
   apply(index, cue) {
-    if (index === currentIndex) openingDialogue.setCue(cue);
-    else pendingCue = {slide: index, cue};
+    if (index === currentIndex) {
+      pendingCue = undefined;
+      openingDialogue.setCue(cue);
+    } else pendingCue = {slide: index, cue};
   },
   subscribe: listener => openingDialogue.onCue(listener),
 };
@@ -162,6 +164,9 @@ const slideNavigation = createSlideNavigation(world, showSlideFrame, index => {
   pendingCue = undefined;
   paperPane?.update(index);
   room?.reportSlide(index);
+}, () => {
+  pendingCue = undefined;
+  room?.browse();
 });
 const openingGuide = playsOpeningCamera ? createOpeningGuide(document.getElementById('state-red')!, () => {
   stopOpeningCamera();
@@ -396,30 +401,30 @@ window.addEventListener('keydown', (event) => {
 
 window.addEventListener('keydown', (event) => {
   if (openingVideo?.isOpen() || openingDialogue.inlineEditing) return;
-  const element = event.target as HTMLElement;
-  if (event.defaultPrevented || element.isContentEditable || element.closest('input, textarea, select, a') || event.metaKey || event.ctrlKey || event.altKey) return;
+  const element = event.target;
+  if (!(element instanceof HTMLElement) || event.defaultPrevented || event.isComposing || element.isContentEditable ||
+      element.closest('input, textarea, select') || event.metaKey || event.ctrlKey || event.altKey) return;
+  const arrowKey = event.key.startsWith('Arrow');
+  if (arrowKey && (!event.shiftKey || element.closest('#paper-pane, .paper-mini-slide'))) {
+    event.preventDefault();
+    if (!openingDialogue.handleArrow(event.key, event.repeat)) {
+      step(event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 1);
+    }
+    return;
+  }
+  if (element.closest('a')) return;
   const navigationTarget = element.closest('#presentation-navigation button, .classroom-stage button, .before-lecture-scene');
   if (element.closest('button') && (!navigationTarget || event.key === ' ' || event.key === 'Enter')) return;
-  if (!event.isComposing && !event.shiftKey && openingDialogue.handleArrow(event.key, event.repeat)) {
+  if (!event.shiftKey && openingDialogue.handleArrow(event.key, event.repeat)) {
     event.preventDefault();
     return;
   }
-  const distance = event.shiftKey ? 600 : 180;
+  const panDistance = 600;
   switch (event.key) {
-    case 'ArrowLeft':
-      if (event.shiftKey) panBy(-distance, 0);
-      else step(-1);
-      break;
-    case 'ArrowRight':
-      if (event.shiftKey) panBy(distance, 0);
-      else step(1);
-      break;
-    case 'ArrowUp': case 'ArrowDown': {
-      const direction = event.key === 'ArrowUp' ? -1 : 1;
-      if (!event.shiftKey && element.closest('.legend-paging')) step(direction);
-      else panBy(0, direction * distance);
-      break;
-    }
+    case 'ArrowLeft': panBy(-panDistance, 0); break;
+    case 'ArrowRight': panBy(panDistance, 0); break;
+    case 'ArrowUp': panBy(0, -panDistance); break;
+    case 'ArrowDown': panBy(0, panDistance); break;
     case ' ': case 'PageDown': step(event.shiftKey ? -1 : 1); break;
     case 'PageUp': step(-1); break;
     case '+': case '=':
@@ -638,10 +643,9 @@ const presentation = {
 };
 declare global { interface Window { presentation: typeof presentation } }
 window.presentation = presentation;
+const roomOptions = { onPresence: slideNavigation.showPresence, onOpeningQuiz: openingDialogue.updateOpeningQuiz };
 if (playsOpeningCamera) {
-  if (liveMode) room = connectPresentation(viewport, slideNavigation.open, undefined, cues, {
-    entryOnDemand: true, onOpeningQuiz: openingDialogue.updateOpeningQuiz,
-  });
+  if (liveMode) room = connectPresentation(viewport, slideNavigation.openFromRoom, undefined, cues, { ...roomOptions, entryOnDemand: true });
   document.addEventListener('visibilitychange', wake);
   void layout.ready.then(() => {
     openingLayoutReady = true;
@@ -655,9 +659,7 @@ resize();
 if (hostedRoom) {
   void layout.ready.then(() => {
     requestAnimationFrame(() => {
-      room = connectPresentation(viewport, slideNavigation.open, undefined, cues, {
-        onOpeningQuiz: openingDialogue.updateOpeningQuiz,
-      });
+      room = connectPresentation(viewport, slideNavigation.openFromRoom, undefined, cues, roomOptions);
       invalidateConnections();
     });
   });
@@ -676,7 +678,8 @@ function mountPaperPane(rolePicker?: HTMLElement) {
 if (localDev) {
   const devPresentation = import('./dev-presentation');
   if (localLivePreview) localEntryRoom = devPresentation.then(({ connectDevPresentation }) => {
-    room = connectDevPresentation(viewport, slideNavigation.open, 'audience', openingVideo, undefined, cues, true);
+    room = connectDevPresentation(viewport, slideNavigation.openFromRoom, 'audience', openingVideo, undefined, cues,
+      { onPresence: slideNavigation.showPresence, entryOnDemand: true });
     return room;
   });
   void devPresentation.then(({ addDevRolePicker, connectDevPresentation }) => {
@@ -691,7 +694,8 @@ if (localDev) {
     if (!previewRole) return;
     void layout.ready.then(() => {
       requestAnimationFrame(() => {
-        room = connectDevPresentation(viewport, slideNavigation.open, previewRole, openingVideo, undefined, cues);
+        room = connectDevPresentation(viewport, slideNavigation.openFromRoom, previewRole, openingVideo, undefined, cues,
+          { onPresence: slideNavigation.showPresence });
       });
     });
   });

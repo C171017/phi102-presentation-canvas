@@ -102,7 +102,7 @@ export const inkPassages = new Map<string, readonly StorySceneId[]>([
 const joinedPassages = new Set([...inkPassages.values()].flat());
 
 export const legendSlides = (Object.keys(inkOceanStory) as StorySceneId[])
-  .filter(id => !joinedPassages.has(id) && !trialFollowups.includes(id))
+  .filter(id => id !== 'P2-7' && !joinedPassages.has(id) && !trialFollowups.includes(id))
   .map(id => {
     if (id === 'P1') return trial;
     if (id === 'L6-A' || id === 'L6-B') return schoolScenes[id];

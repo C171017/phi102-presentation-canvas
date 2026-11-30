@@ -104,10 +104,12 @@ export function createDoorClosingMusic(stage: HTMLElement) {
 
   return function showScene(scene?: string) {
     const wasInRange = inRange;
-    inRange = scene === 'P2-6' || scene === 'P2-7';
+    inRange = scene === 'P2-6';
     updateToggle();
-    if (scene === 'P2-6') armed = true;
-    if (inRange) tryAutoplay();
+    if (inRange) {
+      armed = true;
+      tryAutoplay();
+    }
     else if (wasInRange) {
       armed = false;
       if (starting) music.pause();

@@ -44,6 +44,14 @@
   min-width: 0;
   pointer-events: auto;
 }
+.slide-progress-section-top,
+.slide-progress-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+.slide-progress-row[hidden],
+.slide-progress-presence:not(:has(> :not([hidden]))) { display: none; }
 #slide-progress button {
   position: relative;
   font: inherit;
@@ -137,6 +145,52 @@
 .slide-progress-page:is(:hover, :focus-visible) > .slide-progress-label {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+.slide-progress-presence {
+  display: grid;
+  place-items: center;
+  padding-inline-end: 2px;
+}
+.slide-progress-off-rail {
+  justify-self: end;
+  align-self: end;
+  pointer-events: auto;
+}
+#slide-progress .slide-progress-presenter,
+.slide-progress-audience {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  padding: 2px;
+  border: 1px solid;
+  border-radius: 7px;
+  box-shadow: 0 1px 3px #15212438;
+  text-align: center;
+}
+#slide-progress .slide-progress-presenter {
+  min-height: 28px;
+  color: #54370f;
+  background: #ffda94;
+  border-color: #a97732;
+}
+.slide-progress-audience {
+  color: #183f3c;
+  background: #e1f1e8;
+  border-color: #72968a;
+  font: 700 10px/1 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#slide-progress .slide-progress-presenter[hidden],
+.slide-progress-audience[hidden] { display: none; }
+.slide-progress-presence svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 #slide-progress button:focus-visible { outline: 2px solid var(--section-focus); outline-offset: -2px; }
 

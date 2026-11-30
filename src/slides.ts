@@ -15,7 +15,8 @@ const mapSlideDestinations = new Map([
 ]);
 const mapControls = '.presentation-entry, .resize-handle, .slide-paper-link, input, textarea, select, a, button[data-choice], [contenteditable="true"]';
 
-export function createSlideNavigation(world: HTMLElement, navigate: (view: CameraView, animate: boolean) => void, onChange: (index: number) => void) {
+export function createSlideNavigation(world: HTMLElement, navigate: (view: CameraView, animate: boolean) => void,
+  onChange: (index: number) => void, onBrowse: () => void) {
   const viewport = world.parentElement!;
   const progress = document.querySelector<HTMLElement>('#slide-progress')!;
   const transcript = document.querySelector<HTMLElement>('.transcript-panel')!;
@@ -37,7 +38,7 @@ export function createSlideNavigation(world: HTMLElement, navigate: (view: Camer
   let verdictFilm: HTMLVideoElement | undefined;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  const slideProgress = createSlideProgress(progress, index => open(index));
+  const slideProgress = createSlideProgress(progress, index => browseTo(index));
 
   const indexById = new Map<string, number>(slides.map(({ members }, index) => [members[0], index]));
   groups.forEach((group, index) => {
@@ -61,7 +62,7 @@ export function createSlideNavigation(world: HTMLElement, navigate: (view: Camer
     if (index === undefined) return;
     event.preventDefault();
     event.stopPropagation();
-    open(index, true);
+    browseTo(index, true);
   }, { capture: true });
 
   world.addEventListener('keydown', event => {
@@ -71,7 +72,7 @@ export function createSlideNavigation(world: HTMLElement, navigate: (view: Camer
     if (index === undefined) return;
     event.preventDefault();
     event.stopPropagation();
-    if (!event.repeat) open(index, true);
+    if (!event.repeat) browseTo(index, true);
   }, { capture: true });
 
   function framingArea(mode?: FramingMode) {
@@ -257,7 +258,12 @@ export function createSlideNavigation(world: HTMLElement, navigate: (view: Camer
   function step(direction: number) {
     const from = requested?.index ?? entering ?? lastVisited;
     const index = from === -1 ? 0 : Math.max(0, Math.min(slides.length - 1, from + direction));
-    open(index);
+    browseTo(index);
+  }
+
+  function browseTo(index: number, fromCanvas = false, immediate = false) {
+    if (framingGroups[index] && index !== visible) onBrowse();
+    open(index, fromCanvas, immediate);
   }
 
   function cancelOpening() {
@@ -267,11 +273,13 @@ export function createSlideNavigation(world: HTMLElement, navigate: (view: Camer
   }
 
   return {
-    measure, refit, update, open, step, entryFor, cancelOpening,
-    cutTo: (index: number) => open(index, false, true), isFocused: () => visible >= 0,
+    measure, refit, update, open: browseTo, step, entryFor, cancelOpening,
+    openFromRoom: open, showPresence: slideProgress.showPresence,
+    cutTo: (index: number) => browseTo(index, false, true), isFocused: () => visible >= 0,
     isOnCanvas: () => visible < 0 && entering === undefined,
     previewExit(active: boolean) { previewingExit = active; },
     leavePage() {
+      if (visible >= 0 || requested || entering !== undefined) onBrowse();
       cancelOpening();
       viewport.classList.remove('from-canvas');
       setVisible(-1);

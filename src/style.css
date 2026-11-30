@@ -161,6 +161,7 @@ html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 /* Move the screen-space artwork with the same camera as the canvas objects. */
 .previewing-page-exit #viewport::before,
 .previewing-page-exit .door-assembly-artwork,
+.previewing-page-exit .door-evidence,
 .previewing-page-exit .ink-passage-artwork,
 .previewing-page-exit .arrival-scene,
 .previewing-page-exit .classroom-stage {
@@ -174,6 +175,7 @@ html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 .previewing-page-exit #viewport:has(:is(#before-lecture, #contemporary-heading).page-foreground)::before,
 .previewing-page-exit #viewport[data-regress-flashback]:not([data-ink-passage])::before,
 .previewing-page-exit .door-assembly-artwork,
+.previewing-page-exit .door-evidence,
 .previewing-page-exit .ink-passage-artwork,
 .previewing-page-exit #viewport:has(#unitrans-arrival.page-foreground) .arrival-scene {
   opacity: var(--page-opacity);

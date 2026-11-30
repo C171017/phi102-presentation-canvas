@@ -3157,3 +3157,71 @@ Decision recorded in Pacific time in the [canvas optimization chat](codex://thre
 > ok go ahead and implement the Door World compression and the smaller map previews first. keep the full quality art when you zoom in or open a card, then test how much less the site loads
 
 The three illustrated pairing cards use 192-pixel previews on the overview and their original art for detail. Five painted Door World backgrounds retain their dimensions and use the reviewed quality-85 WebP encodes.
+
+## 2026-11-30T13:32:20-08:00 · Remove the White frame from the presentation
+
+Decision recorded in Pacific time in the [local canvas chat](codex://threads/01a22e5d-2da6-7ce2-8713-c510505152b4).
+
+> delte this frame
+
+The screenshot shows the standalone White frame after No time to explain. End the Door World presentation sequence on the final assembly frame and keep the White artwork with the source story.
+
+## 2026-11-30T13:34:07-08:00 · Keep arrow keys on the presentation
+
+Decision recorded in Pacific time in the [local canvas chat](codex://threads/01a22e5d-2da6-7ce2-8713-c510505152b4).
+
+> also sometimes when i click the arrow key it moves the paper not the slides/visual novel and i don't want that where arrow key should only be responsible for like the slides/visual novel
+
+Left and Up go back. Right and Down advance the slides and dialogue, including when focus is in the paper or the presentation notes. The paper uses its own scrolling and drag controls.
+
+## 2026-11-30T13:39:20-08:00 · Put live presenter and audience markers in the rail
+
+Decision recorded in Pacific time in the [local canvas chat](codex://threads/01a22e5d-2da6-7ce2-8713-c510505152b4).
+
+> also make sure for the presenter audeince live version the audience as long as they are in teh slides/visual novel part they should be sync with teh presenter's view/slide/diagloue progress and they can still move freely away and there's alwasy gonna be a little svg presenter visual that displays at the scene section and if exapnded is gonna be next to the subsection and user can click that svg character to flow and also accordinlgy for presenter there's gonna be anotehr svg character design representing audience and with a number below that indiacting how many audiences are at which section
+
+> and also since we have these new mecahinism for anything old like the old desing you can simply remove them
+
+Follow the presenter by default on entry. Viewers can use the map or advance independently, then select the gold presenter figure to return to the current slide and cue. Place the figure next to its chapter or its visible row in the expanded chapter. The presenter sees a green audience figure with section totals and slide counts. These markers replace the former follow button, gold underline, and viewer badges.
+
+## 2026-11-30T13:37:30-08:00 · Show the finished door closed and open
+
+Decision recorded in Pacific time in the [door frame chat](codex://threads/01a22e5f-cc29-7ff0-a6b4-a418b3ccb7de).
+
+> and since this is deleted i want like a new frame/image for this part wher eyou only show the door where use the last frame's door as refernece so they look consistent where tehy have the same number and position of planks and the hinges and i need 2 frames for the new one one show the door as closed like thin kof the scne from last frame but without the cahracter but only the door and being focused(view) and then another frame where all teh planks are opened(as the door is opened) and what 's inside the door you can't see it is just pure white like glowing out of the door
+
+After the storm settles in *No time to explain*, advance to a closer view of the closed door alone. On the next advance, all seven planks swing to the right on their brass hinges, revealing white light that reflects across the flooded courtyard. Both shots play with the transcript hidden.
+
+## 2026-11-30T13:39:41-08:00 · Keep the open door aligned with the closed frame
+
+Decision recorded in Pacific time in the [door frame chat](codex://threads/01a22e5f-cc29-7ff0-a6b4-a418b3ccb7de).
+
+> should be consistnet
+
+Use the closed frame as the fixed background. Keep all seven hinge pins at their original coordinates, with each plank attached at the same height as it swings open.
+
+## 2026-11-30T13:44:40-08:00 · Center the audience follow control
+
+Recorded in Pacific time in the [follow control chat](codex://threads/01a22e5f-cc29-7ff0-a6b4-a418b3ccb7de).
+
+> use this but like have it horizontally centered and use maybe another 2 color set show me preivew here and also the only fucntion of that is first indicaiton&#x20;
+>
+> second only when you click follow presenter then there's gonan be proper animaiton for the transition and if you move way you can freely moeve away but sitll able to click that to come back
+
+Center the flag button above the audience view. Following shows a check as a passive status. Browsing releases the viewer, and clicking the flag rejoins the current slide and cue with a short fade. Keep the presenter’s rail icon as a location marker. Ice blue / indigo is the provisional local palette, with apricot / mulberry available in the preview.
+
+## 2026-11-30T13:46:32-08:00 · Select Ice blue / Indigo
+
+Recorded in Pacific time in the [follow control chat](codex://threads/01a22e5f-cc29-7ff0-a6b4-a418b3ccb7de).
+
+> implement 1
+
+Use the first palette for the centered audience control. Ice blue marks the action to rejoin the presenter. Indigo marks the active following state.
+
+## 2026-11-30T13:47:16-08:00 · Link the open doorway to the Evidence and Foundations slide
+
+Decision recorded in Pacific time in the [local canvas chat](codex://threads/01a22e5d-2da6-7ce2-8713-c510505152b4).
+
+> for this frame add a quesiton mark at the cneter with like a mysterious fancy look (glowing and little animaiton particle around it etc) and if you clcik that it will open the evidencand foundaiton google slide url direcly go there
+
+Center a floating violet question mark with a gold halo and animated sparks inside the open doorway. The link opens the standalone Greco §2.3 deck in a new tab and keeps the presentation open at the same cue. Reduced-motion settings show the mark and sparks without animation.

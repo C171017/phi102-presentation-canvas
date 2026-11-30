@@ -166,7 +166,7 @@ function localPresentation(): Plugin {
           openingPlaying = data.openingPlaying === true;
         }
         presenterSlide ??= isSlide(data.slide) ? data.slide : 0;
-        members.set(client, { role: data.role, slide: presenterSlide });
+        members.set(client, { role: data.role, slide: data.role === 'presenter' ? presenterSlide : null });
         client.socket.once('close', () => leave(client));
         broadcast();
       });

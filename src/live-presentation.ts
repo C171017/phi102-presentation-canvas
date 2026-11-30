@@ -2,12 +2,16 @@ import { isCue, isSlide, presenterKeyPattern, slideCount, type PresentationCues,
 import type { SchoolRoomDisplay } from './legend-schools';
 import type { SchoolVote } from './school-vote';
 import type { OpeningQuizSnapshot } from './opening-quiz';
-import './live-presentation.css';
+import type { RailPresence } from './slide-progress';
 
 export const liveMode = import.meta.env.VITE_LIVE_PRESENTATION === '1';
 
 type SlideReport = { type: 'present' | 'view' | 'cue'; slide: number | null; cue?: number };
-type RoomOptions = { entryOnDemand?: boolean; onOpeningQuiz?: (view?: OpeningQuizSnapshot) => void };
+export type RoomOptions = {
+  entryOnDemand?: boolean;
+  onOpeningQuiz?: (view?: OpeningQuizSnapshot) => void;
+  onPresence?: (presence?: RailPresence) => void;
+};
 
 export function connectPresentation(viewport: HTMLElement, openSlide: (index: number) => void,
   schools?: SchoolRoomDisplay, cues?: PresentationCues, options: RoomOptions = {}) {
@@ -18,7 +22,6 @@ export function connectPresentation(viewport: HTMLElement, openSlide: (index: nu
   const client = createPresentationClient(viewport, openSlide, presenter, message => {
     if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
   }, schools, cues, options);
-  let requested = !options.entryOnDemand;
   let active = true;
   let retry: ReturnType<typeof setTimeout> | undefined;
   let heartbeat: ReturnType<typeof setInterval> | undefined;
@@ -27,7 +30,7 @@ export function connectPresentation(viewport: HTMLElement, openSlide: (index: nu
   let rejected = false;
 
   function connect() {
-    if (!requested || !active || socket || rejected || (presenter && !presenterKeyPattern.test(key))) return;
+    if (!active || socket || rejected || (presenter && !presenterKeyPattern.test(key))) return;
     const endpoint = new URL('/api/live', location.href);
     endpoint.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
     const connection = new WebSocket(endpoint, key ? ['phi102', key] : ['phi102']);
@@ -74,14 +77,7 @@ export function connectPresentation(viewport: HTMLElement, openSlide: (index: nu
     connect();
   });
   connect();
-  return {
-    ...client,
-    enter() {
-      client.enter();
-      requested = true;
-      connect();
-    },
-  };
+  return client;
 }
 
 export function createPresentationClient(
@@ -91,39 +87,25 @@ export function createPresentationClient(
   send: (message: SlideReport | SchoolVote) => void,
   schools?: SchoolRoomDisplay,
   cues?: PresentationCues,
-  { entryOnDemand = false, onOpeningQuiz }: RoomOptions = {},
+  { entryOnDemand = false, onOpeningQuiz, onPresence }: RoomOptions = {},
 ) {
-  const progress = document.querySelector<HTMLElement>('#slide-progress')!;
-  const followButton = document.createElement('button');
-  followButton.type = 'button';
-  followButton.className = 'live-follow-presenter';
-  followButton.textContent = 'Follow presenter';
-  followButton.hidden = true;
-  viewport.append(followButton);
-
-  const indicators = Array.from(progress.querySelectorAll('button[data-slide]')).map(button => {
-    const count = document.createElement('span');
-    count.className = 'live-audience-count';
-    count.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="4.5" r="2.4"/><path d="M3 14v-1a5 5 0 0 1 10 0v1"/></svg><span></span>';
-    count.hidden = true;
-    const number = count.querySelector('span')!;
-    const label = button.getAttribute('aria-label');
-    button.append(count);
-    return { button, count, number, label };
-  });
-
   let snapshot: RoomSnapshot | undefined;
   let currentSlide: number | null = null;
+  let pendingSlide: number | undefined;
   let following = !entryOnDemand;
   let entered = !entryOnDemand;
   let entryTimer: ReturnType<typeof setTimeout> | undefined;
   const isFollowingPresenter = () => Boolean(following && snapshot?.presenterOnline);
   schools?.connectSchoolVotes(send, () => Boolean(snapshot?.presenterOnline && following && currentSlide === snapshot.presenterSlide));
-  let navigating = false;
 
-  function updateRoomControls() {
-    followButton.hidden = following || (entryOnDemand && (!entered || !snapshot?.presenterOnline));
+  function updateQuiz() {
     onOpeningQuiz?.(!entryOnDemand || isFollowingPresenter() ? snapshot?.openingQuiz : undefined);
+  }
+
+  function showAudiencePresence() {
+    onPresence?.(snapshot?.presenterOnline
+      ? { presenter: { slide: snapshot.presenterSlide, following, follow: followPresenter } }
+      : {});
   }
 
   function sendView() {
@@ -133,17 +115,10 @@ export function createPresentationClient(
     send({ type: presenter ? 'present' : 'view', slide: currentSlide, cue });
   }
 
-  function syncSlide(open: boolean) {
-    if (!snapshot) return;
-    navigating = true;
-    try {
-      if (open) openSlide(snapshot.presenterSlide);
-      currentSlide = snapshot.presenterSlide;
-      if (isCue(snapshot.presenterCue)) cues?.apply(currentSlide, snapshot.presenterCue);
-    } finally {
-      navigating = false;
-    }
-    if (!presenter && open) sendView();
+  function openRoomSlide(slide: number, cue?: number) {
+    pendingSlide = slide === currentSlide ? undefined : slide;
+    if (isCue(cue)) cues?.apply(slide, cue);
+    openSlide(slide);
   }
 
   function cancelEntry() {
@@ -154,13 +129,11 @@ export function createPresentationClient(
   function finishEntry() {
     cancelEntry();
     entered = true;
-    following = Boolean(snapshot?.presenterOnline);
-    updateRoomControls();
-    if (following) {
-      syncSlide(true);
-    } else {
-      openSlide(0);
-    }
+    following = true;
+    showAudiencePresence();
+    updateQuiz();
+    if (snapshot?.presenterOnline) openRoomSlide(snapshot.presenterSlide, snapshot.presenterCue);
+    else openRoomSlide(0);
   }
 
   function enter() {
@@ -169,75 +142,88 @@ export function createPresentationClient(
     else entryTimer = setTimeout(finishEntry, 2000);
   }
 
+  function browse() {
+    if (presenter) return;
+    cancelEntry();
+    pendingSlide = undefined;
+    if (!following) return;
+    following = false;
+    showAudiencePresence();
+    updateQuiz();
+  }
+
+  function followPresenter() {
+    if (!snapshot?.presenterOnline || following) return;
+    cancelEntry();
+    entered = true;
+    following = true;
+    showAudiencePresence();
+    updateQuiz();
+    openRoomSlide(snapshot.presenterSlide, snapshot.presenterCue);
+    viewport.focus({ preventScroll: true });
+  }
+
   cues?.subscribe(() => {
-    if (navigating || !snapshot || currentSlide === null) return;
+    if (currentSlide === null) return;
     const cue = cues.read(currentSlide);
     if (!isCue(cue)) return;
     if (presenter) {
-      send({ type: 'cue', slide: currentSlide, cue });
-    } else if (following && currentSlide === snapshot.presenterSlide && cue !== snapshot.presenterCue) {
-      following = false;
-      updateRoomControls();
+      if (snapshot) send({ type: 'cue', slide: currentSlide, cue });
+    } else if (following && (!snapshot?.presenterOnline || currentSlide !== snapshot.presenterSlide || cue !== snapshot.presenterCue)) {
+      browse();
     }
   });
 
   function showState(state: RoomSnapshot) {
     const previous = snapshot;
     snapshot = state;
-    updateRoomControls();
+    updateQuiz();
     schools?.updateSchoolCounts(state.schools);
-    indicators.forEach(({ button, count, number, label }, index) => {
-      const viewers = state.counts[index];
-      const onAir = state.presenterOnline && index === state.presenterSlide;
-      count.hidden = viewers === 0;
-      number.textContent = String(viewers);
-      button.classList.toggle('presenter-slide', onAir);
-      button.setAttribute('aria-label', label + (onAir ? ', presenter here' : '') + ', ' + viewers + (viewers === 1 ? ' viewer' : ' viewers'));
-    });
+    if (presenter) {
+      if (!previous || state.counts.some((count, index) => count !== previous.counts[index])) {
+        onPresence?.({ audienceCounts: state.counts });
+      }
+    } else if (!previous || previous.presenterOnline !== state.presenterOnline || previous.presenterSlide !== state.presenterSlide) {
+      showAudiencePresence();
+    }
     if (entryTimer !== undefined) { finishEntry(); return; }
-    if (entryOnDemand && (!entered || !state.presenterOnline)) {
-      if (!previous) sendView();
+    if (presenter) {
+      if (!previous) {
+        if (currentSlide === null) openRoomSlide(state.presenterSlide, state.presenterCue);
+        else if (currentSlide !== state.presenterSlide) sendView();
+        else {
+          const cue = cues?.read(currentSlide);
+          if (isCue(cue) && cue !== state.presenterCue) send({ type: 'cue', slide: currentSlide, cue });
+        }
+      }
       return;
     }
-    if ((!previous && (presenter || following)) ||
-        (!presenter && following && previous && (previous.presenterSlide !== state.presenterSlide ||
-          (entryOnDemand && !previous.presenterOnline)))) {
-      syncSlide(true);
-    } else if (!presenter && following && previous && currentSlide === state.presenterSlide &&
-        state.presenterCue !== previous.presenterCue) {
-      syncSlide(false);
-    } else if (!previous) {
-      sendView();
+    if (!previous) sendView();
+    if (!entered || !following) return;
+    if (!state.presenterOnline) {
+      if (!previous && !entryOnDemand && currentSlide === null) openRoomSlide(0);
+    } else if (!previous?.presenterOnline || previous.presenterSlide !== state.presenterSlide) {
+      openRoomSlide(state.presenterSlide, state.presenterCue);
+    } else if (state.presenterCue !== previous.presenterCue && isCue(state.presenterCue)) {
+      cues?.apply(state.presenterSlide, state.presenterCue);
     }
   }
 
   function clearState() {
     snapshot = undefined;
-    updateRoomControls();
+    updateQuiz();
     schools?.disconnectSchoolVotes();
-    indicators.forEach(({ button, count, label }) => {
-      count.hidden = true;
-      button.classList.remove('presenter-slide');
-      if (label) button.setAttribute('aria-label', label);
-    });
+    onPresence?.();
   }
 
-  followButton.addEventListener('click', () => {
-    following = true;
-    updateRoomControls();
-    syncSlide(currentSlide !== snapshot?.presenterSlide);
-    viewport.focus({ preventScroll: true });
-  });
   function reportSlide(index: number) {
     const slide = isSlide(index) ? index : null;
     if (currentSlide === slide) return;
     currentSlide = slide;
-    if (navigating) return;
-    if (!presenter && following && (!snapshot || slide !== snapshot.presenterSlide)) {
-      following = false;
-      updateRoomControls();
-    }
-    sendView();
+    const remote = slide === pendingSlide;
+    pendingSlide = undefined;
+    if (!remote) browse();
+    if (!presenter || !remote) sendView();
   }
-  return { showState, clearState, reportSlide, enter, cancelEntry, isFollowingPresenter };
+  return { showState, clearState, reportSlide, browse, enter, cancelEntry, isFollowingPresenter };
 }

@@ -62,24 +62,11 @@ export function attachCollapsiblePaneResizer(
   });
 
   handle.addEventListener('keydown', event => {
-    if (drag || event.metaKey || event.ctrlKey || event.altKey) return;
-    const axis = getAxis();
-    const [negative, positive] = axis === 'x' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown'];
-    const expand = inward === 1 ? positive : negative;
-    const contract = inward === 1 ? negative : positive;
-    const { open, size, min } = getSize();
-    if (!open) {
-      if (event.key !== expand && event.key !== 'Enter' && event.key !== ' ') return;
-      event.preventDefault();
-      if (event.repeat) return;
-      setOpen(true);
-    } else {
-      if (event.key !== expand && event.key !== contract) return;
-      event.preventDefault();
-      if (event.key === contract && size <= min) setOpen(false);
-      else setSize(size + (event.key === expand ? 1 : -1) * (event.shiftKey ? 96 : 24));
-    }
-    save(axis);
+    if (drag || event.metaKey || event.ctrlKey || event.altKey || getSize().open || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    if (event.repeat) return;
+    setOpen(true);
+    save(getAxis());
   });
 
   return () => drag !== undefined;

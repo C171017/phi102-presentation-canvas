@@ -1,0 +1,30 @@
+.presenter-follow-control {
+  --follow-paper: #dfedff;
+  --follow-ink: #203956;
+  --follow-active: #354779;
+  position: absolute;
+  z-index: 2;
+  inset-block-start: max(12px, env(safe-area-inset-top));
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 13px;
+  white-space: nowrap;
+  color: var(--follow-ink);
+  background: var(--follow-paper);
+  border: 1px solid var(--follow-ink);
+  border-radius: 9px;
+  box-shadow: 0 2px 6px #15212d42;
+  font: 650 13px/1 system-ui,sans-serif;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.presenter-follow-control:disabled { background:var(--follow-active);color:#fff; border-color:var(--follow-paper); opacity:1; cursor:default; pointer-events:none; }
+.presenter-follow-control:focus-visible { outline: 3px solid white; outline-offset: 2px; }
+.presenter-follow-control svg { width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round; }
+.presenter-follow-control[hidden], .presenter-follow-control:not(:disabled) svg:nth-child(2), .presenter-follow-control:disabled svg:first-child { display:none; }
+#presentation-shell:has(.dev-role-picker) .presenter-follow-control { inset-block-start: max(55px, calc(env(safe-area-inset-top) + 55px)); }

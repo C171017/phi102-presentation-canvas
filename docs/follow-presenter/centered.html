@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Centered follow control</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#20362f;font:14px/1.45 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:22px 26px}h1,h2,p{margin:0}h1,h2{font:normal 30px/1.12 Georgia,serif;letter-spacing:-.6px}header p{margin:8px 0;color:#48544e}header button{border:1px solid #94a59a;background:white;padding:7px 12px;border-radius:7px;cursor:pointer}
+section{margin:24px 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}.state{margin:0 0 6px;font-weight:650;color:#526159;font-size:12px}.scene{position:relative;isolation:isolate;border-radius:10px;overflow:hidden;aspect-ratio:2.46;background:#1e2f35}
+.art{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.rail{position:absolute;top:12px;left:11px;display:grid;gap:8px}.thumb{width:40px;height:31px;overflow:hidden;padding:0;border:2px solid transparent;background:#253630;border-radius:7px;cursor:pointer;box-shadow:0 1px 5px #19262199}.thumb[aria-current=true]{border-color:#ffdf8a}.thumb img{width:100%;height:100%;object-fit:cover}.tag{position:absolute;bottom:10px;left:12px;padding:3px 8px;border-radius:5px;color:white;background:#19291feb;font-size:11px}
+[data-palette=rose] .presenter-follow-control{--follow-paper:#ffdfcd;--follow-ink:#542f3a;--follow-active:#793e56}
+.single header{display:none}.single section{margin:0}.single h2{font-size:26px}.single main{padding:18px 22px 14px}
+@media(max-width:600px){.pair{grid-template-columns:1fr}.scene{aspect-ratio:2}main{padding:18px}.rail{gap:4px}.thumb{height:26px}}
+</style>
+<main><header><h1>Centered follow control</h1><p>Select a thumbnail to browse, then select the flag to return to the presenter. Advance the presenter to test whether your view follows.</p><button id="advance">Advance presenter →</button></header></main>
+<script type="module">
+import {createPresenterFollowControl} from '/src/presenter-follow.ts';
+const scenes=[
+  ['Bus stop','/generated/backgrounds/dead-ink/00-unitrans-arrival.webp','/src/assets/section-previews/unitrans.webp'],
+  ['The law of ink','/generated/backgrounds/ink-ocean/L0-question-mark.webp','/src/assets/section-previews/law-of-ink.webp'],
+  ['The Trial','/generated/backgrounds/ink-ocean/P1-the-trial.webp','/src/assets/section-previews/trial.webp']
+];
+const only=new URLSearchParams(location.search).get('palette');
+const views=[];let presenter=0;
+for(const [id,name] of [['blue','Ice blue / Indigo'],['rose','Apricot / Mulberry']]){
+  if(only&&only!==id)continue;
+  if(only)document.body.classList.add('single');
+  const section=document.createElement('section');section.dataset.palette=id;
+  section.innerHTML='<h2>'+name+'</h2><div class="pair"></div>';document.querySelector('main').append(section);
+  for(const initial of [false,true]){
+    const panel=document.createElement('div');
+    panel.innerHTML='<div class="state"></div><div class="scene"><img class="art" alt=""><div class="rail"></div><span class="tag"></span></div>';
+    section.querySelector('.pair').append(panel);
+    const frame=panel.querySelector('.scene'),art=panel.querySelector('.art'),rail=panel.querySelector('.rail');
+    let following=initial,index=initial?presenter:1;
+    const control=createPresenterFollowControl(art,()=>{following=true;index=presenter;render()});
+    frame.append(control.button);
+    function render(){
+      art.src=scenes[index][1];panel.querySelector('.tag').textContent=scenes[index][0];panel.querySelector('.state').textContent=following?'Following':'Browsing';
+      control.show(following);
+      [...rail.children].forEach((button,i)=>button.setAttribute('aria-current',String(i===index)));
+    }
+    scenes.forEach(([name,,thumb],i)=>{
+      const b=document.createElement('button');b.className='thumb';b.setAttribute('aria-label','Browse '+name);b.innerHTML='<img src="'+thumb+'" alt="">';
+      b.onclick=()=>{index=i;following=false;render()};rail.append(b);
+    });
+    render();views.push(()=>{if(following){index=presenter;render()}});
+  }
+}
+document.querySelector('#advance').onclick=()=>{presenter=(presenter+1)%scenes.length;views.forEach(update=>update())};
+</script></html>

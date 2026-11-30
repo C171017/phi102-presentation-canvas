@@ -17,7 +17,11 @@ export const doorAssemblyFrames = [
   '14-bottom-hinge-appears',
   '15-bottom-plank',
   '16-storm-settles',
+  '17-door-closed',
+  '18-door-open',
 ].map(name => `${doorAssemblyDirectory}${name}.webp`);
+
+export const openDoorFrame = doorAssemblyFrames[17];
 
 // These keys stay attached to their authored lines through transcript edits.
 export const doorAssemblyCueFrames = new Map<string, string>([

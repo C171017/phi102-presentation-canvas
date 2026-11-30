@@ -1,6 +1,6 @@
 import { legendSlides } from './slide-content';
 import { inkPassages, type InkOceanCue } from './ink-ocean-scenes';
-import { doorAssemblyCueFrames, doorAssemblyFrames } from './door-assembly';
+import { doorAssemblyCueFrames, doorAssemblyFrames, openDoorFrame } from './door-assembly';
 import type { DialogueStructure } from './shared-slide-data';
 
 const classroomScript: (InkOceanCue & { scene: string; phase?: 'question' | 'result' | 'reveal' })[] = [
@@ -39,7 +39,7 @@ export const customCueKeyPattern = /^line-[0-9a-f]{32}$/;
 export const customCueNumber = (key: string) => customCueOffset + Number.parseInt(key.slice(5, 17), 16);
 export const maxAddedCues = 200;
 
-type ClassroomCue = typeof classroomScript[number] & { key: string; number: number; sourceNumber: number; original: boolean; silent?: true };
+type ClassroomCue = typeof classroomScript[number] & { key: string; number: number; sourceNumber: number; original: boolean; silent?: true; artworkDescription?: string };
 const authoredByScene = new Map<string, ClassroomCue[]>();
 for (const [index, cue] of classroomScript.entries()) {
   const scene = authoredByScene.get(cue.scene) ?? [];
@@ -57,6 +57,14 @@ if (doorClaim >= 0) {
 }
 doorClosingCues.push({ scene: 'P2-6', key: 'P2-6:storm-settles', speaker: '', text: '',
   background: doorAssemblyFrames[15], number: 900, sourceNumber: doorClosingCues.length, original: true, silent: true });
+doorClosingCues.push(
+  { scene: 'P2-6', key: 'P2-6:door-closed', speaker: '', text: '', silent: true, original: true,
+    number: 901, sourceNumber: doorClosingCues.length, background: doorAssemblyFrames[16],
+    artworkDescription: 'The door stands alone in the flooded courtyard. Seven dark planks are shut, each on a brass hinge at the right.' },
+  { scene: 'P2-6', key: 'P2-6:door-open', speaker: '', text: '', silent: true, original: true,
+    number: 902, sourceNumber: doorClosingCues.length + 1, background: openDoorFrame,
+    artworkDescription: 'All seven planks have swung open to the right. Pure white light fills the doorway and reflects on the water.' },
+);
 const trialCues = authoredByScene.get('P1');
 const callToOrder = trialCues?.find(cue => cue.trialCallToOrder);
 if (trialCues && callToOrder) {

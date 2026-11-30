@@ -3,7 +3,8 @@ import { createPaperMiniSlide } from './paper-mini-slide';
 import { createTrialDialogue } from './trial-dialogue';
 import { createDialogueVoice } from './timed-dialogue';
 import { createDoorClosingMusic } from './door-closing-music';
-import { doorAssemblyFrames } from './door-assembly';
+import { doorAssemblyFrames, openDoorFrame } from './door-assembly';
+import { createDoorEvidenceLink } from './door-evidence';
 import { isDoorWorldScene, isSimoneCue } from './simone-voice-lines';
 import { createDialogueFrame } from './dialogue-frame';
 import { createSpeakerOutline } from './speaker-outline';
@@ -259,8 +260,15 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
   const doorArtwork = document.createElement('div');
   doorArtwork.className = 'door-assembly-artwork';
   doorArtwork.setAttribute('aria-hidden', 'true');
-  viewport.prepend(passageArtwork, doorArtwork);
-  const doorEnding = legendById.get('P2-7')?.background;
+  const doorEvidence = createDoorEvidenceLink();
+  viewport.prepend(passageArtwork, doorArtwork, doorEvidence);
+  function updateDoorEvidence() {
+    const image = doorArtwork.lastElementChild;
+    const show = script[active]?.background === openDoorFrame && image instanceof HTMLImageElement &&
+      image.getAttribute('src') === openDoorFrame;
+    doorEvidence.hidden = !show;
+    if (show) doorEvidence.style.setProperty('--door-artwork-ratio', String(image.naturalWidth / image.naturalHeight));
+  }
   let doorFade: Animation | undefined;
   function paintDoorArtwork(image?: HTMLImageElement) {
     const previous = doorArtwork.lastElementChild;
@@ -269,10 +277,12 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
     doorFade = undefined;
     if (!image || !previous || reduced.matches) {
       doorArtwork.replaceChildren(...(image ? [image] : []));
+      updateDoorEvidence();
       return;
     }
     // Keep the outgoing image opaque until the incoming, decoded image covers it.
     doorArtwork.replaceChildren(previous, image);
+    updateDoorEvidence();
     const fade = image.animate({ opacity: [0, 1] }, { duration: 120, easing: 'ease-out' });
     doorFade = fade;
     fade.onfinish = () => {
@@ -302,11 +312,9 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
   const artwork = createDialogueFrame((url, image) => {
     viewport.style.setProperty('--regress-background', `url("${url}")`);
     const doorFrame = doorAssemblyFrames.indexOf(url);
-    paintDoorArtwork(doorFrame >= 0 || url === doorEnding ? image : undefined);
+    paintDoorArtwork(doorFrame >= 0 ? image : undefined);
     if (doorFrame >= 0) {
-      const nearby = doorAssemblyFrames.slice(Math.max(0, doorFrame - 2), doorFrame + 4);
-      if (doorEnding && doorFrame >= doorAssemblyFrames.length - 4) nearby.push(doorEnding);
-      artwork.preload(...nearby);
+      artwork.preload(...doorAssemblyFrames.slice(Math.max(0, doorFrame - 2), doorFrame + 4));
     }
     const images = passageImages.get(script[active]?.scene);
     if (images) {
@@ -340,9 +348,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
     return Boolean(photoAt(index)) || index === firstCue.get(openingClassroomScene);
   }
   function artworkOnly(scene: string) {
-    if (legendById.get(scene)?.imageOnly) return true;
-    const first = firstCue.get(scene);
-    return scene === 'P2-7' && first !== undefined && first === lastCue.get(scene) && script[first].silent === true;
+    return Boolean(legendById.get(scene)?.imageOnly);
   }
   function opensTranscript(index: number) {
     const { scene } = script[index];
@@ -478,12 +484,13 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
     const line = script[index];
     clearTimeout(scrollTimer);
     active = index;
+    updateDoorEvidence();
     trialRevealed = false;
     dialogueStep = step;
     const establishing = step === 'artwork';
     viewport.toggleAttribute('data-establishing-shot', establishing);
     const inCourt = line.scene === 'P1';
-    panel.hidden = establishing || inCourt;
+    panel.hidden = establishing || inCourt || Boolean(line.artworkDescription);
     if (!inCourt) trial.hide();
     if (establishing) {
       if (inCourt) trial.show();
@@ -508,7 +515,9 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
       return;
     }
     let transcriptIndex = index;
-    if (line.scene === 'P2-6' && line.silent) {
+    if (line.artworkDescription) {
+      transcriptIndex = -1;
+    } else if (line.scene === 'P2-6' && line.silent) {
       // Artwork-only cues advance the assembly without interrupting the transcript.
       const first = firstCue.get(line.scene)!;
       while (transcriptIndex >= first && script[transcriptIndex].silent) transcriptIndex--;
@@ -516,6 +525,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
     }
     highlight(index, transcriptIndex);
     playSelectedCue(index, playVoice);
+    if (line.artworkDescription) announcement.textContent = line.artworkDescription;
     if (index === lastCue.get(line.scene)) operation.markViewed(line.scene);
     if (index === questionIndex && (quizEnabled || presenter)) {
       choices.hidden = false;
@@ -688,7 +698,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
     whypocalypseVisible = id === whypocalypseScene;
     const firstImage = whypocalypseVisible ? legendById.get(whypocalypseScene)?.background
       : id && passageImages.get(id)?.[0];
-    if (id !== 'P2-5' && id !== 'P2-6' && id !== 'P2-7') paintDoorArtwork();
+    if (id !== 'P2-5' && id !== 'P2-6') paintDoorArtwork();
     viewport.toggleAttribute('data-ink-passage', Boolean(firstImage));
     if (firstImage && script[active]?.scene !== id) showPassageArtwork(firstImage, false);
     updateWhypocalypseLoop();
@@ -703,7 +713,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
       artwork.preload(...trialFrames);
     } else if (id === 'P2-1' || id === 'P2-2a') artwork.preload(...trainFrames);
     else if (nextBackground) artwork.preload(nextBackground);
-    else if (id !== 'P2-5' && id !== 'P2-6' && id !== 'P2-7' &&
+    else if (id !== 'P2-5' && id !== 'P2-6' &&
       ['P2-1', 'P2-2a', 'P2-5', 'P2-6'].includes(script[active]?.scene)) artwork.preload();
     introIndex = introScenes.findIndex(scene => scene === id);
     const index = script.findIndex(line => line.scene === id);

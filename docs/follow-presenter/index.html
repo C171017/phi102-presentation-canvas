@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Follow presenter · Control studies</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:light;--paper:#f7f5ef;--ink:#18352f;--line:#d7d7ca}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1120px;margin:auto;padding:36px clamp(18px,4vw,54px) 48px}header{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:22px}
+h1,h2,p{margin:0}h1,h2{font:normal 38px/1.1 Georgia,serif;letter-spacing:-1.2px}h2{font-size:29px}header p,.study p{color:#54635c;margin-top:6px}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #008983;outline-offset:3px}.advance{flex:none;background:white;border:1px solid #adbbb0;border-radius:7px;padding:10px 14px;font-size:13px;font-weight:650}
+.study{padding:27px 0;border-bottom:1px solid var(--line)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}
+.state{font-size:12px;font-weight:680;color:#48564e;margin:0 0 6px}.frame{position:relative;aspect-ratio:2.35;background:#423e34;border-radius:10px;overflow:hidden;isolation:isolate}
+.back{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:-2}.rail{position:absolute;top:14px;left:14px;display:grid;grid-template-columns:auto;gap:5px}.railrow{display:flex;align-items:center;gap:5px;min-height:38px}.thumb{padding:0;width:42px;height:33px;border:2px solid transparent;border-radius:6px;box-shadow:0 1px 5px #14221ab0;background:#203730;display:grid;place-items:stretch;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.thumb[aria-current=true]{border-color:#f9da83;outline:1px solid #493e2f}
+.control{display:inline-flex;align-items:center;justify-content:center;height:39px;border:1px solid #75592d;border-radius:9px;background:#ffdf9d;color:#3d2c18;box-shadow:0 2px 6px #231e1945;font-size:13px;font-weight:680;white-space:nowrap}
+.control.on{background:#214a40;color:#fff9e9;border-color:#d1e4cb}.control svg,.switch svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}.trail{width:71px;height:44px;padding:3px 6px}.trail svg{width:55px;height:33px;stroke-width:1.9}.action{gap:7px;padding:0 11px}
+.switch{display:inline-flex;align-items:stretch;background:#fffcf4;border:1px solid #64756a;border-radius:9px;padding:3px;box-shadow:0 2px 6px #231e1950;height:39px}.switch button{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;font-size:12px;font-weight:650;border-radius:6px;padding:0 8px;color:#36483f}.switch button[aria-pressed=true]{background:#244e43;color:#fffdf3}.switch svg{width:15px;height:15px}
+.caption{position:absolute;bottom:12px;left:14px;color:white;background:#15251ef0;border-radius:5px;padding:4px 8px;font-size:11px}
+.single main{padding:18px 22px 14px;max-width:none}.single header,.single .study p{display:none}.single .study{padding:0;border:0}.single h2{font-size:27px}.single .pair{margin-top:11px}.single .frame{aspect-ratio:2.7}
+@media(max-width:640px){.pair{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}.study{padding:22px 0}.frame{aspect-ratio:2.25}}
+</style>
+<main><header><div><h1>Follow presenter</h1><p>Try a control, then advance the presenter. Select a scene thumbnail to browse independently.</p></div><button class="advance">Advance presenter →</button></header><div id="studies"></div></main>
+<script>
+const assets='/generated/backgrounds/';
+const scenes=[
+  ['Bus stop',assets+'dead-ink/00-unitrans-arrival.webp','/src/assets/section-previews/unitrans.webp'],
+  ['The law of ink',assets+'ink-ocean/L0-question-mark.webp','/src/assets/section-previews/law-of-ink.webp'],
+  ['The Trial',assets+'ink-ocean/P1-the-trial.webp','/src/assets/section-previews/trial.webp']
+];
+const designs=[
+  ['trail','Follow the leader','A smaller figure follows a flag carrier. The gap closes when the viewer joins.'],
+  ['action','Follow presenter','A single button names the action and confirms when the viewer is following.'],
+  ['switch','Browse / Follow','A two-position switch keeps both viewing modes visible.']
+];
+let presenter=0;
+const views=[];
+const svg=(body,box='0 0 24 24')=>'<svg viewBox="'+box+'" aria-hidden="true">'+body+'</svg>';
+const flag=svg('<path d="M6 21V4m1 1c4-3 6 3 12 0v9c-6 3-8-3-12 0"/>');
+const check=svg('<path d="m4.5 12 5 5L20 6"/>');
+const browse=svg('<rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="15" width="7" height="5" rx="1"/><rect x="14" y="15" width="7" height="5" rx="1"/>');
+function trailIcon(on){
+  const walker=(x,y,scale)=>'<g transform="translate('+x+' '+y+') scale('+scale+')"><circle cx="0" cy="-7" r="2.6" fill="currentColor" stroke="none"/><path d="m-1-2-2 7m2-7 4 4 3-1m-7-3-4 4M-3 5l5 4 1 5M-3 5l-2 6-5 3"/></g>';
+  return svg(walker(on?23:11,17,.76)+walker(42,15,1)+'<path d="M48 16V2l9 2-9 4" />'+(on?'':'<path d="M18 19h11m-4-4 4 4-4 4" />'),'0 0 60 32');
+}
+function render(view,restoreFocus=false){
+  const {stage,type}=view;
+  const selected=scenes[view.scene];
+  stage.querySelector('.back').src=selected[1];
+  stage.querySelector('.caption').textContent=selected[0];
+  stage.parentElement.querySelector('.state').textContent=view.follow?'Following':'Browsing';
+  const rail=stage.querySelector('.rail');rail.replaceChildren();
+  scenes.forEach(([title,,thumb],i)=>{
+    const row=document.createElement('div');row.className='railrow';
+    const sceneButton=document.createElement('button');sceneButton.className='thumb';sceneButton.title='Browse '+title;sceneButton.setAttribute('aria-label',sceneButton.title);
+    sceneButton.setAttribute('aria-current',String(i===view.scene));sceneButton.innerHTML='<img alt="" src="'+thumb+'">';
+    sceneButton.onclick=()=>{view.scene=i;view.follow=false;render(view);stage.querySelectorAll('.thumb')[i].focus({preventScroll:true})};
+    row.append(sceneButton);rail.append(row);
+    if(i!==presenter)return;
+    const follow=(value)=>{view.follow=value;if(value)view.scene=presenter;render(view,true)};
+    if(type==='switch'){
+      const group=document.createElement('div');group.className='switch';group.setAttribute('role','group');group.setAttribute('aria-label','Audience viewing mode');
+      [false,true].forEach(v=>{const b=document.createElement('button');b.setAttribute('aria-pressed',String(view.follow===v));b.innerHTML=v?flag+'Follow':browse+'Browse';b.setAttribute('aria-label',v?'Follow presenter':'Browse independently');b.onclick=()=>follow(v);group.append(b)});
+      row.append(group);
+    }else{
+      const b=document.createElement('button');b.className='control '+type+(view.follow?' on':'');b.setAttribute('aria-pressed',String(view.follow));b.setAttribute('aria-label','Follow presenter');
+      b.title=view.follow?'Following presenter · click to browse':'Follow presenter';
+      b.innerHTML=type==='trail'?trailIcon(view.follow):(view.follow?check+'Following':flag+'Follow presenter');
+      b.onclick=()=>follow(!view.follow);row.append(b);
+    }
+  });
+  if(restoreFocus)stage.querySelector('.control,.switch [aria-pressed="true"]')?.focus({preventScroll:true});
+}
+const only=new URLSearchParams(location.search).get('concept');
+if(designs.some(d=>d[0]===only))document.body.classList.add('single');
+for(const [id,name,description] of designs){
+  if(document.body.classList.contains('single')&&id!==only)continue;
+  const s=document.createElement('section');s.className='study';s.innerHTML='<h2>'+name+'</h2><p>'+description+'</p><div class="pair"></div>';document.querySelector('#studies').append(s);
+  for(const follow of [false,true]){
+    const panel=document.createElement('div');panel.innerHTML='<div class="state" aria-live="polite"></div><div class="frame"><img class="back" alt=""><div class="rail"></div><span class="caption"></span></div>';
+    s.querySelector('.pair').append(panel);const view={stage:panel.querySelector('.frame'),type:id,follow,scene:follow?presenter:1};views.push(view);render(view);
+  }
+}
+document.querySelector('.advance').onclick=()=>{presenter=(presenter+1)%scenes.length;for(const view of views){if(view.follow)view.scene=presenter;render(view)}};
+</script>
+</html>
