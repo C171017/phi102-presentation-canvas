@@ -6,7 +6,7 @@ import { buildSync } from 'esbuild';
 import { generateVoiceClips } from './generate-voice-clips.mjs';
 import { doorWorldPerformance } from './door-world-performance.mjs';
 
-const voice = '4oeIbMTUt5QeJy4ZX1FC'; // Koichi Yashiro – Deep Cinematic Voice
+const voice = '0Dh7kNo8yRiNwU8UuOH0'; // Jacob L. - Merry Santa & Christmas
 const model = 'eleven_multilingual_v2';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const manifestPath = new URL('../src/cole-voice-clips.json', import.meta.url);
@@ -35,9 +35,9 @@ for (const cue of buildClassroomScript(saved.dialogueStructure)) {
   if (cue.kind || cue.silent || !isDoorWorldScene(cue.scene) || !['Cole', 'Both'].includes(cue.speaker)) continue;
   const text = spokenText(saved.dialogue?.[cue.key] ?? cue.text);
   if (!text) continue;
-  const { input, voiceSettings, timingKey, alignWords, context } = doorWorldPerformance(cue, text, spokenWords);
-  const file = audioName(voice, model, input, timingKey, JSON.stringify(voiceSettings));
-  lines.set(cue.key, { text, input, file, voiceSettings, alignWords, context, scene: cue.scene, languageCode: null });
+  const { voiceSettings, context } = doorWorldPerformance(cue, text);
+  const file = audioName(voice, model, 'en', text, JSON.stringify(voiceSettings), JSON.stringify(context));
+  lines.set(cue.key, { text, input: text, file, voiceSettings, context, scene: cue.scene });
   if (cue.speaker === 'Both') shared.push(cue.key);
 }
 

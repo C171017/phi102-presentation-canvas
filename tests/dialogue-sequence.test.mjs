@@ -141,7 +141,7 @@ test('the sea train comes into focus on the three distinct chat replies', () => 
   ]);
 });
 
-test('every spoken Door World cue in the saved presentation has matching Japanese audio', () => {
+test('every spoken Door World cue in the saved presentation has English audio with word timing', () => {
   const { document } = JSON.parse(readFileSync(new URL('../shared-slides.json', import.meta.url), 'utf8'));
   const folders = { Simone: 'simone', Both: 'simone', Cole: 'cole', Chat: 'door-chat' };
   const manifests = Object.fromEntries([...new Set(Object.values(folders))].map(folder => [folder,
@@ -155,8 +155,11 @@ test('every spoken Door World cue in the saved presentation has matching Japanes
     const folder = folders[cue.speaker];
     const clip = manifests[folder]?.[cue.key];
     assert.equal(clip?.text, text, cue.key);
-    assert.equal(clip.phrases, true, cue.key);
+    assert.equal(clip.phrases, undefined, cue.key);
     assert.equal(clip.words.length, spokenWords(text).length, cue.key);
+    assert.ok(clip.words.every(([start, end], index) =>
+      Number.isFinite(start) && Number.isFinite(end) && start >= (clip.words[index - 1]?.[0] ?? 0) && end > start
+    ), cue.key);
     assert.ok(existsSync(new URL(`../public/voices/${folder}/${clip.file}`, import.meta.url)), cue.key);
     if (cue.scene === 'P2-2a' && cue.speaker === 'Chat') chatFiles.add(clip.file);
   }

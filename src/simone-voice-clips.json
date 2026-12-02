@@ -2010,64 +2010,60 @@
     "phrases": true
   },
   "P2-6:1:14b83u4": {
-    "file": "9b6a8a44ecba7e07b43d.mp3",
+    "file": "62e3c3f92011c143293f.mp3",
     "words": [
       [
         0,
-        0.464
+        0.789
       ]
     ],
-    "text": "You—!",
-    "phrases": true
+    "text": "You—!"
   },
   "P2-6:6:16gg74n": {
-    "file": "97d52faa716dfba83d73.mp3",
+    "file": "cb29aedbb175b624efba.mp3",
     "words": [
       [
-        0.441,
-        0.975
+        0,
+        0.836
       ]
     ],
-    "text": "…Here!",
-    "phrases": true
+    "text": "…Here!"
   },
   "P2-6:9:1g49b4": {
-    "file": "5e5886604523e88bc196.mp3",
+    "file": "7f3ca80fe782e2df90b9.mp3",
     "words": [
       [
         0,
-        1.962
+        0.255
       ],
       [
-        0,
-        1.962
+        0.313,
+        0.592
       ],
       [
-        0,
-        1.962
+        0.639,
+        0.824
       ],
       [
-        0,
-        1.962
+        0.894,
+        1.533
       ]
     ],
-    "text": "Our words must mean!",
-    "phrases": true
+    "text": "Our words must mean!"
   },
   "P2-6:14:19q0aiu": {
-    "file": "7d6ce150a8fc3dfba6af.mp3",
+    "file": "622cf71f27a1efada04a.mp3",
     "words": [
       [
         0,
-        0.836
+        0.209
       ],
       [
-        0,
-        0.836
+        0.302,
+        1.858
       ]
     ],
-    "text": "we remember!",
-    "phrases": true
+    "text": "we remember!"
   },
   "P2-6:17:y6g2gg": {
     "file": "072b54bd0725900f80c0.mp3",
@@ -2664,34 +2660,33 @@
     ]
   },
   "P2-2a:0:ah0glq": {
-    "file": "d72cbe56f797fba17c13.mp3",
+    "file": "9a7e302e795f52e5bc8d.mp3",
     "words": [
       [
         0,
-        3.657
+        0.186
       ],
       [
-        0,
-        3.657
+        0.244,
+        0.43
       ],
       [
-        0,
-        3.657
+        0.499,
+        0.824
       ],
       [
-        0,
-        3.657
+        0.882,
+        0.998
       ],
       [
-        0,
-        3.657
+        1.08,
+        1.347
       ],
       [
-        0,
-        3.657
+        1.405,
+        2.136
       ]
     ],
-    "text": "They keep calling my world fake.",
-    "phrases": true
+    "text": "They keep calling my world fake."
   }
 }

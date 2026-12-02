@@ -12,6 +12,7 @@ const doorVoice = 'OSwaPSNdfituxkWcjlkR'; // Kano - Cute & Anime
 const doorModel = 'eleven_multilingual_v2';
 const manifestPath = new URL('../src/simone-voice-clips.json', import.meta.url);
 const audioDirectory = new URL('../public/voices/simone/', import.meta.url);
+const doorOnly = process.argv.includes('--door-world');
 const sceneFilter = process.argv.find(arg => arg.startsWith('--scene='))?.slice('--scene='.length);
 
 // Use the saved presentation cues.
@@ -46,14 +47,15 @@ for (const cue of cues) {
   const edited = saved.dialogue?.[cue.key];
   const text = spokenText(edited ?? cue.text);
   const isDoor = isDoorWorldScene(cue.scene);
+  if (doorOnly && !isDoor) continue;
   const id = isDoor ? cue.key : text;
   if (!text || lines.has(id)) continue;
   if (isDoor) {
-    const { input, voiceSettings, timingKey, alignWords, context } = doorWorldPerformance(cue, text, spokenWords);
-    const file = createHash('sha256').update([doorVoice, doorModel, input, timingKey, JSON.stringify(voiceSettings)].join('\0'))
+    const { voiceSettings, context } = doorWorldPerformance(cue, text);
+    const file = createHash('sha256').update([doorVoice, doorModel, 'en', text, JSON.stringify(voiceSettings), JSON.stringify(context)].join('\0'))
       .digest('hex').slice(0, 20) + '.mp3';
     lines.set(id, {
-      text, input, file, voiceSettings, alignWords, context, scene: cue.scene, voice: doorVoice, model: doorModel, languageCode: null,
+      text, input: text, file, voiceSettings, context, scene: cue.scene, voice: doorVoice, model: doorModel,
     });
     continue;
   }
@@ -64,6 +66,6 @@ for (const cue of cues) {
 
 const door = [...lines.values()].filter(line => isDoorWorldScene(line.scene)).length;
 await generateVoiceClips({
-  lines, voice, model, manifestPath, audioDirectory, spokenWords, preserveOtherClips: Boolean(sceneFilter),
+  lines, voice, model, manifestPath, audioDirectory, spokenWords, preserveOtherClips: doorOnly || Boolean(sceneFilter),
   describe: `${lines.size} clips (${door} Door World)`,
 });

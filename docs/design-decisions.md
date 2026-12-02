@@ -3241,3 +3241,12 @@ Recorded in Pacific time.
 > pls make the card pop up synced too for like presneter 's 's pop up
 
 Viewers following the presenter see first appearances and side-rail card reviews. The presenter controls the shared popup, and a viewer who rejoins sees the card currently open.
+
+
+## 2026-12-02T14:27:31-08:00 · Use English dialogue in Door World
+
+Decision recorded in Pacific time in the [Door World English dub chat](codex://threads/01a238d9-ebfb-7d83-9412-306bafa185d0).
+
+> first pls use the eleven lab API to generate the voices for like the JP part change them to english, and as for simone we alraedy have a voice and for cole try this one isent in the screen shot
+
+Use the saved English dialogue for the Door World dub. Keep Kano as Simone and audition Jacob L. - Merry Santa & Christmas as Cole. Keep Koji, Unya, and Satoru as three distinct Chat voices speaking “Agree.” in English. Use each clip’s spoken-word timings for the highlights.

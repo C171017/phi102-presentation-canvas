@@ -1,35 +1,32 @@
 {
   "P2-2a:3:vtdhwj": {
-    "file": "1ddc74fb076851724c52.mp3",
+    "file": "7a7c2fc7e12a1b02dd14.mp3",
     "words": [
       [
         0,
-        0.731
+        0.697
       ]
     ],
-    "text": "Agree.",
-    "phrases": true
+    "text": "Agree."
   },
   "P2-2a:4:vtdhwj": {
-    "file": "5b5ed672c3ae305b3256.mp3",
+    "file": "9307afefd57c71811a03.mp3",
     "words": [
       [
         0,
-        0.592
+        0.882
       ]
     ],
-    "text": "Agree.",
-    "phrases": true
+    "text": "Agree."
   },
   "P2-2a:5:vtdhwj": {
-    "file": "4a72a299553222612ec0.mp3",
+    "file": "a02b8698cc2b51ac9382.mp3",
     "words": [
       [
         0,
-        0.65
+        0.743
       ]
     ],
-    "text": "Agree.",
-    "phrases": true
+    "text": "Agree."
   }
 }

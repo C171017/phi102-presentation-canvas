@@ -30,11 +30,11 @@ for (const cue of buildClassroomScript(saved.dialogueStructure)) {
   const text = spokenText(saved.dialogue?.[cue.key] ?? cue.text);
   if (!text) continue;
   const voice = trainReplyVoices.get(cue.sourceNumber);
-  if (!voice) throw new Error(`Choose a Japanese voice for Chat cue ${cue.key}.`);
-  const { input, voiceSettings, timingKey, alignWords, context } = doorWorldPerformance(cue, text, spokenWords);
-  const file = createHash('sha256').update([voice, model, input, timingKey, JSON.stringify(voiceSettings)].join('\0'))
+  if (!voice) throw new Error(`Choose a voice for Chat cue ${cue.key}.`);
+  const { voiceSettings } = doorWorldPerformance(cue, text);
+  const file = createHash('sha256').update([voice, model, 'en', text, JSON.stringify(voiceSettings)].join('\0'))
     .digest('hex').slice(0, 20) + '.mp3';
-  lines.set(cue.key, { text, input, file, voice, voiceSettings, alignWords, context, scene: cue.scene, languageCode: 'ja' });
+  lines.set(cue.key, { text, input: text, file, voice, voiceSettings, scene: cue.scene });
 }
 
 await generateVoiceClips({
