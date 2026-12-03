@@ -3,7 +3,7 @@ export const foundationalismScene = 'regress-foundationalism';
 
 export const regressDetours = [
   { scene: 'regress-skepticism', character: 'Pyrrho', theory: 'Skepticism' },
-  { scene: 'regress-infinitism', character: 'Peirce', theory: 'Infinitism' },
+  { scene: 'regress-infinitism', character: 'Peter Klein', theory: 'Infinitism' },
   { scene: 'regress-coherentism', character: 'Neurath', theory: 'Coherentism' },
 ] as const;
 

@@ -20,8 +20,8 @@ const artworkSpeakers: Record<string, Record<string, Bounds>> = {
   'L4-pyrrho-at-the-bog-y-refined': {
     Pyrrho: [57, 20, 126, 129], Y: [181, 46, 40, 41],
   },
-  'L4-peirce-on-turtles-two-ys': {
-    Peirce: [137, 2, 104, 123], Y1: [241, 14, 27, 30], Y2: [267, 27, 29, 28],
+  'L4-klein-nets-all-the-way-down': {
+    Klein: [72, 13, 79, 99], Y1: [171, 6, 29, 27], Y2: [201, 19, 28, 26],
   },
   'L4-neurath-on-deck-three-ys-sowhat': {
     Neurath: [33, 12, 136, 131],

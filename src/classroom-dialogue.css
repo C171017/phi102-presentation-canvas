@@ -202,7 +202,7 @@
 .transcript-row:is([data-speaker="Woman"], [data-speaker="Lookout"]) { color: #c8e8a4; }
 .transcript-row:is([data-speaker="Professor Lin"], [data-speaker="Guardian"], [data-speaker="Neurath"],
   [data-speaker="Fleet lookout"], [data-speaker="Fleet lookout, across the water"]) { color: #9de5d6; }
-.transcript-row[data-speaker="Peirce"] { color: #ffc999; }
+.transcript-row[data-speaker="Klein"] { color: #ffc999; }
 .transcript-row[data-cue-kind] { color: #b8c8d5; font-style: italic; }
 .transcript-row[data-speaker="Question mark"] { color: #9de5d6; }
 .transcript-row[data-speaker="Moore"] { color: #ffd58e; }

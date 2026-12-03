@@ -29,5 +29,9 @@
   background: url('./assets/dialogue-speaker-profiles.webp') no-repeat;
   background-size: 500% 400%;
 }
+.dialogue-speaker[data-speaker='Klein'] .dialogue-speaker-face {
+  background-image: url('./assets/dialogue-speaker-klein.webp');
+  background-size: contain;
+}
 :is(.dialogue-words, .transcript-line) { min-width: 0; }
 .has-dialogue-speaker > :is(.dialogue-words, .transcript-line) { grid-column: 2; }

@@ -19,7 +19,7 @@ const cast: Readonly<Record<string, number>> = {
   SOWHAT: 10,
   Prophecy: 11,
   Pyrrho: 12,
-  Peirce: 13,
+  Klein: 13,
   Neurath: 14,
   Descartes: 15,
   Stranger: 16,
@@ -42,6 +42,7 @@ export function showDialogueSpeaker(element: HTMLElement, speaker?: SpeakerAppea
   element.replaceChildren();
   element.hidden = !speaker;
   if (!speaker) return;
+  element.dataset.speaker = speaker.id;
   const name = document.createElement('span');
   name.className = 'dialogue-speaker-name';
   name.textContent = speaker.name;

@@ -101,8 +101,9 @@ export const openingNotes: Record<string, SlideNotes> = {
     points: [
       'The chain has no final premise, and no reason repeats.',
       'Greco raises a practical objection. A person defending a belief has only a finite time to give reasons.',
+      'Klein allows provisional justification if you base your belief on a good reason and further reasons remain available.',
     ],
-    source: 'Greco · §§1, 2.1, pp. 426–427',
+    source: 'Klein (1999), pp. 297–300, 315–316 · Greco, §§1, 2.1',
   },
   'regress-coherentism': {
     title: 'Coherentism',
