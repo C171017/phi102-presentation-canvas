@@ -7,13 +7,14 @@ import { buildSync } from 'esbuild';
 
 const bundle = buildSync({
   stdin: {
-    contents: "export * from './classroom-cues'; export * from './live-protocol'; export { slides, legendById } from './slide-content'; export { doorAssemblyFrames } from './door-assembly'; export { createDialogueFrame } from './dialogue-frame'; export { spokenText, spokenWords } from './timed-voice-words'; export { isDoorWorldScene } from './simone-voice-lines';",
+    contents: "export * from './classroom-cues'; export * from './live-protocol'; export * from './slide-content'; export { doorAssemblyFrames } from './door-assembly'; export { createDialogueFrame } from './dialogue-frame'; export { spokenText, spokenWords } from './timed-voice-words'; export { isDoorWorldScene } from './simone-voice-lines';",
     resolveDir: fileURLToPath(new URL('../src/', import.meta.url)),
   },
   bundle: true, write: false, format: 'esm',
 });
 const { authoredCues, buildClassroomScript, customCueNumber, inkPassageStarts, joinInkPassageEdits,
   firstPresentationCue, establishingCueOffset, transcriptPreviewCue, customCueOffset, slides, legendById, doorAssemblyFrames,
+  earlierLegendStart, isEarlierLegendSlide, storyStepDestination, whypocalypseSlide,
   createDialogueFrame, isDoorWorldScene, spokenText, spokenWords } =
   await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
 
@@ -331,4 +332,22 @@ test('the Regress Problem keeps its artwork and saved cue identities through the
     [added.key, cues[first.number + 1].key]);
   assert.equal(result[first.number].background, undefined);
   assert.ok(result.every(line => line.key !== first.key));
+});
+
+test('the live route skips the earlier legend in both directions and the optional route rejoins the title card', () => {
+  const beforeOpening = earlierLegendStart - 1;
+  const regress = whypocalypseSlide - 1;
+  assert.equal(slides[beforeOpening].members[0], 'contemporary-heading');
+  assert.equal(slides[earlierLegendStart].members[0], 'L0');
+  assert.equal(slides[regress].members[0], 'L2');
+  assert.equal(slides[whypocalypseSlide].members[0], 'L3-continued');
+  assert.ok(isEarlierLegendSlide(earlierLegendStart));
+  assert.ok(isEarlierLegendSlide(regress));
+  assert.ok(!isEarlierLegendSlide(whypocalypseSlide));
+  assert.equal(storyStepDestination(beforeOpening, earlierLegendStart), whypocalypseSlide);
+  assert.equal(storyStepDestination(whypocalypseSlide, regress), beforeOpening);
+  assert.equal(storyStepDestination(earlierLegendStart, beforeOpening), earlierLegendStart);
+  assert.equal(storyStepDestination(earlierLegendStart, regress), regress);
+  assert.equal(storyStepDestination(regress, whypocalypseSlide), whypocalypseSlide);
+  assert.equal(storyStepDestination(whypocalypseSlide, whypocalypseSlide + 1), whypocalypseSlide + 1);
 });

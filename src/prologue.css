@@ -1,0 +1,109 @@
+.prologue-film {
+  --film-top: max(67px, calc(env(safe-area-inset-top) + 52px));
+  --film-gap: clamp(9px, 2dvh, 19px);
+  --film-sprocket: clamp(13px, 2.7vw, 29px);
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--film-gap);
+  padding: var(--film-top) clamp(76px, 8vw, 110px) max(18px, 4dvh, env(safe-area-inset-bottom));
+  color: #fff0d8;
+  background: radial-gradient(ellipse at 50% 42%, #34312d, #1b1a18 75%);
+  text-align: center;
+}
+.prologue-film[hidden], .prologue-film .slide-paper-link[hidden] { display: none; }
+.prologue-film::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  background: var(--slide-grain) 0 0 / 135px 135px;
+  opacity: .25;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+.prologue-film-heading {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+.prologue-film-heading p {
+  margin: 0;
+  color: #e5ba80;
+  font: 650 12px/1.2 system-ui, sans-serif;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+.prologue-film-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.prologue-film h2 {
+  margin: 0;
+  font: 500 clamp(24px, 3.45vw, 42px)/1.07 Georgia, serif;
+  text-wrap: balance;
+}
+.prologue-film .slide-paper-link { flex: none; width: 32px; height: 32px; padding: 5px; }
+.prologue-film-frame-area {
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.prologue-film-frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--film-sprocket) minmax(0, 1fr) var(--film-sprocket);
+  inline-size: min(100cqw, calc(max(0px, 100cqh - 4px) * 1672 / 941 + 2 * var(--film-sprocket)), 1100px);
+  border-block: 2px solid #634f39;
+  background: #231e18;
+  box-shadow: 0 12px 28px #0f0d0b80;
+}
+.prologue-film-frame::before,
+.prologue-film-frame::after {
+  content: '';
+  margin-inline: 25%;
+  background: repeating-linear-gradient(to bottom, transparent 0 7px, #a48663 7px 15px, transparent 15px 24px);
+}
+.prologue-film-art { position: relative; }
+.prologue-film-art::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: radial-gradient(ellipse, transparent 44%, #1f140b44), var(--slide-grain) 0 0 / 135px 135px;
+  mix-blend-mode: multiply;
+  opacity: .27;
+  pointer-events: none;
+}
+.prologue-film-art img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  filter: saturate(.55) sepia(.32) contrast(1.06);
+}
+.prologue-film-description {
+  justify-self: center;
+  max-inline-size: 57ch;
+  margin: 0;
+  color: #f2e2c9;
+  font: 400 clamp(15px, 2vw, 21px)/1.42 Georgia, serif;
+  text-wrap: pretty;
+}
+#presentation-shell:has(.presenter-follow-control:not([hidden])) .prologue-film {
+  --film-top: max(103px, calc(env(safe-area-inset-top) + 103px));
+}
+@media (max-width: 680px) {
+  .prologue-film { padding-inline: 86px 16px; }
+  #presentation-shell:has(.dev-role-picker, .presenter-follow-control:not([hidden])) .prologue-film {
+    --film-top: max(148px, calc(env(safe-area-inset-top) + 148px));
+  }
+}
+@media (max-height: 480px) {
+  .prologue-film { --film-gap: 7px; padding-block-end: 12px; }
+  .prologue-film h2 { font-size: 23px; }
+  .prologue-film-description { font-size: 14px; }
+}

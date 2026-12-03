@@ -3250,3 +3250,37 @@ Decision recorded in Pacific time in the [Door World English dub chat](codex://t
 > first pls use the eleven lab API to generate the voices for like the JP part change them to english, and as for simone we alraedy have a voice and for cole try this one isent in the screen shot
 
 Use the saved English dialogue for the Door World dub. Keep Kano as Simone and audition Jacob L. - Merry Santa & Christmas as Cole. Keep Koji, Unya, and Satoru as three distinct Chat voices speaking “Agree.” in English. Use each clip’s spoken-word timings for the highlights.
+
+## 2026-12-02T18:47:48-08:00 · Go from the opening video to The Whypocalypse
+
+Decision recorded in Pacific time in the [presentation chat](codex://threads/01a239cb-7642-76c2-b010-e50f06c5bff8).
+
+> during discussion we desicded to have all the slides after the intro and before the the whypoclapse (exlsuevi ) to be not rpesetned for the live show, so waht we gonna do is taht after op go strainging to teh whypocalipse part while offere a button where if you click that button you can view those intermediate sldies that we inteneded to hide, and for that part add a little bit of like grain effect to make it seem mlike somethign historical and lengentype while offerel ike an exit for that section where you can exit to go back to the why poclpase part, it is live on 5182
+
+The OP leads into The Whypocalypse title card. The Earlier legend button opens The Law of Ink and The Regress Problem, including their existing passages. These slides use a fine grain and a warm tint. Back to The Whypocalypse returns to the title card from either slide.
+
+## 2026-12-02T18:53:38-08:00 · Remove the Whypocalypse caption box
+
+Decision recorded in Pacific time in the [presentation chat](codex://threads/01a239cb-7642-76c2-b010-e50f06c5bff8).
+
+> like first remove the the whopocalpse box and then tell me what are the ones you can think of i want to be somehtign like a film industry techinical term or like sotryitelling techinical term
+
+Remove the boxed title and its paper-link icon from The Whypocalypse artwork. Keep Earlier legend as the button label while reviewing alternatives.
+
+## 2026-12-02T18:54:57-08:00 · Label the button Prologue
+
+Decision recorded in Pacific time in the [presentation chat](codex://threads/01a239cb-7642-76c2-b010-e50f06c5bff8).
+
+> maybe like use 1 but without Watch the, just the Prologue itself
+
+Use Prologue in place of Earlier legend on The Whypocalypse.
+
+## 2026-12-02T19:00:13-08:00 · Present the prologue as archival film
+
+Decision recorded in Pacific time in the [presentation chat](codex://threads/01a239cb-7642-76c2-b010-e50f06c5bff8).
+
+> let's use archival film then
+>
+> But then like we remove the diaglou box and try to bascially ahve appripatei descirtip n for each slide you can reference the dialoug box, while keep only like the regress problme part of the apper hyperlink (only that one, only the regress probelm one
+
+Frame The Law of Ink and The Regress Problem with film sprockets, a warm tint, and grain. Give each slide a short scene description beneath the illustration. In the prologue, keep a single link to the paper at The Regress Problem title and let the navigation advance by slide.

@@ -10,11 +10,12 @@ import { initializeVersionPairings } from './version-pairing-cards';
 import { createConnections } from './connections';
 import { createSlideNavigation } from './slides';
 import { createPageExit } from './page-exit';
-import { legendById, slides } from './slide-content';
+import { isEarlierLegendSlide, legendById, slides, whypocalypseScene, whypocalypseSlide } from './slide-content';
 import { addLegendAnchors } from './ink-ocean-entries';
 import { createClassroomDialogue } from './classroom-dialogue';
 import { createOpeningGuide } from './opening-guide';
 import { createOpeningVideo } from './opening-video';
+import { createPrologue } from './prologue';
 import openingMedia from './opening-media.json';
 import type { PresentationCues } from './live-protocol';
 import { createLocalQuizVotes } from './local-quiz-votes';
@@ -83,13 +84,12 @@ const role = hostedPresenter ? 'presenter' : hostedRoom ? 'audience'
 declare const __LOCAL_OPENING_VIDEO__: string;
 const localOpening = localDev && (role === 'editor' || role === 'presenter');
 const quizEnabled = role !== 'presenter';
-const openScene = (id: string, immediate = false) => {
+const openScene = (id: string) => {
   const index = slides.findIndex(slide => slide.members[0] === id);
-  if (immediate) slideNavigation.cutTo(index);
-  else slideNavigation.open(index);
+  slideNavigation.openStoryStep(index);
 };
 const openingVideo = liveMode || localLivePreview || localOpening
-  ? createOpeningVideo(backdrop, (localOpening && __LOCAL_OPENING_VIDEO__) || openingMedia.path, () => openScene('L0', true), {
+  ? createOpeningVideo(backdrop, (localOpening && __LOCAL_OPENING_VIDEO__) || openingMedia.path, () => slideNavigation.cutTo(whypocalypseSlide), {
     viewerControls: publicPreview || role === 'audience',
     showSkip: role === 'editor' || publicPreview || role === 'audience',
     reportPlayback: localDev && role === 'presenter'
@@ -102,11 +102,9 @@ const openingDialogue = createClassroomDialogue(backdrop, navigation, quizEnable
     ? createLocalQuizVotes(role === 'audience' || playsOpeningCamera, liveMode) : undefined,
   role === 'presenter', openingVideo?.play, sharedCopy, key => slideDocument()?.dialogue?.[key],
   () => slideDocument()?.dialogueStructure, () => !playsOpeningCamera || Boolean(room?.isFollowingPresenter()));
+const prologue = createPrologue(viewport);
 let currentIndex = -1;
-const sharedPageCopy = createPaperMiniSlide(key => {
-  if (key === 'L3-continued') return { sections: [{ kind: 'heading', text: 'The Whypocalypse' }] };
-  return sharedCopy(key);
-});
+const sharedPageCopy = createPaperMiniSlide(sharedCopy);
 sharedPageCopy.element.classList.add('shared-page-copy');
 sharedPageCopy.element.hidden = true;
 backdrop.append(sharedPageCopy.element);
@@ -115,7 +113,7 @@ let canvasTitleLink: HTMLElement | undefined;
 function showSharedPageCopy() {
   const slide = slides[currentIndex];
   const id = slide?.members[0];
-  const entry = id && sharedSlideByKey.get(id);
+  const entry = id && id !== whypocalypseScene && !isEarlierLegendSlide(currentIndex) && sharedSlideByKey.get(id);
   const links = id && slidePaperLinks[id];
   const savedPage = entry && !entry.panel && sharedCopy(entry.key);
   const titleInFrame = slide && (!('frameMembers' in slide) || slide.frameMembers?.some(member => member === id));
@@ -123,7 +121,7 @@ function showSharedPageCopy() {
     ? document.getElementById(entry.key)?.querySelector(':scope > :is([role="heading"], h2)')
     : undefined;
   // Some artwork-led slides have no heading in the camera frame.
-  const caption = id === 'L3-continued' || (entry && links && !entry.panel && !savedPage && !canvasTitle);
+  const caption = entry && links && !entry.panel && !savedPage && !canvasTitle;
   sharedPageCopy.element.hidden = !(caption || savedPage);
   sharedPageCopy.element.classList.toggle('is-artwork-caption', Boolean(caption));
   if ((caption || savedPage) && entry) sharedPageCopy.show(entry.key);
@@ -157,7 +155,8 @@ const slideNavigation = createSlideNavigation(world, showSlideFrame, index => {
   viewport.toggleAttribute('data-regress-flashback', Boolean(legend));
   viewport.toggleAttribute('data-door-memory', id === 'P2-2a');
   if (!legend || !legend.background) viewport.style.removeProperty('--regress-background');
-  openingDialogue.showScene(id, viewport.classList.contains('from-canvas'));
+  const showingPrologue = prologue.show(id);
+  openingDialogue.showScene(showingPrologue ? undefined : id, viewport.classList.contains('from-canvas'));
   showSharedPageCopy();
   if (id === 'before-lecture' || id === 'contemporary-heading') openingVideo?.preload();
   openingVideo?.close();

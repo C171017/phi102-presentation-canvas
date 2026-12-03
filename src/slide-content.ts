@@ -1,7 +1,7 @@
 import { castIds } from './cast-ids';
 import { mapPairings, pairingView, versionPairings } from './version-pairings';
 
-import { inkPassages, legendSlides, type InkOceanScene } from './ink-ocean-scenes';
+import { inkPassages, legendSlides, openingInkScene, type InkOceanScene } from './ink-ocean-scenes';
 
 export { legendSlides };
 export const legendById = new Map<string, InkOceanScene>(legendSlides.map(scene => [scene.id, scene]));
@@ -40,3 +40,17 @@ export const slides = [
   { title: 'Different Versions', description: 'Four ways context can shape foundational justification', members: ['aim-versions'] },
   { title: 'Applications', description: 'How flexible foundations can explain access to our own grounds', members: ['aim-applications'], frameMembers: ['access-heading', 'access-principle', 'access-doubt', 'home-heading', 'home-weather', 'mobile-heading', 'mobile-scene'] },
 ] as const;
+
+export const whypocalypseScene = 'L3-continued';
+export const whypocalypseSlide = slides.findIndex(slide => slide.members[0] === whypocalypseScene);
+export const earlierLegendStart = slides.findIndex(slide => slide.members[0] === openingInkScene);
+
+export function isEarlierLegendSlide(index: number) {
+  return index >= earlierLegendStart && index < whypocalypseSlide;
+}
+
+export function storyStepDestination(from: number, to: number) {
+  if (isEarlierLegendSlide(from)) return to < earlierLegendStart ? from : to;
+  if (isEarlierLegendSlide(to)) return from === whypocalypseSlide ? earlierLegendStart - 1 : whypocalypseSlide;
+  return to;
+}

@@ -1,6 +1,6 @@
 import type { CameraView } from './layout';
 
-import { slides } from './slide-content';
+import { earlierLegendStart, isEarlierLegendSlide, slides, storyStepDestination, whypocalypseSlide } from './slide-content';
 import { createSlideProgress } from './slide-progress';
 import { inkPassages } from './ink-ocean-scenes';
 import { trialArt } from './trial-art';
@@ -19,6 +19,7 @@ export function createSlideNavigation(world: HTMLElement, navigate: (view: Camer
   onChange: (index: number) => void, onBrowse: () => void) {
   const viewport = world.parentElement!;
   const progress = document.querySelector<HTMLElement>('#slide-progress')!;
+  const pagingButtons = document.querySelectorAll<HTMLButtonElement>('.legend-paging button');
   const transcript = document.querySelector<HTMLElement>('.transcript-panel')!;
   const groups = slides.map(({ members }) => members.map(id => document.getElementById(id)!));
   const framingGroups = slides.map((slide, index) => 'frameMembers' in slide && slide.frameMembers
@@ -38,7 +39,15 @@ export function createSlideNavigation(world: HTMLElement, navigate: (view: Camer
   let verdictFilm: HTMLVideoElement | undefined;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  const slideProgress = createSlideProgress(progress, index => browseTo(index));
+  const earlierLegendButton = document.createElement('button');
+  earlierLegendButton.type = 'button';
+  earlierLegendButton.className = 'earlier-legend-button';
+  earlierLegendButton.hidden = true;
+  earlierLegendButton.addEventListener('click', () => {
+    browseTo(isEarlierLegendSlide(visible) ? whypocalypseSlide : earlierLegendStart);
+  });
+  progress.closest('#presentation-navigation')!.prepend(earlierLegendButton);
+  const slideProgress = createSlideProgress(progress, index => browseTo(index), earlierLegendButton);
 
   const indexById = new Map<string, number>(slides.map(({ members }, index) => [members[0], index]));
   groups.forEach((group, index) => {
@@ -151,11 +160,17 @@ export function createSlideNavigation(world: HTMLElement, navigate: (view: Camer
       verdictFilm.src = '/generated/backgrounds/ink-ocean/court-to-coast-kling4.mp4';
       verdictFilm.setAttribute('aria-hidden', 'true');
     }
+    const earlierLegend = isEarlierLegendSlide(next);
     viewport.classList.toggle('is-page-focused', next >= 0);
-    if (next >= 0 && next !== lastVisited) {
-      lastVisited = next;
-      slideProgress.showCurrent(next);
-    }
+    pagingButtons.forEach((button, index) => {
+      const label = `${index === 0 ? 'Previous' : 'Next'} ${earlierLegend ? 'slide' : 'cue'}`;
+      button.setAttribute('aria-label', label);
+      button.title = label;
+    });
+    earlierLegendButton.hidden = !earlierLegend && next !== whypocalypseSlide;
+    earlierLegendButton.textContent = earlierLegend ? 'Back to The Whypocalypse' : 'Prologue';
+    if (next >= 0) lastVisited = next;
+    slideProgress.showCurrent(lastVisited, earlierLegend);
     onChange(next);
   }
 
@@ -258,7 +273,14 @@ export function createSlideNavigation(world: HTMLElement, navigate: (view: Camer
   function step(direction: number) {
     const from = requested?.index ?? entering ?? lastVisited;
     const index = from === -1 ? 0 : Math.max(0, Math.min(slides.length - 1, from + direction));
-    browseTo(index);
+    openStoryStep(index);
+  }
+
+  function openStoryStep(index: number) {
+    if (!framingGroups[index]) return;
+    const from = requested?.index ?? entering ?? lastVisited;
+    const destination = storyStepDestination(from, index);
+    if (destination !== from || visible < 0) browseTo(destination);
   }
 
   function browseTo(index: number, fromCanvas = false, immediate = false) {
@@ -273,7 +295,7 @@ export function createSlideNavigation(world: HTMLElement, navigate: (view: Camer
   }
 
   return {
-    measure, refit, update, open: browseTo, step, entryFor, cancelOpening,
+    measure, refit, update, open: browseTo, openStoryStep, step, entryFor, cancelOpening,
     openFromRoom(index: number) {
       // A new room target can arrive before a local camera transition settles.
       if (entering !== index) entering = undefined;

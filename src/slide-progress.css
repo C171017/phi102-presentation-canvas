@@ -1,4 +1,6 @@
 #presentation-navigation {
+  --section-width: 86px;
+  --section-top: max(clamp(12px, 2.5dvh, 24px), env(safe-area-inset-top));
   position: absolute;
   inset: 0;
   z-index: 6;
@@ -7,8 +9,6 @@
 #presentation-shell:has(> .trial-entrance-fade) > #presentation-navigation { z-index: 31; }
 .presentation-rail {
   --section-stack-space: 340px;
-  --section-width: 86px;
-  --section-top: max(clamp(12px, 2.5dvh, 24px), env(safe-area-inset-top));
   position: absolute;
   inset-block-start: var(--section-top);
   inset-block-end: clamp(8px, calc(100% - var(--section-stack-space) - var(--section-top)), calc(var(--transcript-height) + var(--transcript-bottom)));
@@ -236,6 +236,33 @@
 .legend-paging button + button::before { rotate: 135deg; }
 #presentation-navigation .legend-paging button:is(:hover, :focus-visible) { background: #465654; }
 .legend-paging button:focus-visible { outline: 2px solid #fff1bd; outline-offset: -3px; }
+
+.earlier-legend-button {
+  position: absolute;
+  inset-block-start: var(--section-top);
+  inset-inline-start: calc(var(--section-width) + 20px);
+  min-height: 36px;
+  max-inline-size: calc(100% - var(--section-width) - 30px);
+  padding: 6px 12px;
+  border: 1px solid #b69562;
+  border-radius: 7px;
+  background: #242121;
+  color: #fae3b8;
+  box-shadow: 0 2px 8px #17130e60;
+  font: 600 13px/1.2 system-ui, sans-serif;
+  text-align: start;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.earlier-legend-button:hover { background: #41342a; }
+.earlier-legend-button:focus-visible { outline: 2px solid #fff1bd; outline-offset: 2px; }
+
+@media (max-width: 680px) {
+  #presentation-shell:has(.dev-role-picker, .presenter-follow-control:not([hidden])) .earlier-legend-button {
+    inset-block-start: max(101px, calc(env(safe-area-inset-top) + 101px));
+  }
+}
 
 @media (max-height: 540px) {
   .presentation-rail { --section-stack-space: 190px; }

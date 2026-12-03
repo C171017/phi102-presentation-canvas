@@ -1,4 +1,4 @@
-import { legendById, slides } from './slide-content';
+import { isEarlierLegendSlide, legendById, slides } from './slide-content';
 import { slideProgressIcon } from './slide-progress-icons';
 import { createPresenterFollowControl } from './presenter-follow';
 import unitransPreview from './assets/section-previews/unitrans.webp';
@@ -43,7 +43,7 @@ function createPresenceSlot() {
   };
 }
 
-export function createSlideProgress(rail: HTMLElement, open: (index: number) => void) {
+export function createSlideProgress(rail: HTMLElement, open: (index: number) => void, earlierLegendButton: HTMLButtonElement) {
   const railBounds = rail.closest('.presentation-rail')!;
   const sections = sectionStarts.map(([, title, preview], index) => {
     if (!preview) return;
@@ -102,10 +102,12 @@ export function createSlideProgress(rail: HTMLElement, open: (index: number) => 
     if (!expanded) return;
     const available = railBounds.getBoundingClientRect();
     const heading = expanded.heading.getBoundingClientRect();
-    expanded.flyout.style.setProperty('--slide-flyout-space', `${available.height}px`);
+    const minimumTop = earlierLegendButton.hidden ? available.top :
+      Math.max(available.top, earlierLegendButton.getBoundingClientRect().bottom + 8);
+    expanded.flyout.style.setProperty('--slide-flyout-space', `${Math.max(0, available.bottom - minimumTop)}px`);
     const height = expanded.flyout.getBoundingClientRect().height;
     const center = heading.top + heading.height / 2;
-    const top = Math.max(available.top, Math.min(center - height / 2, available.bottom - height));
+    const top = Math.max(minimumTop, Math.min(center - height / 2, available.bottom - height));
     expanded.flyout.style.setProperty('--slide-flyout-top', `${top - heading.top}px`);
     placePresenter();
   }
@@ -149,7 +151,8 @@ export function createSlideProgress(rail: HTMLElement, open: (index: number) => 
     button.className = 'slide-progress-page';
     button.dataset.slide = slideId;
     // Keep every button indexed for the paper pane and live presenter state.
-    row.hidden = button.hidden = !section || (sectionStarts[sectionIndex][0] === 'P1' && !legendById.has(slideId));
+    button.hidden = !section || (sectionStarts[sectionIndex][0] === 'P1' && !legendById.has(slideId));
+    row.hidden = button.hidden || isEarlierLegendSlide(index);
     button.setAttribute('aria-label', `Slide ${index + 1} of ${slides.length}: ${title}`);
     const label = document.createElement('span');
     label.className = 'slide-progress-label';
@@ -189,9 +192,9 @@ export function createSlideProgress(rail: HTMLElement, open: (index: number) => 
     }
 
     const totals = new Map<ProgressSection | undefined, number>();
-    buttons.forEach(({ row, title, section, presence }, index) => {
+    buttons.forEach(({ button, title, section, presence }, index) => {
       const count = audienceCounts?.[index] ?? 0;
-      presence.showAudience(row.hidden ? 0 : count, title);
+      presence.showAudience(button.hidden ? 0 : count, title);
       totals.set(section, (totals.get(section) ?? 0) + count);
     });
     for (const section of visibleSections) section.presence.showAudience(totals.get(section) ?? 0, section.title);
@@ -238,18 +241,20 @@ export function createSlideProgress(rail: HTMLElement, open: (index: number) => 
     if (event.button === 0 && expanded && !rail.contains(event.target as Node)) expand();
   });
 
-  function showCurrent(index: number) {
+  function showCurrent(index: number, browsingEarlierLegend: boolean) {
     const current = buttons[index];
-    for (const [position, { button }] of buttons.entries()) {
+    for (const [position, { button, row }] of buttons.entries()) {
+      if (isEarlierLegendSlide(position)) row.hidden = !browsingEarlierLegend;
       if (position === index) button.setAttribute('aria-current', 'step');
       else button.removeAttribute('aria-current');
     }
     for (const section of visibleSections) {
-      const active = section === current.section;
+      const active = section === current?.section;
       section.heading.classList.toggle('is-current-section', active);
-      if (active) section.heading.setAttribute('aria-description', current.button.getAttribute('aria-label') ?? '');
+      if (active && current) section.heading.setAttribute('aria-description', current.button.getAttribute('aria-label') ?? '');
       else section.heading.removeAttribute('aria-description');
     }
+    fitFlyout();
   }
 
   return { showCurrent, showPresence };

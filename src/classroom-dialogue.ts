@@ -22,7 +22,7 @@ import portrait from './assets/professor-lin-classroom.webp';
 import simoneCard from './assets/courtroom-reveals/simone-header.webp';
 import type { createLocalQuizVotes, QuizChoice, QuizCounts } from './local-quiz-votes';
 import { openingQuizWindowMs, type OpeningQuizSnapshot } from './opening-quiz';
-import { legendById } from './slide-content';
+import { legendById, whypocalypseScene } from './slide-content';
 import { authoredCues, buildClassroomScript, customCueOffset, editableCueSequence, inkPassageStarts, openingClassroomScene, unlabeledYTurn } from './classroom-cues';
 import { hasEstablishingShot, inkPassages, type InkOceanCue } from './ink-ocean-scenes';
 import { establishingCueOffset, revealedTrialCueOffset, storyRevealCueOffset, transcriptPreviewCue } from './live-protocol';
@@ -32,7 +32,6 @@ import './classroom-dialogue.css';
 
 const introScenes = ['unitrans-arrival', 'before-lecture'];
 const answerWindowMs = openingQuizWindowMs;
-const whypocalypseScene = 'L3-continued';
 const whypocalypseLoopUrl = '/generated/backgrounds/ink-ocean/L3-whypocalypse-loop-2k.mp4';
 const simoneReveal: StoryReveal = {
   id: 'simone',
@@ -642,7 +641,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
   function finishIntro(next: number) {
     if (script[active]?.scene !== 'contemporary-heading' || script[next]?.scene === 'contemporary-heading') return false;
     if (playOpening) playOpening();
-    else openScene('L0');
+    else openScene(whypocalypseScene);
     return true;
   }
   function stepDialogue(direction: number) {
@@ -705,7 +704,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
     updateWhypocalypseLoop();
     operation.showScene(id);
     if (id === 'contemporary-heading' && !image.hasAttribute('src')) image.src = portrait;
-    const nextScene = id === 'contemporary-heading' ? 'L0'
+    const nextScene = id === 'contemporary-heading' ? whypocalypseScene
       : id === 'L7' ? 'P1' : id === 'P1' ? 'P2-arrival' : id === 'P2-arrival' ? 'P2-1' : undefined;
     const nextBackground = nextScene && legendById.get(nextScene)?.background;
     if (id === 'P1') {
