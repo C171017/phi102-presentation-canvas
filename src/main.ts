@@ -181,7 +181,9 @@ const slideNavigation = createSlideNavigation(world, showSlideFrame, index => {
   showSharedPageCopy();
   if (id === 'before-lecture' || id === 'contemporary-heading') openingVideo?.preload();
   openingVideo?.close();
-  if (pendingCue?.slide === index) cues.apply(index, pendingCue.cue);
+  if (pendingCue?.slide === index && (role === 'presenter' || room?.isFollowingPresenter())) {
+    cues.apply(index, pendingCue.cue);
+  }
   pendingCue = undefined;
   paperPane?.update(index);
   room?.reportSlide(index);

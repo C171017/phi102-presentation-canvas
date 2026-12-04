@@ -171,8 +171,14 @@ test('following viewers mirror the evidence deck and late joiners show the activ
   const audience = roomFixture({ cards: true, entryOnDemand: false });
   audience.receive(7, 3, true, [], 1);
   audience.receive(7, 3, true, [], 2);
+  audience.client.browse();
+  audience.receive(7, 3, true, [], 3);
+  audience.receive(7, 3, true, [], 4);
+  assert.deepEqual(audience.reviews, [1, 2, null]);
+  assert.equal(audience.presence().presenter.following, false);
+  audience.presence().presenter.follow();
   audience.receive(7, 3, true, [], 8);
-  assert.deepEqual(audience.reviews, [1, 2, undefined]);
+  assert.deepEqual(audience.reviews, [1, 2, null, 4, undefined]);
   const lateAudience = roomFixture({ cards: true });
   lateAudience.receive(7, 3, true, [], 5);
   lateAudience.client.enter();

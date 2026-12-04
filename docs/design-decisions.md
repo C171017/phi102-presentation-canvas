@@ -3333,6 +3333,14 @@ Precisely edit the Operation Because widescreen triptych in image 1. Redraw the 
 
 </details>
 
+## 2026-12-03T15:53:56-08:00 · Show first appearances in the audience view
+
+Decision recorded in Pacific time.
+
+> make sure for the canvas thing, the chracter lengendary artifact pop up card will pop up on audience's view when we genuly reached that section , where if they are not synced then no need to forcefully pop up , but if they are following then it should pop up as well , and like no matter waht either thorught following the sync or they disvoered themselves, if they have gone to that point all those pop up cards have to have that intial appearahce
+
+Audience members following the presenter see the original reveal at its story cue. If they join or catch up after a reveal in the current scene, they can see and collect it while staying synced. Viewers browsing independently see the original card when their own progress reaches its reveal.
+
 ## 2026-12-03T16:01:38-08:00 · Open Greco’s evidence and access internalism deck at the door
 
 Decision recorded in Pacific time.
@@ -3344,3 +3352,11 @@ Decision recorded in Pacific time.
 > and this should also be audience shoudl be synced with these slides shows too
 
 The question mark opens a seven-slide deck in the presentation. The first slide keeps the Greco §2.3 comparison and uses Part 3’s type, colors, and table rules. The six Part 3 slides follow in order. The viewer loads a WebP for the current page and has a PDF fallback. The presenter’s open, page, and close actions also apply to viewers following the live room.
+
+## 2026-12-03T16:06:42-08:00 · Keep independent audience browsing available during the deck
+
+Decision recorded in Pacific time.
+
+> but ofc if audience moved away they are not gonna be affected only when they are acutally floowing by either deauflt and clicked follow rpesenter that they will be auto synced
+
+The door deck follows the presenter for audience members in follow mode. Browse independently or Escape leaves the synced deck and returns to the attendee’s own view. Follow Presenter rejoins at the presenter’s current page if the deck is open.

@@ -67,7 +67,8 @@ export function createDoorEvidence(shell: HTMLElement, browse: () => void) {
     const focused = document.activeElement;
     previous.disabled = page === 1;
     next.disabled = page === slideCount;
-    previous.hidden = next.hidden = exit.hidden = remote;
+    previous.hidden = next.hidden = remote;
+    exit.textContent = remote ? 'Browse independently' : 'Return to the door';
     if (!dialog.open) dialog.showModal();
     else if (focused === next && next.disabled) previous.focus();
     else if (focused === previous && previous.disabled) next.focus();
@@ -82,6 +83,11 @@ export function createDoorEvidence(shell: HTMLElement, browse: () => void) {
     mirrored = false;
   }
 
+  function dismiss() {
+    if (mirrored) browse();
+    close();
+  }
+
   function move(amount: number) {
     if (mirrored || slide === undefined || !isEvidenceSlide(slide + amount)) return;
     show(slide + amount, false);
@@ -93,10 +99,10 @@ export function createDoorEvidence(shell: HTMLElement, browse: () => void) {
   });
   previous.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
-  exit.addEventListener('click', close);
+  exit.addEventListener('click', dismiss);
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
-    if (!mirrored) close();
+    dismiss();
   });
   dialog.addEventListener('keydown', event => {
     event.stopPropagation();

@@ -34,6 +34,7 @@ type CollectionSlot = {
   image: HTMLImageElement;
   reveal?: StoryReveal;
 };
+type RevealMode = 'local' | 'mirrored' | 'catch-up';
 
 export function createStoryReveal(shell: HTMLElement, navigation: HTMLElement, fullCards: Record<CollectionKey, StoryReveal>) {
   const collection = navigation.querySelector<HTMLElement>('.story-collection')!;
@@ -77,7 +78,7 @@ export function createStoryReveal(shell: HTMLElement, navigation: HTMLElement, f
   let current: StoryReveal | undefined;
   let reviewTrigger: HTMLButtonElement | undefined;
   let review: StoryCardReview | undefined;
-  let mirrored = false;
+  let mode: RevealMode = 'local';
   let onReview: (() => void) | undefined;
   let resume: (() => void) | undefined;
 
@@ -129,11 +130,11 @@ export function createStoryReveal(shell: HTMLElement, navigation: HTMLElement, f
   }
 
   function hide() {
-    const report = review !== undefined && !mirrored;
+    const report = review !== undefined && mode === 'local';
     current = undefined;
     resume = undefined;
     review = undefined;
-    mirrored = false;
+    mode = 'local';
     if (!dialog.open) return;
     dialog.before(navigation);
     dialog.close();
@@ -143,12 +144,12 @@ export function createStoryReveal(shell: HTMLElement, navigation: HTMLElement, f
     if (report) onReview?.();
   }
   function display(reveal: StoryReveal, options: {
-    review?: StoryCardReview; trigger?: HTMLButtonElement; mirrored?: boolean;
+    review?: StoryCardReview; trigger?: HTMLButtonElement; mode?: RevealMode;
   } = {}) {
     current = reveal;
     reviewTrigger = options.trigger;
     review = options.review;
-    mirrored = options.mirrored === true;
+    mode = options.mode ?? 'local';
     dialog.dataset.reveal = reveal.id;
     dialog.classList.toggle('is-artifact', reveal.kind === 'artifact');
     dialog.classList.toggle('is-review', review !== undefined);
@@ -164,7 +165,7 @@ export function createStoryReveal(shell: HTMLElement, navigation: HTMLElement, f
     description.textContent = reveal.description;
     description.toggleAttribute('hidden', !reveal.description);
     button.setAttribute('aria-label', review ? 'Close card' : 'Continue');
-    button.disabled = mirrored;
+    button.disabled = mode === 'mirrored';
     collection.inert = true;
     dialog.showModal();
     // The chapter and cue controls stay available inside the native modal.
@@ -254,12 +255,12 @@ export function createStoryReveal(shell: HTMLElement, navigation: HTMLElement, f
     next?.();
   }
   function dismissLocally() {
-    if (!mirrored) dismiss();
+    if (mode !== 'mirrored') dismiss();
   }
   button.addEventListener('click', dismissLocally);
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dismissLocally();
-    else if (review && !mirrored && event.target instanceof Element && event.target.closest('.slide-progress-page')) hide();
+    else if (review && mode === 'local' && event.target instanceof Element && event.target.closest('.slide-progress-page')) hide();
   });
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
@@ -275,22 +276,23 @@ export function createStoryReveal(shell: HTMLElement, navigation: HTMLElement, f
   return {
     get open() { return dialog.open; },
     get premiere() { return dialog.open && review === undefined; },
-    get remotePremiere() { return dialog.open && review === undefined && mirrored; },
+    get remotePremiere() { return dialog.open && review === undefined && mode === 'mirrored'; },
+    get catchingUp() { return mode === 'catch-up'; },
     get reviewing() { return review !== undefined; },
-    get mirrored() { return mirrored; },
+    get mirrored() { return mode === 'mirrored'; },
     review: {
-      read: () => mirrored ? undefined : review,
+      read: () => mode === 'local' ? review : undefined,
       subscribe(listener: () => void) { onReview = listener; },
       apply(id?: StoryCardReview) {
         const reveal = id && reviewCards.get(id);
         if (!reveal) {
-          if (mirrored && review !== undefined) hide();
-        } else if (!mirrored || review !== id) {
+          if (mode === 'mirrored' && review !== undefined) hide();
+        } else if (mode !== 'mirrored' || review !== id) {
           hide();
-          display(reveal, { review: id, mirrored: true });
+          display(reveal, { review: id, mode: 'mirrored' });
         }
       },
-      clear() { if (mirrored) hide(); },
+      clear() { if (mode !== 'local') hide(); },
     },
     hide,
     dismiss,
@@ -302,11 +304,12 @@ export function createStoryReveal(shell: HTMLElement, navigation: HTMLElement, f
         preloaded.set(src, image);
       }
     },
-    show(reveal: StoryReveal, onDismiss?: () => void, remote = false) {
-      if ((!remote && collected.has(reveal.id)) ||
-          (current?.id === reveal.id && review === undefined && mirrored === remote)) return false;
+    hasCollected: (reveal: StoryReveal) => collected.has(reveal.id),
+    show(reveal: StoryReveal, onDismiss?: () => void, revealMode: RevealMode = 'local') {
+      if ((revealMode !== 'mirrored' && collected.has(reveal.id)) ||
+          (current?.id === reveal.id && review === undefined && mode === revealMode)) return false;
       hide();
-      display(reveal, { mirrored: remote });
+      display(reveal, { mode: revealMode });
       resume = onDismiss;
       return true;
     },
