@@ -3360,3 +3360,13 @@ Decision recorded in Pacific time.
 > but ofc if audience moved away they are not gonna be affected only when they are acutally floowing by either deauflt and clicked follow rpesenter that they will be auto synced
 
 The door deck follows the presenter for audience members in follow mode. Browse independently or Escape leaves the synced deck and returns to the attendee’s own view. Follow Presenter rejoins at the presenter’s current page if the deck is open.
+
+## 2026-12-03T16:09:22-08:00 · Replace the door deck bezel with a circular close button
+
+Decision recorded in Pacific time.
+
+> remove this bezel thing while add a exit button like a cross thing with a cirlce
+>
+> and arrow clickable arrow on each side like left and right which you can click to go next or preivous slide
+
+The deck uses clickable arrows at the left and right edges and a circled × in the upper-right corner. On narrow portrait screens the arrows sit at opposite ends below the slide. For the presenter and independent readers, × returns to the door. For a follower, × leaves the synced deck and switches to independent viewing.

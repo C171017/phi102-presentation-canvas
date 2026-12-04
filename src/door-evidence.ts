@@ -27,16 +27,17 @@ export function createDoorEvidence(shell: HTMLElement, browse: () => void) {
   dialog.className = 'door-evidence-slides';
   dialog.setAttribute('aria-label', 'Evidence and access internalism');
   dialog.innerHTML = `
+    <button type="button" class="door-evidence-slides__exit" data-action="close"
+      aria-label="Return to the door" title="Return to the door" autofocus><span aria-hidden="true">×</span></button>
     <div class="door-evidence-slides__page">
       <img width="1920" height="1080" decoding="async" alt="" hidden>
       <p hidden>The slide image is unavailable. <a href="${slideBase}/slides.pdf">Open the PDF</a>.</p>
     </div>
-    <div class="door-evidence-slides__controls">
-      <button type="button" data-action="previous">Previous</button>
-      <output aria-live="polite"></output>
-      <button type="button" data-action="next">Next</button>
-      <button type="button" data-action="close" autofocus>Return to the door</button>
-    </div>`;
+    <button type="button" class="door-evidence-slides__arrow" data-action="previous"
+      aria-label="Previous slide" title="Previous slide"><span aria-hidden="true">‹</span></button>
+    <output class="door-evidence-slides__count" aria-live="polite"></output>
+    <button type="button" class="door-evidence-slides__arrow" data-action="next"
+      aria-label="Next slide" title="Next slide"><span aria-hidden="true">›</span></button>`;
   shell.append(dialog);
   const image = dialog.querySelector('img')!;
   const error = dialog.querySelector('p')!;
@@ -68,7 +69,8 @@ export function createDoorEvidence(shell: HTMLElement, browse: () => void) {
     previous.disabled = page === 1;
     next.disabled = page === slideCount;
     previous.hidden = next.hidden = remote;
-    exit.textContent = remote ? 'Browse independently' : 'Return to the door';
+    exit.title = remote ? 'Browse independently' : 'Return to the door';
+    exit.setAttribute('aria-label', exit.title);
     if (!dialog.open) dialog.showModal();
     else if (focused === next && next.disabled) previous.focus();
     else if (focused === previous && previous.disabled) next.focus();
