@@ -1,3 +1,4 @@
+import { mountDanmu } from './danmu';
 import { isCue, isSlide, isPresentationReview, presenterKeyPattern, slideCount, type PresentationCues, type RoomSnapshot, type PresentationReview } from './live-protocol';
 import type { SchoolRoomDisplay } from './legend-schools';
 import type { SchoolVote } from './school-vote';
@@ -20,6 +21,9 @@ export function connectPresentation(viewport: HTMLElement, openSlide: (index: nu
   const key = fragment.get('presenter');
   const presenter = key !== null;
   let socket: WebSocket | undefined;
+  const danmu = mountDanmu(viewport.parentElement!, presenter, message => {
+    if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
+  });
   const client = createPresentationClient(viewport, openSlide, presenter, message => {
     if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
   }, schools, cues, options);
@@ -45,7 +49,8 @@ export function connectPresentation(viewport: HTMLElement, openSlide: (index: nu
       receivedAt = Date.now();
       if (data === 'pong') return;
       try {
-        const state: RoomSnapshot | { type: 'rejected'; code: number } = JSON.parse(data);
+        const state: RoomSnapshot | { type: 'danmu'; text: string } | { type: 'rejected'; code: number } = JSON.parse(data);
+        if (state.type === 'danmu') { danmu.show(state.text); return; }
         if (state.type === 'rejected') {
           connection.close(state.code);
           return;
@@ -53,6 +58,7 @@ export function connectPresentation(viewport: HTMLElement, openSlide: (index: nu
         if (state.type !== 'state' || !isSlide(state.presenterSlide) ||
             state.counts.length !== slideCount) return;
         retryDelay = 500;
+        danmu.update(state.presenterOnline, state.danmuEnabled === true);
         client.showState(state);
       } catch { /* Ignore invalid messages. */ }
     });
@@ -60,6 +66,7 @@ export function connectPresentation(viewport: HTMLElement, openSlide: (index: nu
       if (socket !== connection) return;
       clearInterval(heartbeat);
       socket = undefined;
+      danmu.update(false, false);
       client.clearState();
       rejected = [4003, 4008, 4009].includes(event.code);
       if (!active || rejected) return;

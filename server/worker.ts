@@ -1,3 +1,4 @@
+import { commentInterval, commentText } from '../src/danmu-protocol';
 import { DurableObject } from 'cloudflare:workers';
 import { sharedSlidesPath } from '../src/shared-slide-data';
 import type { SharedSlidesEnv } from './shared-slides';
@@ -18,7 +19,7 @@ interface Env extends SharedSlidesEnv {
   PRESENTER_KEY?: string;
 }
 
-type Member = { presenter: boolean; slide: number | null; schoolVote?: SchoolVote; review?: PresentationReview };
+type Member = { danmuEnabled?: boolean; lastComment?: number; presenter: boolean; slide: number | null; schoolVote?: SchoolVote; review?: PresentationReview };
 const protocol = 'phi102';
 const connectionLimit = 500;
 const error = (message: string, status: number) => new Response(message, { status });
@@ -130,9 +131,23 @@ export class PresentationRoom extends DurableObject<Env> {
 
   async webSocketMessage(socket: WebSocket, payload: string | ArrayBuffer) {
     const member = socket.deserializeAttachment() as Member | null;
-    if (!member || typeof payload !== 'string' || payload.length > 256) return;
-    let message: { type?: unknown; slide?: unknown; cue?: unknown; review?: unknown } | null;
+    if (!member || typeof payload !== 'string' || payload.length > 768) return;
+    let message: { type?: unknown; slide?: unknown; cue?: unknown; review?: unknown; enabled?: unknown; text?: unknown } | null;
     try { message = JSON.parse(payload); } catch { return; }
+    if (message?.type === 'danmu-toggle' && member.presenter && typeof message.enabled === 'boolean') {
+      socket.serializeAttachment({ ...member, danmuEnabled: message.enabled });
+      this.broadcast();
+      return;
+    }
+    if (message?.type === 'danmu' && !member.presenter) {
+      const text = commentText(message.text);
+      const now = Date.now();
+      if (!text || now - (member.lastComment ?? 0) < commentInterval ||
+          !this.connectedMembers().some(m => m.presenter && m.danmuEnabled)) return;
+      socket.serializeAttachment({ ...member, lastComment: now });
+      this.sendToMembers(JSON.stringify({ type: 'danmu', text }));
+      return;
+    }
     if (isSchoolVote(message) && !member.presenter) {
       if (member.schoolVote?.voter === message.voter && member.schoolVote.school === message.school) return;
       socket.serializeAttachment({ ...member, schoolVote: message });
@@ -217,6 +232,7 @@ export class PresentationRoom extends DurableObject<Env> {
     const sockets = this.ctx.getWebSockets().filter(socket => socket.readyState === WebSocket.OPEN);
     const counts = Array<number>(slideCount).fill(0);
     let presenterOnline = false;
+    let danmuEnabled = false;
     let presenterReview: PresentationReview | undefined;
     let browsing = 0;
     for (const socket of sockets) {
@@ -224,19 +240,23 @@ export class PresentationRoom extends DurableObject<Env> {
       if (!member) continue;
       if (member.presenter) {
         presenterOnline = true;
+        danmuEnabled = member.danmuEnabled === true;
         presenterReview = member.review;
       }
       else if (isSlide(member.slide)) counts[member.slide]++;
       else browsing++;
     }
-    const state: RoomSnapshot = { type: 'state', presenterSlide: this.slide, presenterCue: this.cue, presenterOnline, presenterReview, counts, browsing,
+    const state: RoomSnapshot = { type: 'state', presenterSlide: this.slide, presenterCue: this.cue, presenterOnline, danmuEnabled, presenterReview, counts, browsing,
       schools: countSchools(this.connectedMembers()), openingQuiz: {
         counts: this.openingQuiz.counts, round: this.openingQuiz.round,
         closesAt: presenterOnline && this.isOpeningQuestion() ? this.openingQuiz.closesAt : 0,
       } };
-    const message = JSON.stringify(state);
+    this.sendToMembers(JSON.stringify(state), sockets);
+  }
+
+  private sendToMembers(message: string, sockets = this.ctx.getWebSockets()) {
     for (const socket of sockets) {
-      if (!socket.deserializeAttachment()) continue;
+      if (socket.readyState !== WebSocket.OPEN || !socket.deserializeAttachment()) continue;
       try { socket.send(message); }
       catch { socket.close(1011, 'Reconnect'); }
     }

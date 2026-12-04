@@ -3370,3 +3370,13 @@ Decision recorded in Pacific time.
 > and arrow clickable arrow on each side like left and right which you can click to go next or preivous slide
 
 The deck uses clickable arrows at the left and right edges and a circled × in the upper-right corner. On narrow portrait screens the arrows sit at opposite ends below the slide. For the presenter and independent readers, × returns to the door. For a follower, × leaves the synced deck and switches to independent viewing.
+
+## 2026-12-03T16:46:01-08:00 · Live audience danmu
+
+Decision recorded in Pacific time.
+
+> add a function where allow audeicen to send 弹幕 which will immediately show up on screen just like a real danmu floating either form l to r or r to left which ever is the conventioanl direction so there should be like a liekle round edge box section on somwehre with a pomprt comment here and which has like enter contorl either hit enter or hit that ocntorl to send the comment in real ltime
+>
+> and teh style should be cohernet to the proejct think of the dialgoubox thing we have but for presenter we would have a contorl to turn that fucniton on and off
+
+The presenter enables comments for the current room session. Audience messages cross the screen from right to left, using the dialogue palette.

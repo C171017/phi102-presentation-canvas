@@ -1,3 +1,4 @@
+import { mountDanmu } from './danmu';
 import { createPresentationClient, type RoomOptions } from './live-presentation';
 import { isSlide, type PresentationCues, type RoomSnapshot } from './live-protocol';
 import type { SchoolRoomDisplay } from './legend-schools';
@@ -54,16 +55,20 @@ export function connectDevPresentation(viewport: HTMLElement, openSlide: (index:
   }
   const client = createPresentationClient(viewport, openSlide, role === 'presenter',
     message => hot.send('phi102:preview:report', message), schools, cues, options);
+  const danmu = mountDanmu(viewport.parentElement!, role === 'presenter', message => hot.send('phi102:preview:report', message));
+  hot.on('phi102:preview:danmu', ({ text }) => danmu.show(text));
   function join() {
     const buttons = Array.from(document.querySelectorAll('#slide-progress button[data-slide]'));
     const slide = buttons.findIndex(button => button.hasAttribute('aria-current'));
     hot.send('phi102:preview:join', { role, slide: isSlide(slide) ? slide : 0, openingPlaying: openingVideo?.isOpen() });
   }
   function clearState() {
+    danmu.update(false, false);
     blackout?.close();
     client.clearState();
   }
   hot.on('phi102:preview:state', (state: RoomSnapshot) => {
+    danmu.update(state.presenterOnline, state.danmuEnabled === true);
     client.showState(state);
     if (!blackout) return;
     const showBlackout = state.openingPlaying && client.isFollowingPresenter();

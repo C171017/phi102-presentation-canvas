@@ -1,3 +1,4 @@
+import { commentInterval, commentText } from './src/danmu-protocol';
 import { defineConfig, normalizePath, searchForWorkspaceRoot, type Plugin, type WebSocketClient } from 'vite';
 import { existsSync } from 'node:fs';
 import { readFile, writeFile, rename, copyFile, stat } from 'node:fs/promises';
@@ -115,7 +116,7 @@ function localPresentation(): Plugin {
     name: 'canvas-local-presentation',
     apply: 'serve',
     configureServer(server) {
-      const members = new Map<WebSocketClient, { role: 'presenter' | 'audience'; slide: number | null; schoolVote?: SchoolVote }>();
+      const members = new Map<WebSocketClient, { role: 'presenter' | 'audience'; slide: number | null; schoolVote?: SchoolVote; lastComment?: number }>();
       const localSockets = new WeakSet<WebSocketClient['socket']>();
       server.ws.on('connection', (socket, request) => {
         if (isLoopback(request.socket.remoteAddress)) localSockets.add(socket);
@@ -125,6 +126,7 @@ function localPresentation(): Plugin {
       let presenterCue = 0;
       let presenterReview: PresentationReview | undefined;
       let openingPlaying = false;
+      let danmuEnabled = false;
 
       function broadcast() {
         const counts = Array<number>(slideCount).fill(0);
@@ -136,7 +138,7 @@ function localPresentation(): Plugin {
         }
         const state: RoomSnapshot = {
           type: 'state', presenterSlide: presenterSlide ?? 0, presenterCue, presenterReview,
-          presenterOnline: Boolean(presenter), openingPlaying, counts, browsing,
+          presenterOnline: Boolean(presenter), danmuEnabled, openingPlaying, counts, browsing,
           schools: countSchools(members.values()),
         };
         for (const client of members.keys()) {
@@ -148,6 +150,7 @@ function localPresentation(): Plugin {
         if (!members.delete(client)) return;
         if (client === presenter) {
           presenter = undefined;
+          danmuEnabled = false;
           presenterReview = undefined;
           openingPlaying = false;
         }
@@ -165,6 +168,7 @@ function localPresentation(): Plugin {
             if (previous.socket.readyState === 1) previous.send('phi102:preview:superseded');
           }
           presenter = client;
+          danmuEnabled = false;
           presenterReview = undefined;
           openingPlaying = data.openingPlaying === true;
         }
@@ -181,6 +185,21 @@ function localPresentation(): Plugin {
       });
       server.ws.on('phi102:preview:report', (data, client) => {
         const member = members.get(client);
+        if (client === presenter && data?.type === 'danmu-toggle' && typeof data.enabled === 'boolean') {
+          danmuEnabled = data.enabled;
+          broadcast();
+          return;
+        }
+        if (member?.role === 'audience' && data?.type === 'danmu' && danmuEnabled) {
+          const text = commentText(data.text);
+          const now = Date.now();
+          if (!text || now - (member.lastComment ?? 0) < commentInterval) return;
+          member.lastComment = now;
+          for (const recipient of members.keys()) {
+            if (recipient.socket.readyState === 1) recipient.send('phi102:preview:danmu', { text });
+          }
+          return;
+        }
         if (member?.role === 'audience' && isSchoolVote(data)) {
           if (member.schoolVote?.voter === data.voter && member.schoolVote.school === data.school) return;
           member.schoolVote = data;

@@ -55,6 +55,7 @@ export type RoomSnapshot = {
   presenterCue?: number;
   presenterReview?: PresentationReview;
   presenterOnline: boolean;
+  danmuEnabled?: boolean;
   openingPlaying?: boolean;
   schools?: SchoolCounts;
   openingQuiz?: OpeningQuizSnapshot;
