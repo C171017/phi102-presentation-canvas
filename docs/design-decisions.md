@@ -3380,3 +3380,11 @@ Decision recorded in Pacific time.
 > and teh style should be cohernet to the proejct think of the dialgoubox thing we have but for presenter we would have a contorl to turn that fucniton on and off
 
 The presenter enables comments for the current room session. Audience messages cross the screen from right to left, using the dialogue palette.
+
+## 2026-12-03T16:55:05-08:00 · Restore the aligned canvas overview
+
+Decision recorded in Pacific time.
+
+> revert the layout to liek the consisnte one we had before like the one we had after i asked thigns to be more aligned maybe look up commit history and rever the layout to that and then save it git add commita nd push make sure deplyed live
+
+Restored the saved map coordinates, scales and overview camera from 368c883, the implementation of the November 23 “Straighten the canvas map links” decision.
