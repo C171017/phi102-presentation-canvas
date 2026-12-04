@@ -101,7 +101,8 @@ const openingDialogue = createClassroomDialogue(backdrop, navigation, quizEnable
   (playsOpeningCamera || (!publicPreview && (localDev || hostedRoom)))
     ? createLocalQuizVotes(role === 'audience' || playsOpeningCamera, liveMode) : undefined,
   role === 'presenter', openingVideo?.play, sharedCopy, key => slideDocument()?.dialogue?.[key],
-  () => slideDocument()?.dialogueStructure, () => !playsOpeningCamera || Boolean(room?.isFollowingPresenter()));
+  () => slideDocument()?.dialogueStructure, () => !playsOpeningCamera || Boolean(room?.isFollowingPresenter()),
+  () => room?.browse());
 const prologue = createPrologue(viewport);
 let currentIndex = -1;
 const sharedPageCopy = createPaperMiniSlide(sharedCopy);
@@ -136,6 +137,7 @@ function showSharedPageCopy() {
   }
 }
 let pendingCue: {slide: number; cue: number} | undefined;
+const { cardReview, doorEvidence } = openingDialogue;
 const cues: PresentationCues = {
   read: index => index === currentIndex ? openingDialogue.getCue() : 0,
   apply(index, cue) {
@@ -145,7 +147,26 @@ const cues: PresentationCues = {
     } else pendingCue = {slide: index, cue};
   },
   subscribe: listener => openingDialogue.onCue(listener),
-  card: openingDialogue.cardReview,
+  review: {
+    read: () => doorEvidence.read() ?? cardReview.read(),
+    apply(review) {
+      if (typeof review === 'number') {
+        cardReview.clear();
+        doorEvidence.apply(review);
+      } else {
+        doorEvidence.apply();
+        cardReview.apply(review);
+      }
+    },
+    clear() {
+      doorEvidence.apply();
+      cardReview.clear();
+    },
+    subscribe(listener) {
+      doorEvidence.subscribe(listener);
+      cardReview.subscribe(listener);
+    },
+  },
 };
 const slideNavigation = createSlideNavigation(world, showSlideFrame, index => {
   currentIndex = index;

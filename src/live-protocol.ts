@@ -3,6 +3,7 @@ import type { OpeningQuizSnapshot } from './opening-quiz';
 import { legendById, slides } from './slide-content';
 import { hasEstablishingShot } from './ink-ocean-scenes';
 import { openingClassroomScene } from './classroom-cues';
+import evidenceSlides from './door-evidence-slides.json';
 
 // Preserve the existing dialogue cue numbers when sharing an image-only step.
 export const establishingCueOffset = 1000;
@@ -18,6 +19,11 @@ export type StoryCardReview = StoryCardKey | `locked-${StoryCardKey}`;
 const storyCardReviews = new Set<string>(storyCardKeys.flatMap(key => [key, `locked-${key}`]));
 export const isStoryCardReview = (value: unknown): value is StoryCardReview =>
   typeof value === 'string' && storyCardReviews.has(value);
+export const isEvidenceSlide = (value: unknown): value is number =>
+  typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= evidenceSlides.length;
+export type PresentationReview = StoryCardReview | number;
+export const isPresentationReview = (value: unknown): value is PresentationReview =>
+  isStoryCardReview(value) || isEvidenceSlide(value);
 export const presenterKeyPattern = /^[0-9a-f]{64}$/;
 export const slideCount = slides.length;
 export const isSlide = (value: unknown): value is number =>
@@ -35,9 +41,9 @@ export type PresentationCues = {
   read(slide: number): number;
   apply(slide: number, cue: number): void;
   subscribe(listener: () => void): void;
-  card?: {
-    read(): StoryCardReview | undefined;
-    apply(review?: StoryCardReview): void;
+  review?: {
+    read(): PresentationReview | undefined;
+    apply(review?: PresentationReview): void;
     clear(): void;
     subscribe(listener: () => void): void;
   };
@@ -47,7 +53,7 @@ export type RoomSnapshot = {
   type: 'state';
   presenterSlide: number;
   presenterCue?: number;
-  presenterReview?: StoryCardReview;
+  presenterReview?: PresentationReview;
   presenterOnline: boolean;
   openingPlaying?: boolean;
   schools?: SchoolCounts;

@@ -18,7 +18,8 @@ function roomFixture({ presenter = false, entryOnDemand = !presenter, autoReport
   const opened = [], applied = [], sent = [], reviews = [];
   const { createPresentationClient } = loadFunctions('live-presentation.ts', ['createPresentationClient'], {
     isSlide: index => index >= 0, isCue: Number.isInteger,
-    isStoryCardReview: value => value === 'cole' || value === 'locked-cole',
+    isPresentationReview: value => value === 'cole' || value === 'locked-cole' ||
+      (Number.isInteger(value) && value >= 1 && value <= 7),
     setTimeout(fn) { pending = fn; return 1; }, clearTimeout() { pending = undefined; },
   });
   client = createPresentationClient({ focus() {} }, index => {
@@ -28,7 +29,7 @@ function roomFixture({ presenter = false, entryOnDemand = !presenter, autoReport
     subscribe: listener => { cueChanged = listener; },
     apply: (index, cue) => applied.push([index, cue]),
     read: () => currentCue,
-    card: cards ? {
+    review: cards ? {
       read: () => currentReview,
       apply: review => reviews.push(review),
       clear: () => reviews.push(null),
@@ -164,6 +165,20 @@ test('the presenter reports rapid card open and close events without waiting for
   assert.deepEqual(sent.filter(event => event.type === 'review').map(event => event.review), [
     null, 'cole', null, 'locked-cole', 'locked-cole',
   ]);
+});
+
+test('following viewers mirror the evidence deck and late joiners show the active page', () => {
+  const audience = roomFixture({ cards: true, entryOnDemand: false });
+  audience.receive(7, 3, true, [], 1);
+  audience.receive(7, 3, true, [], 2);
+  audience.receive(7, 3, true, [], 8);
+  assert.deepEqual(audience.reviews, [1, 2, undefined]);
+  const lateAudience = roomFixture({ cards: true });
+  lateAudience.receive(7, 3, true, [], 5);
+  lateAudience.client.enter();
+  lateAudience.receive(7, 3, true, [], undefined);
+  assert.deepEqual(lateAudience.reviews, [5, undefined]);
+  assert.deepEqual(lateAudience.applied, [[7, 3]]);
 });
 
 test('persistent site storage suppresses the next opening until the marker is cleared', () => {

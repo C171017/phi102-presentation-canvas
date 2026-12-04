@@ -1,4 +1,4 @@
-import { isCue, isSlide, isStoryCardReview, presenterKeyPattern, slideCount, type PresentationCues, type RoomSnapshot, type StoryCardReview } from './live-protocol';
+import { isCue, isSlide, isPresentationReview, presenterKeyPattern, slideCount, type PresentationCues, type RoomSnapshot, type PresentationReview } from './live-protocol';
 import type { SchoolRoomDisplay } from './legend-schools';
 import type { SchoolVote } from './school-vote';
 import type { OpeningQuizSnapshot } from './opening-quiz';
@@ -7,7 +7,7 @@ import type { RailPresence } from './slide-progress';
 export const liveMode = import.meta.env.VITE_LIVE_PRESENTATION === '1';
 
 type SlideReport = { type: 'present' | 'view' | 'cue'; slide: number | null; cue?: number };
-type CardReport = { type: 'review'; review: StoryCardReview | null };
+type ReviewReport = { type: 'review'; review: PresentationReview | null };
 export type RoomOptions = {
   entryOnDemand?: boolean;
   onOpeningQuiz?: (view?: OpeningQuizSnapshot) => void;
@@ -85,7 +85,7 @@ export function createPresentationClient(
   viewport: HTMLElement,
   openSlide: (index: number) => void,
   presenter: boolean,
-  send: (message: SlideReport | CardReport | SchoolVote) => void,
+  send: (message: SlideReport | ReviewReport | SchoolVote) => void,
   schools?: SchoolRoomDisplay,
   cues?: PresentationCues,
   { entryOnDemand = false, onOpeningQuiz, onPresence }: RoomOptions = {},
@@ -124,11 +124,11 @@ export function createPresentationClient(
 
   function applyReview() {
     const review = snapshot?.presenterReview;
-    cues?.card?.apply(isStoryCardReview(review) ? review : undefined);
+    cues?.review?.apply(isPresentationReview(review) ? review : undefined);
   }
 
   function sendReview() {
-    if (snapshot && cues?.card) send({ type: 'review', review: cues.card.read() ?? null });
+    if (snapshot && cues?.review) send({ type: 'review', review: cues.review.read() ?? null });
   }
 
   function cancelEntry() {
@@ -161,7 +161,7 @@ export function createPresentationClient(
     pendingSlide = undefined;
     if (!following) return;
     following = false;
-    cues?.card?.clear();
+    cues?.review?.clear();
     showAudiencePresence();
     updateQuiz();
   }
@@ -188,7 +188,7 @@ export function createPresentationClient(
       browse();
     }
   });
-  if (presenter) cues?.card?.subscribe(sendReview);
+  if (presenter) cues?.review?.subscribe(sendReview);
 
   function showState(state: RoomSnapshot) {
     const previous = snapshot;
@@ -218,7 +218,7 @@ export function createPresentationClient(
     if (!previous) sendView();
     if (!entered || !following) return;
     if (!state.presenterOnline) {
-      cues?.card?.clear();
+      cues?.review?.clear();
       if (!previous && !entryOnDemand && currentSlide === null) openRoomSlide(0);
     } else if (!previous?.presenterOnline || previous.presenterSlide !== state.presenterSlide) {
       openRoomSlide(state.presenterSlide, state.presenterCue);
@@ -230,7 +230,7 @@ export function createPresentationClient(
 
   function clearState() {
     snapshot = undefined;
-    if (!presenter) cues?.card?.clear();
+    if (!presenter) cues?.review?.clear();
     updateQuiz();
     schools?.disconnectSchoolVotes();
     onPresence?.();

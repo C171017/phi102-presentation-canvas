@@ -4,7 +4,7 @@ import { createTrialDialogue } from './trial-dialogue';
 import { createDialogueVoice, generatedDialogueAudio } from './timed-dialogue';
 import { createDoorClosingMusic } from './door-closing-music';
 import { doorAssemblyFrames, openDoorFrame } from './door-assembly';
-import { createDoorEvidenceLink } from './door-evidence';
+import { createDoorEvidence } from './door-evidence';
 import { createDialogueFrame } from './dialogue-frame';
 import { createSpeakerOutline } from './speaker-outline';
 import { createOperationBecause } from './operation-because';
@@ -96,7 +96,7 @@ if (hingeDebut) revealsByCue.set(hingeDebut.key, hingeReveal);
 type DialogueStep = 'artwork' | 'preview' | 'line';
 type CueSelection = { local?: boolean; step?: DialogueStep; playVoice?: boolean };
 
-export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElement, quizEnabled: boolean, openScene: (id: string) => void, tally?: ReturnType<typeof createLocalQuizVotes>, presenter = false, playOpening?: () => void, sharedCopy?: (key: string) => SlideCopy | undefined, sharedLine?: (key: string) => string | undefined, dialogueStructure?: () => Record<string, DialogueStructure> | undefined, tallyEnabled = () => true) {
+export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElement, quizEnabled: boolean, openScene: (id: string) => void, tally?: ReturnType<typeof createLocalQuizVotes>, presenter = false, playOpening?: () => void, sharedCopy?: (key: string) => SlideCopy | undefined, sharedLine?: (key: string) => string | undefined, dialogueStructure?: () => Record<string, DialogueStructure> | undefined, tallyEnabled = () => true, browseEvidence = () => {}) {
   const stage = document.createElement('div');
   stage.className = 'classroom-stage';
   stage.hidden = true;
@@ -267,14 +267,15 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
   const doorArtwork = document.createElement('div');
   doorArtwork.className = 'door-assembly-artwork';
   doorArtwork.setAttribute('aria-hidden', 'true');
-  const doorEvidence = createDoorEvidenceLink();
-  viewport.prepend(passageArtwork, doorArtwork, doorEvidence);
+  const doorEvidence = createDoorEvidence(shell, browseEvidence);
+  viewport.prepend(passageArtwork, doorArtwork, doorEvidence.layer);
   function updateDoorEvidence() {
     const image = doorArtwork.lastElementChild;
-    const show = script[active]?.background === openDoorFrame && image instanceof HTMLImageElement &&
-      image.getAttribute('src') === openDoorFrame;
-    doorEvidence.hidden = !show;
-    if (show) doorEvidence.style.setProperty('--door-artwork-ratio', String(image.naturalWidth / image.naturalHeight));
+    const atOpenDoor = script[active]?.background === openDoorFrame;
+    const show = atOpenDoor && image instanceof HTMLImageElement && image.getAttribute('src') === openDoorFrame;
+    doorEvidence.layer.hidden = !show;
+    if (show) doorEvidence.layer.style.setProperty('--door-artwork-ratio', String(image.naturalWidth / image.naturalHeight));
+    if (!atOpenDoor && doorEvidence.read() !== undefined) doorEvidence.close();
   }
   let doorFade: Animation | undefined;
   function paintDoorArtwork(image?: HTMLImageElement) {
@@ -702,6 +703,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
     viewport.toggleAttribute('data-ink-passage', Boolean(firstImage));
     if (firstImage && script[active]?.scene !== id) showPassageArtwork(firstImage, false);
     updateWhypocalypseLoop();
+    if (script[active]?.scene !== id && doorEvidence.read() !== undefined) doorEvidence.close();
     operation.showScene(id);
     if (id === 'contemporary-heading' && !image.hasAttribute('src')) image.src = portrait;
     const nextScene = id === 'contemporary-heading' ? whypocalypseScene
@@ -827,7 +829,7 @@ export function createClassroomDialogue(shell: HTMLElement, navigation: HTMLElem
     };
   }
   return {
-    showScene, handleArrow, stepDialogue, advance: () => move(1),
+    showScene, handleArrow, stepDialogue, advance: () => move(1), doorEvidence,
     cardReview: storyReveal.review,
     get slideCopyKey() { return panel.hidden || stage.hidden ? undefined : notes.key; },
     refreshSlideCopy, inlineTarget,

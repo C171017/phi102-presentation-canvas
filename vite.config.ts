@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { readFile, writeFile, rename, copyFile, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { parseLayout } from './src/layout';
-import { firstPresentationCue, isCue, isSlide, isStoryCardReview, slideCount, type RoomSnapshot, type StoryCardReview } from './src/live-protocol';
+import { firstPresentationCue, isCue, isSlide, isPresentationReview, slideCount, type RoomSnapshot, type PresentationReview } from './src/live-protocol';
 import { storyTextStorage } from './scripts/story-text-storage';
 import { localQuizVotes } from './scripts/local-quiz-votes';
 import { localSharedSlides } from './scripts/local-shared-slides';
@@ -123,7 +123,7 @@ function localPresentation(): Plugin {
       let presenter: WebSocketClient | undefined;
       let presenterSlide: number | undefined;
       let presenterCue = 0;
-      let presenterReview: StoryCardReview | undefined;
+      let presenterReview: PresentationReview | undefined;
       let openingPlaying = false;
 
       function broadcast() {
@@ -187,7 +187,7 @@ function localPresentation(): Plugin {
           broadcast();
           return;
         }
-        if (member?.role === 'presenter' && data?.type === 'review' && (data.review === null || isStoryCardReview(data.review))) {
+        if (member?.role === 'presenter' && data?.type === 'review' && (data.review === null || isPresentationReview(data.review))) {
           const review = data.review ?? undefined;
           if (presenterReview === review) return;
           presenterReview = review;
